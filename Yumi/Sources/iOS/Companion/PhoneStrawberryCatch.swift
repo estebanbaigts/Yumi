@@ -226,7 +226,10 @@ struct StrawberryCatchRound: Sendable {
         floaters.removeAll { $0.age > 0.8 }
 
         if isOver {
+            // Nothing steps once the round is over: what still falls or floats would stay frozen
+            // behind the end card
             items = []
+            floaters = []
             events.append(.ended)
         }
         return events

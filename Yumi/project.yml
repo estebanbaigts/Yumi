@@ -63,7 +63,7 @@ schemes:
 
 targets:
   # Yumi on iPhone: a companion of his own, with no link to the Mac (docs/plan-compagnon-iphone.md).
-  # It shares the code that has no AppKit (Contracts, Character, Core...) and has its own views in
+  # It shares only the character and a few small files with the Mac, and has its own views in
   # Sources/iOS. Nothing in it may need the Mac app to exist, and the reverse.
   YumiPhone:
     type: application
@@ -75,72 +75,33 @@ targets:
       - path: Resources/companion
         buildPhase: resources
         type: folder
-      # The companion (docs/plan-compagnon-iphone.md) only calls the character and the core.
-      # The rest is shared code the character's contracts still refer to: compiled, never used.
-      # The same parts the tests compile without the app, minus what only a Mac can do
-      - path: Sources/App/Contracts
+      # The companion (docs/plan-compagnon-iphone.md) only calls the character and a few
+      # shared files: nothing of the Mac's agent, modules, memory or link is compiled here.
       - path: Sources/App/Character
         excludes:
           - BotCanvasView.swift
           - YumiGallery.swift
-      - path: Sources/App/Core
-        excludes:
-          - HookLauncher.swift
-          - Chat/ClaudeCLI.swift
-      - path: Sources/App/Memory
-      - path: Sources/App/Initiative
-        excludes:
-          - InitiativeDriver.swift
-      - path: Sources/App/Permissions
-      - path: Sources/App/AgentRuntime
-        excludes:
-          - Providers/ClaudeCodeLLMProvider.swift
-          - Providers/ClaudeCodeLive.swift
-      # The modules' data and stores; their Mac side (NSWorkspace, AppleScript, IOKit) stays out
-      - path: Sources/App/Modules
-        excludes:
-          - Mail/MailApp.swift
-          - Mail/GmailModule.swift
-          - ClaudeCode/ClaudeCodeModule.swift
-          - ClaudeCode/TerminalTab.swift
-          - ScreenTime/ScreenTimeModule.swift
-          - Notion/NotionModule.swift
-          - Notes/NotesModule.swift
-          - Music/MusicModule.swift
-          - GitHub/GitHubModule.swift
-          - Agenda/AgendaModule.swift
-          - Weather/WeatherModule.swift
-          - Music/AudioActivity.swift
-          - AgentBridges.swift
-          - Notion/NotionAgentStore.swift
-      - path: Sources/App/Context
-        excludes:
-          - Providers/WorkspaceContextProvider.swift
-          - Providers/WindowContextProvider.swift
-      - path: Sources/App/Island/IslandTypes.swift
-      - path: Sources/App/Island/WeatherAmbiance.swift
-      - path: Sources/App/Island/SpokenAnswer.swift
+      - path: Sources/App/Contracts/CharacterCommands.swift
+      - path: Sources/App/Contracts/IslandLookTypes.swift
+      - path: Sources/App/Contracts/EventAnimations.swift
+      - path: Sources/App/Contracts/BotStateTypes.swift
+      - path: Sources/App/Modules/ModuleCategory.swift
+      - path: Sources/App/Core/AppLanguage.swift
+      - path: Sources/App/Core/StudioMode.swift
       - path: Sources/App/App/AppIdentity.swift
       - path: Sources/App/App/SoundEngine.swift
       - path: Resources/sounds
         buildPhase: resources
         type: folder
-      - path: Sources/App/Link
       - path: Sources/iOSShared
       - path: Sources/App/Localization/Localizable.xcstrings
     dependencies:
       - target: YumiPhoneWidgets
-      - target: YumiPhoneNotify
-    # Generated from here (XcodeGen rewrites the file): the link with the Mac goes through the
-    # person's private CloudKit database, and CloudKit wakes the app with silent pushes.
+    # Generated from here (XcodeGen rewrites the file). No iCloud and no push: the companion
+    # keeps everything on the iPhone and only schedules local notifications.
     entitlements:
       path: Resources/YumiPhone.entitlements
       properties:
-        com.apple.developer.icloud-container-identifiers: [iCloud.app.yumi]
-        com.apple.developer.icloud-services: [CloudKit]
-        # The same database as the Mac's, whatever the build
-        com.apple.developer.icloud-container-environment: Production
-        aps-environment: development
         # Shared with the widgets: what Yumi says now, and his pictures
         com.apple.security.application-groups: [group.app.yumi]
     info:
@@ -150,7 +111,7 @@ targets:
         CFBundleDisplayName: Yumi
         CFBundleShortVersionString: "0.1.0"
         CFBundleVersion: "2"
-        # Only the system encryption (HTTPS, CloudKit): TestFlight no longer asks at each build
+        # Only the system encryption: TestFlight no longer asks at each build
         ITSAppUsesNonExemptEncryption: false
         # The colour of the opening (PhoneSplash): the system shows it before the app draws
         UILaunchScreen:
@@ -176,101 +137,6 @@ targets:
         CODE_SIGN_ENTITLEMENTS: Resources/YumiPhone.entitlements
       configs:
         # An iPhone only runs signed apps: unlike the Mac's Debug builds, these are signed
-        Debug:
-          CODE_SIGNING_ALLOWED: YES
-          CODE_SIGNING_REQUIRED: YES
-
-  # Yumi's notifications held down: the real, animated Yumi (a notification's expanded view
-  # runs like an app). The same shared code as the iPhone app, without its screens.
-  YumiPhoneNotify:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: Sources/iOSNotify
-      # The same parts the tests compile without the app, minus what only a Mac can do
-      - path: Sources/App/Contracts
-      - path: Sources/App/Character
-        excludes:
-          - BotCanvasView.swift
-          - YumiGallery.swift
-      - path: Sources/App/Core
-        excludes:
-          - HookLauncher.swift
-          - Chat/ClaudeCLI.swift
-      - path: Sources/App/Memory
-      - path: Sources/App/Initiative
-        excludes:
-          - InitiativeDriver.swift
-      - path: Sources/App/Permissions
-      - path: Sources/App/AgentRuntime
-        excludes:
-          - Providers/ClaudeCodeLLMProvider.swift
-          - Providers/ClaudeCodeLive.swift
-      # The modules' data and stores; their Mac side (NSWorkspace, AppleScript, IOKit) stays out
-      - path: Sources/App/Modules
-        excludes:
-          - Mail/MailApp.swift
-          - Mail/GmailModule.swift
-          - ClaudeCode/ClaudeCodeModule.swift
-          - ClaudeCode/TerminalTab.swift
-          - ScreenTime/ScreenTimeModule.swift
-          - Notion/NotionModule.swift
-          - Notes/NotesModule.swift
-          - Music/MusicModule.swift
-          - GitHub/GitHubModule.swift
-          - Agenda/AgendaModule.swift
-          - Weather/WeatherModule.swift
-          - Music/AudioActivity.swift
-          - AgentBridges.swift
-          - Notion/NotionAgentStore.swift
-      - path: Sources/App/Context
-        excludes:
-          - Providers/WorkspaceContextProvider.swift
-          - Providers/WindowContextProvider.swift
-      - path: Sources/App/Island/IslandTypes.swift
-      - path: Sources/App/Island/WeatherAmbiance.swift
-      - path: Sources/App/Island/SpokenAnswer.swift
-      - path: Sources/App/App/AppIdentity.swift
-      - path: Sources/App/App/SoundEngine.swift
-      - path: Sources/App/Link
-      - path: Sources/iOSShared
-        excludes:
-          # The widgets' snapshot: the notifications have no use of it
-          - YumiCompanionSnapshot.swift
-      - path: Sources/App/Localization/Localizable.xcstrings
-    entitlements:
-      path: Resources/YumiPhoneNotify.entitlements
-      properties:
-        com.apple.security.application-groups: [group.app.yumi]
-    info:
-      path: Resources/InfoPhoneNotify.plist
-      properties:
-        CFBundleDisplayName: Yumi
-        CFBundleShortVersionString: "0.1.0"
-        CFBundleVersion: "2"
-        YumiCloudKitContainer: iCloud.app.yumi
-        NSExtension:
-          NSExtensionPointIdentifier: com.apple.usernotifications.content-extension
-          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).NotificationViewController
-          NSExtensionAttributes:
-            UNNotificationExtensionCategory: [yumi.approval, yumi.weather]
-            UNNotificationExtensionInitialContentSizeRatio: 0.6
-            UNNotificationExtensionDefaultContentHidden: true
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.yumi.iphone.notify
-        PRODUCT_NAME: YumiPhoneNotify
-        INFOPLIST_FILE: Resources/InfoPhoneNotify.plist
-        CODE_SIGN_ENTITLEMENTS: Resources/YumiPhoneNotify.entitlements
-        TARGETED_DEVICE_FAMILY: "1"
-        IPHONEOS_DEPLOYMENT_TARGET: "18.0"
-        ENABLE_HARDENED_RUNTIME: NO
-        DEVELOPMENT_TEAM: J5U6R6ZV6K
-        CODE_SIGN_STYLE: Automatic
-        CODE_SIGN_IDENTITY: "Apple Development"
-        OTHER_CODE_SIGN_FLAGS: ""
-        SKIP_INSTALL: YES
-      configs:
         Debug:
           CODE_SIGNING_ALLOWED: YES
           CODE_SIGNING_REQUIRED: YES
@@ -327,7 +193,6 @@ targets:
           - iOS/**
           - iOSShared/**
           - iOSWidgets/**
-          - iOSNotify/**
           # The iPhone companion's game: the Mac has no use for it
           - App/Companion/**
       - path: Assets.xcassets
@@ -396,7 +261,6 @@ targets:
           - iOS/**
           - iOSShared/**
           - iOSWidgets/**
-          - iOSNotify/**
           # The iPhone companion's game: the Mac has no use for it
           - App/Companion/**
       - path: Assets.xcassets

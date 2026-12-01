@@ -19,7 +19,7 @@ enum PhoneWidgetPublisher {
     /// What the pictures were drawn with, so that they are drawn again only when his look changes.
     private static let lookKey = "companionWidgetLook"
     /// Raised when the way they are drawn changes, so that the pictures already saved are drawn again.
-    private static let drawing = 2
+    private static let drawing = 3
     /// The changes that reload the widgets at once: asleep, level, anecdote read, craving.
     private struct Big: Equatable {
         var asleep: Bool
@@ -136,11 +136,28 @@ private struct StillYumi: View {
             engine.setMood(mood)
             if let gaze { engine.setGaze(gaze) }
             // He fills the picture: a widget shows him small enough as it is
-            let frame = CGRect(origin: .zero, size: size).insetBy(dx: size.width * 0.07, dy: size.height * 0.1)
+            let full = CGRect(origin: .zero, size: size).insetBy(dx: size.width * 0.07, dy: size.height * 0.1)
                 .offsetBy(dx: 0, dy: size.height * 0.04)
+            // Whatever his growth, he fills it the same: the renderer scales the whole of him by
+            // `growth.shape.scale` around his base, so the frame is scaled by the inverse around
+            // the same point. His base stays where the child's is, and the room above his head
+            // (sprout, antenna, star crown, head costumes) is the child's room.
+            let frame = Self.frame(full, growth: growth)
             let start = Date()
             for step in 0...Int(moment * 30) { engine.advance(to: start.addingTimeInterval(Double(step) / 30)) }
             engine.draw(context: context, frame: frame)
         }
+    }
+
+    /// `full` grown by 1 / `growth.shape.scale` around Yumi's base, which the renderer puts at
+    /// (50, 76) of its 100 × 84 box, the box centred on the frame (BotEngine.draw, no particles).
+    static func frame(_ full: CGRect, growth: YumiGrowth) -> CGRect {
+        let k = 1 / growth.shape.scale
+        guard k != 1 else { return full }
+        let unit = BotEngine.unit(for: full)
+        let base = CGPoint(x: full.midX, y: full.midY + 34 * unit)
+        let size = CGSize(width: full.width * k, height: full.height * k)
+        return CGRect(x: base.x - size.width / 2, y: base.y - 34 * unit * k - size.height / 2,
+                      width: size.width, height: size.height)
     }
 }
