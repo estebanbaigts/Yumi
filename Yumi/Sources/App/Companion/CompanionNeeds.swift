@@ -9,11 +9,12 @@ enum Need: String, Codable, CaseIterable, Sendable {
 /// one another: dirty for too long, he falls ill; hungry or tired, he gets grumpy. He never dies:
 /// his health stops at `healthFloor`, and at worst he sulks.
 struct Needs: Codable, Equatable, Sendable {
-    var hunger: Double = 80
-    var sleep: Double = 80
-    var hygiene: Double = 80
-    var mood: Double = 80
-    var health: Double = 100
+    // Each stays within its bounds however it is changed (`needs.mood += 10` included)
+    var hunger: Double = 80 { didSet { hunger = min(100, max(0, hunger)) } }
+    var sleep: Double = 80 { didSet { sleep = min(100, max(0, sleep)) } }
+    var hygiene: Double = 80 { didSet { hygiene = min(100, max(0, hygiene)) } }
+    var mood: Double = 80 { didSet { mood = min(100, max(0, mood)) } }
+    var health: Double = 100 { didSet { health = min(100, max(Self.healthFloor, health)) } }
 
     static let healthFloor: Double = 20
     /// Below this, he sulks: he answers less and refuses some games.

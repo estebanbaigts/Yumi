@@ -141,10 +141,11 @@ struct PhoneHomeView: View {
     }
 
     private var actions: some View {
-        HStack(spacing: u(7)) {
+        HStack(spacing: u(6)) {
             PhoneActionButton(emoji: "🍙", title: loc("Manger")) { drawer = .food }
             PhoneActionButton(emoji: "🤗", title: loc("Câlin")) { drawer = .hug }
             PhoneActionButton(emoji: "🫧", title: loc("Soins")) { drawer = .care }
+            PhoneActionButton(emoji: "🎮", title: loc("Jouer")) { phone.tab = .jeux }
             PhoneActionButton(emoji: state.asleep ? "☀️" : "🌙", title: state.asleep ? loc("Réveil") : loc("Dodo")) {
                 game.toggleSleep()
             }

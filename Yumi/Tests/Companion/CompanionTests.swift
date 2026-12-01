@@ -90,6 +90,18 @@ private func fresh(_ now: Date = at(1, 9)) -> Companion { Companion(now: now, ca
         #expect(needs.mood == 50)
         #expect(needs.hunger == 72)
     }
+
+    @Test func aNeedStaysWithinItsBounds() {
+        var needs = Needs(hunger: 98, sleep: 3, hygiene: 80, mood: 95, health: 25)
+        needs.mood += 10
+        needs.hunger += 15
+        needs.sleep -= 8
+        needs.health -= 30
+        #expect(needs.mood == 100)
+        #expect(needs.hunger == 100)
+        #expect(needs.sleep == 0)
+        #expect(needs.health == Needs.healthFloor)
+    }
 }
 
 @Suite struct CompanionProgressTests {

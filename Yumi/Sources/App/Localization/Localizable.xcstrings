@@ -17925,32 +17925,12 @@
         }
       }
     },
-    "Bientôt, des jeux rien que pour nous deux.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Soon, games just for the two of us."
-          }
-        }
-      }
-    },
     "Bientôt, ma garde-robe : chapeaux, lunettes, écharpes… J'ai hâte.": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Soon, my wardrobe: hats, glasses, scarves… I can't wait."
-          }
-        }
-      }
-    },
-    "Bientôt, mon carnet : mes niveaux, mes évolutions et tout ce que je t'ai appris.": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Soon, my journal: my levels, my evolutions and everything I've taught you."
           }
         }
       }
@@ -20611,6 +20591,2016 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap to close"
+          }
+        }
+      }
+    },
+    "Mmh… zzz… encore…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mmm… zzz… more…"
+          }
+        }
+      }
+    },
+    "Je ne rigolerai pas. Hi… Non ! Je boude.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I won't laugh. Hee… No! I'm sulking."
+          }
+        }
+      }
+    },
+    "Hihi… haaa… Trop fatigué pour rire.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hee hee… yaaawn… Too tired to laugh."
+          }
+        }
+      }
+    },
+    "Doucement… Rire, ça me fait tousser.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gently… Laughing makes me cough."
+          }
+        }
+      }
+    },
+    "Un bisou ne suffira pas. Bon… peut-être deux.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One kiss won't do it. Well… maybe two."
+          }
+        }
+      }
+    },
+    "Smack… Un bisou tout endormi, ça compte aussi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smooch… A sleepy kiss counts too."
+          }
+        }
+      }
+    },
+    "Un bisou magique ? Ça va déjà un peu mieux.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A magic kiss? I feel a little better already."
+          }
+        }
+      }
+    },
+    "Check tout mou. Je n'ai pas encore pardonné.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A floppy bump. I haven't forgiven you yet."
+          }
+        }
+      }
+    },
+    "Check au ralenti… Pouf.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slow-motion bump… Poof."
+          }
+        }
+      }
+    },
+    "Un petit check tout doux. Je garde mes forces.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A tiny gentle bump. I'm saving my strength."
+          }
+        }
+      }
+    },
+    "Pas la tête, je boude. Un peu à gauche quand même.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not the head, I'm sulking. A bit to the left, though."
+          }
+        }
+      }
+    },
+    "Continue… je vais m'endormir comme ça.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep going… I'll fall asleep like this."
+          }
+        }
+      }
+    },
+    "Ça calme ma tête qui tourne. Merci.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That calms my spinning head. Thanks."
+          }
+        }
+      }
+    },
+    "Repose-moi ! … Bon, encore cinq secondes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put me down! … Fine, five more seconds."
+          }
+        }
+      }
+    },
+    "Porte-moi jusqu'au lit, tant que tu y es.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Carry me to bed while you're at it."
+          }
+        }
+      }
+    },
+    "Tout doux… J'ai le ventre qui fait des vagues.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gently… My tummy is making waves."
+          }
+        }
+      }
+    },
+    "Je fonds un peu. Juste un peu, hein !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm melting a little. Just a little, okay!"
+          }
+        }
+      }
+    },
+    "Mmh… On fait une sieste comme ça ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mmm… Can we nap like this?"
+          }
+        }
+      }
+    },
+    "C'est le meilleur des médicaments.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's the best medicine there is."
+          }
+        }
+      }
+    },
+    "Mon nez boude aussi. Il a le droit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My nose is sulking too. It's allowed."
+          }
+        }
+      }
+    },
+    "Nez contre nez… et dodo contre dodo.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nose to nose… and snooze to snooze."
+          }
+        }
+      }
+    },
+    "Attention, mon nez coule un peu…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Careful, my nose is a bit runny…"
+          }
+        }
+      }
+    },
+    "Je ne lève pas la main. Bon, un doigt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm not raising my hand. Okay, one finger."
+          }
+        }
+      }
+    },
+    "Tape-m'en… deux. Je n'ai plus de force.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give me… two. I'm all out of energy."
+          }
+        }
+      }
+    },
+    "Un cinq tout léger, sinon tout tourne.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A very light five, or everything spins."
+          }
+        }
+      }
+    },
+    "Je boude en tournant. C'est encore plus fort.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sulking while spinning. That's next-level sulking."
+          }
+        }
+      }
+    },
+    "Ça tourne, ça tourne… Je vois des moutons.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Round and round… I'm seeing sheep."
+          }
+        }
+      }
+    },
+    "Stop ! Mon ventre n'est pas d'accord.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop! My tummy disagrees."
+          }
+        }
+      }
+    },
+    "Bon. Là, je ne peux plus bouder. C'est de la triche.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okay. Now I can't sulk anymore. That's cheating."
+          }
+        }
+      }
+    },
+    "Un câlin géant, une couette géante. Parfait.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A giant hug, a giant blanket. Perfect."
+          }
+        }
+      }
+    },
+    "Serre fort… Ça fait fuir les microbes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Squeeze tight… It scares the germs away."
+          }
+        }
+      }
+    },
+    "Tic ! Hé, ça chatouille le front.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flick! Hey, that tickles my forehead."
+          }
+        }
+      }
+    },
+    "Une pichenette ? Je note ça dans mon carnet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A flick? I'm writing that down in my notebook."
+          }
+        }
+      }
+    },
+    "Je suis réveillé ! … Presque.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm awake! … Almost."
+          }
+        }
+      }
+    },
+    "Aïe, pas aujourd'hui… Je suis tout fragile.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouch, not today… I'm all fragile."
+          }
+        }
+      }
+    },
+    "Merci, coach ! Je me sens capable de tout.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thanks, coach! I feel like I can do anything."
+          }
+        }
+      }
+    },
+    "Pas de tape. Mon dos boude aussi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pats. My back is sulking too."
+          }
+        }
+      }
+    },
+    "Doucement, je vais tomber… de sommeil.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Easy, or I'll drop… off to sleep."
+          }
+        }
+      }
+    },
+    "Kof kof ! Ah, ça débouche.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cough cough! Oh, that clears things up."
+          }
+        }
+      }
+    },
+    "Une mèche par ici… Trop beau, non ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A little curl here… Looking sharp, right?"
+          }
+        }
+      }
+    },
+    "Je me décoiffe exprès. Voilà.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm messing it up on purpose. There."
+          }
+        }
+      }
+    },
+    "Coiffe-moi pour dormir, c'est important.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Do my hair for bed, it's important."
+          }
+        }
+      }
+    },
+    "Au moins, je serai bien coiffé pour être malade.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At least my hair will look nice while I'm sick."
+          }
+        }
+      }
+    },
+    "Merci, merci ! Je signe des autographes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you, thank you! Autographs this way."
+          }
+        }
+      }
+    },
+    "Applaudir ne marchera pas. Continue quand même.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clapping won't work. Keep going anyway."
+          }
+        }
+      }
+    },
+    "Moins fort… Mes oreilles dorment déjà.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not so loud… My ears are already asleep."
+          }
+        }
+      }
+    },
+    "Je salue depuis mon lit. Bravo, moi !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bowing from my bed. Bravo, me!"
+          }
+        }
+      }
+    },
+    "Pile au milieu. Tu vises bien !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right in the middle. Nice aim!"
+          }
+        }
+      }
+    },
+    "Le front, c'est déloyal. Ça marche trop bien.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The forehead is unfair. It works too well."
+          }
+        }
+      }
+    },
+    "Un bisou de bonne nuit ? Déjà ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A goodnight kiss? Already?"
+          }
+        }
+      }
+    },
+    "Tu prends ma température ? J'ai un peu chaud.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking my temperature? I'm a bit warm."
+          }
+        }
+      }
+    },
+    "Coude contre coude. La classe absolue.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elbow to elbow. Peak style."
+          }
+        }
+      }
+    },
+    "Mon coude ne te parle pas.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My elbow isn't talking to you."
+          }
+        }
+      }
+    },
+    "Check du coude… sans ouvrir les yeux.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elbow bump… without opening my eyes."
+          }
+        }
+      }
+    },
+    "Le coude, c'est malin : pas de microbes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elbows are smart: no germs."
+          }
+        }
+      }
+    },
+    "Joli ! Mais je ne suis pas fatigué. Pas du tout.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pretty! But I'm not tired. Not one bit."
+          }
+        }
+      }
+    },
+    "Je boude en musique. C'est plus classe.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sulking to music. Much classier."
+          }
+        }
+      }
+    },
+    "Encore un couplet… et… zzz…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One more verse… and… zzz…"
+          }
+        }
+      }
+    },
+    "Chante encore. Ça soigne mieux que le sirop.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep singing. It works better than cough syrup."
+          }
+        }
+      }
+    },
+    "Prrrt ! Hahaha ! On dirait un prout !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pfffft! Hahaha! It sounds like a toot!"
+          }
+        }
+      }
+    },
+    "Pas le ventre ! Hihi… Non. Je boude. Hihi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not the tummy! Hee hee… No. I'm sulking. Hee hee."
+          }
+        }
+      }
+    },
+    "Prrrt… Même mon ventre rigole en dormant.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pfffft… Even my tummy laughs in its sleep."
+          }
+        }
+      }
+    },
+    "Pas le ventre, il gargouille déjà assez.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not the tummy, it's gurgling enough already."
+          }
+        }
+      }
+    },
+    "Pas les pieds ! Si, les pieds ! Hihihi !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not the feet! Yes, the feet! Hee hee hee!"
+          }
+        }
+      }
+    },
+    "Mes pieds ne sont pas chatouilleux. Hi. Pas du tout.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My feet aren't ticklish. Hee. Not at all."
+          }
+        }
+      }
+    },
+    "Mes pieds dorment déjà. Ils ne sentent ri… hihi !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My feet are already asleep. They can't feel a th… hee hee!"
+          }
+        }
+      }
+    },
+    "Hihi… Doucement, j'ai les pieds tout froids.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hee hee… Gently, my feet are freezing."
+          }
+        }
+      }
+    },
+    "Ahhh… Tu as des mains en or.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahhh… You've got golden hands."
+          }
+        }
+      }
+    },
+    "Je suis toujours fâché… Oh, là, oui… Fâché, je disais.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm still cross… Ooh, right there… Cross, I said."
+          }
+        }
+      }
+    },
+    "Massage plus fatigue égale ronflement.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Massage plus tiredness equals snoring."
+          }
+        }
+      }
+    },
+    "Ça détend tout. Même les microbes se reposent.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That relaxes everything. Even the germs are chilling."
+          }
+        }
+      }
+    },
+    "On danse ! Regarde mon pas spécial !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's dance! Check out my special move!"
+          }
+        }
+      }
+    },
+    "Je ne danse pas. C'est mon pied qui bouge tout seul.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm not dancing. My foot just moves by itself."
+          }
+        }
+      }
+    },
+    "Un slow, alors. Tout, tout lent.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A slow dance, then. Very, very slow."
+          }
+        }
+      }
+    },
+    "Je danse avec les yeux. C'est tout ce que je peux.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm dancing with my eyes. That's all I've got."
+          }
+        }
+      }
+    },
+    "Une plume ! Ah… ah… ATCHOUM ! Hihi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A feather! Ah… ah… ACHOO! Hee hee."
+          }
+        }
+      }
+    },
+    "Range cette plume. Hihi. Range-la, j'ai dit !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put that feather away. Hee hee. I said away!"
+          }
+        }
+      }
+    },
+    "Une plume, douce comme un oreiller…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A feather, soft as a pillow…"
+          }
+        }
+      }
+    },
+    "Atchoum ! Pas la plume, j'ai le nez tout fragile.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achoo! Not the feather, my nose is all fragile."
+          }
+        }
+      }
+    },
+    "Tout le monde dans le câlin ! Même toi, le coussin.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyone into the hug! You too, cushion."
+          }
+        }
+      }
+    },
+    "Aucune bouderie ne résiste à un câlin de groupe.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No sulk survives a group hug."
+          }
+        }
+      }
+    },
+    "On reste comme ça, tous ensemble, et on dort.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's stay like this, all together, and sleep."
+          }
+        }
+      }
+    },
+    "Tout ce monde pour moi ? Je guéris déjà.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All this for me? I'm healing already."
+          }
+        }
+      }
+    },
+    "Des cils qui chatouillent… C'est un bisou de luxe.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tickly eyelashes… That's a deluxe kiss."
+          }
+        }
+      }
+    },
+    "Je ferme les yeux pour ne pas te voir. Oups, ça fait un bisou.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm closing my eyes so I can't see you. Oops, that's a kiss."
+          }
+        }
+      }
+    },
+    "Mes paupières sont déjà lourdes… Bonne nuit, papillon.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My eyelids are already heavy… Night night, butterfly."
+          }
+        }
+      }
+    },
+    "Léger comme un papillon. Parfait pour aujourd'hui.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light as a butterfly. Perfect for today."
+          }
+        }
+      }
+    },
+    "Plus haut ! Plus haut ! Je touche les nuages !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Higher! Higher! I can touch the clouds!"
+          }
+        }
+      }
+    },
+    "Je boude… mais plus haut, s'il te plaît.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm sulking… but higher, please."
+          }
+        }
+      }
+    },
+    "Doucement… comme un bateau… zzz.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gently… like a boat… zzz."
+          }
+        }
+      }
+    },
+    "Pas trop haut, mon ventre a le mal de mer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not too high, my tummy gets seasick."
+          }
+        }
+      }
+    },
+    "Merci… Je bâille, mais j'ai aimé.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thanks… I'm yawning, but I loved it."
+          }
+        }
+      }
+    },
+    "Merci, ça me fait du bien.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thanks, that does me good."
+          }
+        }
+      }
+    },
+    "Glisse le doigt, ou touche l'endroit où il doit aller.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slide your finger, or touch where he should go."
+          }
+        }
+      }
+    },
+    "Mettre en pause": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pause"
+          }
+        }
+      }
+    },
+    "Quitter la partie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quit the game"
+          }
+        }
+      }
+    },
+    "Score": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score"
+          }
+        }
+      }
+    },
+    "%lld points, %lld fraises": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld points, %lld strawberries"
+          }
+        }
+      }
+    },
+    "%lld s": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld s"
+          }
+        }
+      }
+    },
+    "%lld secondes restantes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld seconds left"
+          }
+        }
+      }
+    },
+    "Go !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go!"
+          }
+        }
+      }
+    },
+    "Balaie vers le haut ou le bas pour le déplacer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe up or down to move him."
+          }
+        }
+      }
+    },
+    "🔥 %lld d'affilée · ×2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🔥 %lld in a row · ×2"
+          }
+        }
+      }
+    },
+    "Attrape-fraises": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strawberry Catch"
+          }
+        }
+      }
+    },
+    "20 secondes pour remplir son ventre. Il ne sait pas viser, alors c'est toi qui le guides.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 seconds to fill his tummy. He can't aim, so you guide him."
+          }
+        }
+      }
+    },
+    "Fraise": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strawberry"
+          }
+        }
+      }
+    },
+    "son fruit préféré": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "his favourite fruit"
+          }
+        }
+      }
+    },
+    "Autres fruits": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other fruit"
+          }
+        }
+      }
+    },
+    "Cupcake doré": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Golden cupcake"
+          }
+        }
+      }
+    },
+    "rare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rare"
+          }
+        }
+      }
+    },
+    "Brocoli et piment": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Broccoli and chilli"
+          }
+        }
+      }
+    },
+    "il déteste": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "he hates them"
+          }
+        }
+      }
+    },
+    "5 prises d'affilée": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 catches in a row"
+          }
+        }
+      }
+    },
+    "C'est parti !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let's go!"
+          }
+        }
+      }
+    },
+    "Les fraises attendent en l'air. Elles sont polies.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The strawberries are waiting in mid-air. They're very polite."
+          }
+        }
+      }
+    },
+    "points": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "points"
+          }
+        }
+      }
+    },
+    "fraises": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "strawberries"
+          }
+        }
+      }
+    },
+    "intrus avalés": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "yucky bites"
+          }
+        }
+      }
+    },
+    "note de la partie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "round score"
+          }
+        }
+      }
+    },
+    "Terminer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish"
+          }
+        }
+      }
+    },
+    "Rejouer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play again"
+          }
+        }
+      }
+    },
+    "Incroyable !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amazing!"
+          }
+        }
+      }
+    },
+    "Il a le ventre plein, et il est fier de toi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "His tummy is full, and he's proud of you."
+          }
+        }
+      }
+    },
+    "Bien joué !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well played!"
+          }
+        }
+      }
+    },
+    "Il se régale. On en refait une ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "He's loving it. Another round?"
+          }
+        }
+      }
+    },
+    "Trop de brocoli…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Too much broccoli…"
+          }
+        }
+      }
+    },
+    "Il a le ventre tout vert. On en refait une, plus prudente ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "His tummy has gone all green. One more, a little more carefully?"
+          }
+        }
+      }
+    },
+    "Pas mal !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not bad!"
+          }
+        }
+      }
+    },
+    "Il a encore un petit creux. Une autre ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "He's still a little peckish. Another one?"
+          }
+        }
+      }
+    },
+    "Mode fraises activé. Je suis prêt !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strawberry mode on. I'm ready!"
+          }
+        }
+      }
+    },
+    "Un cupcake doré !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A golden cupcake!"
+          }
+        }
+      }
+    },
+    "Fraise !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Strawberry!"
+          }
+        }
+      }
+    },
+    "Encore !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More!"
+          }
+        }
+      }
+    },
+    "Délicieux !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delicious!"
+          }
+        }
+      }
+    },
+    "Ça pique !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's spicy!"
+          }
+        }
+      }
+    },
+    "De l'eau, vite !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Water, quick!"
+          }
+        }
+      }
+    },
+    "Trahison !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betrayal!"
+          }
+        }
+      }
+    },
+    "Beurk !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yuck!"
+          }
+        }
+      }
+    },
+    "Pas le brocoli !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not the broccoli!"
+          }
+        }
+      }
+    },
+    "Combo ×2 !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Combo ×2!"
+          }
+        }
+      }
+    },
+    "6 coups sans erreur : 100 points": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 moves without a mistake: 100 points"
+          }
+        }
+      }
+    },
+    "Bien joué ! On en refait une ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well played! Another one?"
+          }
+        }
+      }
+    },
+    "Bravo !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bravo!"
+          }
+        }
+      }
+    },
+    "Carte cachée": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hidden card"
+          }
+        }
+      }
+    },
+    "Ce jeu arrive au niveau %lld. Encore un peu de patience !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game comes at level %lld. A little more patience!"
+          }
+        }
+      }
+    },
+    "Ce jeu n'est pas encore prêt. Il arrive bientôt !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This game isn't ready yet. It's coming soon!"
+          }
+        }
+      }
+    },
+    "Chaque coup en plus coûte quelques points": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each extra move costs a few points"
+          }
+        }
+      }
+    },
+    "Choisis un jeu, je suis prêt !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick a game, I'm ready!"
+          }
+        }
+      }
+    },
+    "Chut… je dors. Réveille-moi d'abord, et on joue.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shh… I'm sleeping. Wake me up first, then we play."
+          }
+        }
+      }
+    },
+    "Coups": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moves"
+          }
+        }
+      }
+    },
+    "Dans %@, sur 100 points": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %@, out of 100 points"
+          }
+        }
+      }
+    },
+    "De nouveaux jeux arrivent en montant de niveau. Jouer rend Yumi joyeux, mais le fatigue un peu et lui donne faim.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New games arrive as you level up. Playing makes Yumi happy, but it tires him a little and makes him hungry."
+          }
+        }
+      }
+    },
+    "Défi du jour réussi ! On forme une sacrée équipe.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily challenge done! We make quite a team."
+          }
+        }
+      }
+    },
+    "Défi du jour réussi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily challenge done"
+          }
+        }
+      }
+    },
+    "Défi du jour": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily challenge"
+          }
+        }
+      }
+    },
+    "Guide-le pour attraper les fruits qui tombent. Gare aux brocolis !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guide him to catch the falling fruit. Watch out for broccoli!"
+          }
+        }
+      }
+    },
+    "Je boude… Mais une petite partie pourrait me faire changer d'avis.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm sulking… But a little game might change my mind."
+          }
+        }
+      }
+    },
+    "Je suis un peu fatigué… Une partie, pas plus.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm a bit tired… One game, no more."
+          }
+        }
+      }
+    },
+    "Jouer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        }
+      }
+    },
+    "Le score, on s'en fiche : on a joué ensemble !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Who cares about the score: we played together!"
+          }
+        }
+      }
+    },
+    "Marque au moins %lld points": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score at least %lld points"
+          }
+        }
+      }
+    },
+    "Memory des grimaces": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funny-face memory"
+          }
+        }
+      }
+    },
+    "On joue ? J'ai des fourmis dans la gelée !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shall we play? My jelly is all fidgety!"
+          }
+        }
+      }
+    },
+    "On s'entraîne encore un peu, et on va tout casser.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A little more practice and we'll smash it."
+          }
+        }
+      }
+    },
+    "Oups… Ce n'était pas notre jour. On recommence ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oops… Not our day. Shall we try again?"
+          }
+        }
+      }
+    },
+    "Paires": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pairs"
+          }
+        }
+      }
+    },
+    "Pas facile, hein ? La prochaine sera la bonne.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not easy, huh? Next time's the one."
+          }
+        }
+      }
+    },
+    "Pas mal du tout ! Je me suis bien amusé.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not bad at all! I had fun."
+          }
+        }
+      }
+    },
+    "Pour jouer, il faut d'abord le réveiller.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To play, wake him up first."
+          }
+        }
+      }
+    },
+    "Prends ton temps : le chrono est juste pour le plaisir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take your time: the clock is just for fun"
+          }
+        }
+      }
+    },
+    "Quel score ! On forme une équipe de champions.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What a score! We're a team of champions."
+          }
+        }
+      }
+    },
+    "Record %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best %lld"
+          }
+        }
+      }
+    },
+    "Relever": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take it on"
+          }
+        }
+      }
+    },
+    "Rend Yumi joyeux, donne de l'XP et des pièces, et le fatigue un peu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Makes Yumi happy, gives XP and coins, and tires him a little."
+          }
+        }
+      }
+    },
+    "Retrouve les paires de grimaces en un minimum de coups.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find the pairs of funny faces in as few moves as you can."
+          }
+        }
+      }
+    },
+    "Réveiller": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wake up"
+          }
+        }
+      }
+    },
+    "Se débloque au niveau %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlocks at level %lld"
+          }
+        }
+      }
+    },
+    "Six grimaces de Yumi, cachées deux fois chacune. Retourne les cartes deux par deux et retrouve les paires.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Six of Yumi's funny faces, each hidden twice. Turn the cards over two at a time and find the pairs."
+          }
+        }
+      }
+    },
+    "Temps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "Tous les jeux": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All games"
+          }
+        }
+      }
+    },
+    "Waouh ! Tu assures à ce jeu. Et moi aussi, un peu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wow! You rock at this game. And so do I, a little."
+          }
+        }
+      }
+    },
+    "Yumi content": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Happy Yumi"
+          }
+        }
+      }
+    },
+    "Yumi curieux": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Curious Yumi"
+          }
+        }
+      }
+    },
+    "Yumi dort": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yumi is sleeping"
+          }
+        }
+      }
+    },
+    "Yumi qui boude": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sulking Yumi"
+          }
+        }
+      }
+    },
+    "Yumi qui dort": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleeping Yumi"
+          }
+        }
+      }
+    },
+    "Yumi qui fait un clin d'œil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Winking Yumi"
+          }
+        }
+      }
+    },
+    "Yumi surpris": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surprised Yumi"
+          }
+        }
+      }
+    },
+    "Zzz… On jouera quand je serai réveillé.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zzz… We'll play when I'm awake."
+          }
+        }
+      }
+    },
+    "%lld points": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld points"
+          }
+        }
+      }
+    },
+    "coups": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "moves"
+          }
+        }
+      }
+    },
+    "de partie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "played"
+          }
+        }
+      }
+    },
+    "encore %lld h": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld h left"
+          }
+        }
+      }
+    },
+    "encore %lld min": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld min left"
+          }
+        }
+      }
+    },
+    "paires": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pairs"
+          }
+        }
+      }
+    },
+    "⭐ %lld–%lld XP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "⭐ %1$lld–%2$lld XP"
+          }
+        }
+      }
+    },
+    "💗 Humeur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "💗 Mood"
+          }
+        }
+      }
+    },
+    "💤 Le fatigue": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "💤 Tiring"
+          }
+        }
+      }
+    },
+    "🔒 Niv. %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🔒 Lv. %lld"
+          }
+        }
+      }
+    },
+    "🪙 Pièces": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🪙 Coins"
+          }
+        }
+      }
+    },
+    "%@, paire trouvée": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, pair found"
           }
         }
       }

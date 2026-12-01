@@ -1179,6 +1179,23 @@
       "emoji": "💆"
     },
     {
+      "id": "calin-doux",
+      "name": {
+        "fr": "Câlin tout doux",
+        "en": "Gentle hug"
+      },
+      "emoji": "🫶"
+    },
+    {
+      "id": "pichenette",
+      "name": {
+        "fr": "Pichenette",
+        "en": "Flick"
+      },
+      "emoji": "👆",
+      "level": 2
+    },
+    {
       "id": "porter",
       "name": {
         "fr": "Porter",
@@ -1188,12 +1205,22 @@
       "level": 3
     },
     {
-      "id": "calin-doux",
+      "id": "tape-dos",
       "name": {
-        "fr": "Câlin tout doux",
-        "en": "Gentle hug"
+        "fr": "Tape dans le dos",
+        "en": "Pat on the back"
       },
-      "emoji": "🫶"
+      "emoji": "🤚",
+      "level": 4
+    },
+    {
+      "id": "coiffer",
+      "name": {
+        "fr": "Coiffer la mèche",
+        "en": "Comb his hair"
+      },
+      "emoji": "🪮",
+      "level": 5
     },
     {
       "id": "bisou-esquimau",
@@ -1205,6 +1232,15 @@
       "level": 6
     },
     {
+      "id": "applaudir",
+      "name": {
+        "fr": "Applaudir",
+        "en": "Applause"
+      },
+      "emoji": "👏",
+      "level": 7
+    },
+    {
       "id": "high-five",
       "name": {
         "fr": "Tape-m'en cinq",
@@ -1212,6 +1248,60 @@
       },
       "emoji": "🙌",
       "level": 8
+    },
+    {
+      "id": "bisou-front",
+      "name": {
+        "fr": "Bisou sur le front",
+        "en": "Forehead kiss"
+      },
+      "emoji": "💋",
+      "level": 9
+    },
+    {
+      "id": "check-coude",
+      "name": {
+        "fr": "Check du coude",
+        "en": "Elbow bump"
+      },
+      "emoji": "💪",
+      "level": 10
+    },
+    {
+      "id": "berceuse",
+      "name": {
+        "fr": "Berceuse",
+        "en": "Lullaby"
+      },
+      "emoji": "🎶",
+      "level": 11
+    },
+    {
+      "id": "souffler-ventre",
+      "name": {
+        "fr": "Souffler sur le ventre",
+        "en": "Belly raspberry"
+      },
+      "emoji": "🌬️",
+      "level": 12
+    },
+    {
+      "id": "chatouilles-pieds",
+      "name": {
+        "fr": "Chatouilles des pieds",
+        "en": "Foot tickles"
+      },
+      "emoji": "🦶",
+      "level": 14
+    },
+    {
+      "id": "massage",
+      "name": {
+        "fr": "Massage",
+        "en": "Massage"
+      },
+      "emoji": "👐",
+      "level": 16
     },
     {
       "id": "faire-tourner",
@@ -1223,6 +1313,24 @@
       "level": 18
     },
     {
+      "id": "danse",
+      "name": {
+        "fr": "Danser ensemble",
+        "en": "Dance together"
+      },
+      "emoji": "🪩",
+      "level": 20
+    },
+    {
+      "id": "plume",
+      "name": {
+        "fr": "Chatouilles à la plume",
+        "en": "Feather tickle"
+      },
+      "emoji": "🪶",
+      "level": 22
+    },
+    {
       "id": "calin-geant",
       "name": {
         "fr": "Câlin géant",
@@ -1230,6 +1338,33 @@
       },
       "emoji": "🤗",
       "level": 24
+    },
+    {
+      "id": "calin-groupe",
+      "name": {
+        "fr": "Câlin de groupe",
+        "en": "Group hug"
+      },
+      "emoji": "🫂",
+      "level": 26
+    },
+    {
+      "id": "bisou-papillon",
+      "name": {
+        "fr": "Bisou papillon",
+        "en": "Butterfly kiss"
+      },
+      "emoji": "🦋",
+      "level": 28
+    },
+    {
+      "id": "balancoire",
+      "name": {
+        "fr": "Faire la balançoire",
+        "en": "Swing"
+      },
+      "emoji": "🎠",
+      "level": 29
     }
   ],
   "games": [
@@ -1552,9 +1687,24 @@
       "amount": 300
     },
     {
+      "level": 26,
+      "kind": "hug",
+      "id": "calin-groupe"
+    },
+    {
       "level": 27,
       "kind": "item",
       "id": "corne-licorne"
+    },
+    {
+      "level": 28,
+      "kind": "hug",
+      "id": "bisou-papillon"
+    },
+    {
+      "level": 29,
+      "kind": "hug",
+      "id": "balancoire"
     },
     {
       "level": 30,

@@ -16,6 +16,29 @@ import Testing
         for level in 2...Evolution.teenLevel { #expect(!catalog.rewards(at: level).isEmpty, "level \(level)") }
     }
 
+    @Test func thereAreManyHugsToUnlock() throws {
+        let catalog = try Catalog.load(from: Data(contentsOf: Self.url))
+        #expect(catalog.hugs.count >= 20)
+        #expect(Set(catalog.hugs.map(\.id)).count == catalog.hugs.count)
+        #expect(Set(catalog.hugs.map(\.emoji)).count == catalog.hugs.count)
+        for hug in catalog.hugs { #expect((1...50).contains(hug.level), "\(hug.id)") }
+        // Some from the start, the rest spread along the way
+        #expect(catalog.hugs.filter { $0.level == 1 }.count >= 3)
+        #expect(Set(catalog.hugs.map(\.level)).count >= 15)
+        // A hug a level announces opens at that very level
+        for reward in catalog.rewards where reward.kind == .hug {
+            #expect(catalog.hug(reward.id ?? "")?.level == reward.level, "\(reward.id ?? "-")")
+        }
+    }
+
+    @Test func onlyThePlayableGamesShip() throws {
+        let catalog = try Catalog.load(from: Data(contentsOf: Self.url))
+        #expect(catalog.games.map(\.id) == ["attrape-fraises", "memory"])
+        #expect(catalog.game("attrape-fraises")?.level == 1)
+        #expect(catalog.game("memory")?.level == 4)
+        #expect(catalog.rewards.contains { $0.kind == .game && $0.id == "memory" && $0.level == 4 })
+    }
+
     @Test func aNewYumiCanEatAndAskForSomethingHeCanGet() throws {
         let catalog = try Catalog.load(from: Data(contentsOf: Self.url))
         // Each flavor he may crave is sold from level 1, so the first craving can be met

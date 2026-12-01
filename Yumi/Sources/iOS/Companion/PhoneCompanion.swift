@@ -82,8 +82,23 @@ final class PhoneCompanion {
     }
     // His own reaction first: a craving met or a new level then speaks over it
     func hug(_ hug: Hug) {
-        if !state.asleep, hug.level <= state.progress.level { reactToHug(hug) }
+        guard hug.level <= state.progress.level else {
+            act { $0.hug(hug, now: Date(), catalog: catalog, random: &random) }
+            return
+        }
+        // His face depends on the hug and on how he feels (`PhoneHugReactions`); asleep, he only
+        // mumbles, and nothing changes in the game.
+        let reaction = PhoneHugReactions.reaction(to: hug, needs: state.needs, asleep: state.asleep)
+        character?.react(pose: reaction.pose, emote: reaction.emote, mood: reaction.mood, sound: reaction.sound, line: reaction.line)
+        guard !state.asleep else { return }
         act { $0.hug(hug, now: Date(), catalog: catalog, random: &random) }
+    }
+
+    /// A round played, `score` from 0 to 100: his word on it first, by how it went, then what
+    /// the game gives (XP, coins, a craving met, a new level speak over it).
+    func play(_ game: Game, score: Int) {
+        if !state.asleep, game.level <= state.progress.level { reactToGame(score: min(100, max(0, score))) }
+        act { $0.played(game, score: score, now: Date(), catalog: catalog, random: &random) }
     }
     func care(_ care: Care) {
         if !state.asleep { reactToCare(care) }
@@ -433,25 +448,21 @@ final class PhoneCompanion {
         }
     }
 
-    private func reactToHug(_ hug: Hug) {
-        if state.needs.isSulking {
-            character?.react(pose: .squash, emote: .annoyed, sound: "annoyed", line: loc("Hmpf… Bon, d'accord. Encore un."))
-            return
+    private func reactToGame(score: Int) {
+        switch score {
+        case 80...:
+            character?.react(pose: .celebrate, emote: .proud, mood: .happy, sound: "proud",
+                             line: [loc("Quel score ! On forme une équipe de champions."), loc("Waouh ! Tu assures à ce jeu. Et moi aussi, un peu.")].randomElement() ?? "")
+        case 50..<80:
+            character?.react(pose: .jump, emote: .happy, mood: .happy, sound: "pop",
+                             line: [loc("Bien joué ! On en refait une ?"), loc("Pas mal du tout ! Je me suis bien amusé.")].randomElement() ?? "")
+        case 20..<50:
+            character?.react(pose: .boing, emote: .wink, sound: "blip",
+                             line: [loc("Pas facile, hein ? La prochaine sera la bonne."), loc("On s'entraîne encore un peu, et on va tout casser.")].randomElement() ?? "")
+        default:
+            character?.react(pose: .shake, emote: .surprised, sound: "blip",
+                             line: [loc("Oups… Ce n'était pas notre jour. On recommence ?"), loc("Le score, on s'en fiche : on a joué ensemble !")].randomElement() ?? "")
         }
-        let (pose, emote, line): (YumiPose, BotEmote, String) = switch hug.id {
-        case "chatouilles": (.shake, .happy, loc("Hihi ! Arrête… Non, continue !"))
-        case "bisou": (.pop, .love, loc("Smack ! Moi aussi."))
-        case "check": (.boing, .proud, loc("Check ! Trop stylé."))
-        case "gratter": (.stretch, .wink, loc("Oh oui, juste là…"))
-        case "porter": (.jump, .happy, loc("Je vole ! Repose-moi doucement, hein."))
-        case "calin-doux": (.squash, .love, loc("Tout doux… J'aime bien."))
-        case "bisou-esquimau": (.dip, .love, loc("Nez contre nez !"))
-        case "high-five": (.wave, .proud, loc("Tape-m'en cinq ! Ouille… Encore !"))
-        case "faire-tourner": (.shake, .surprised, loc("Wouhouuu ! La tête me tourne…"))
-        case "calin-geant": (.celebrate, .love, loc("LE câlin géant ! Mon préféré."))
-        default: (.jump, .happy, loc("Merci !"))
-        }
-        character?.react(pose: pose, emote: emote, mood: .happy, sound: "love", line: line)
     }
 
     private func reactToCare(_ care: Care) {

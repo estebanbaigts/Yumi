@@ -25,15 +25,6 @@ enum PhoneTab: String, CaseIterable, Identifiable, Hashable {
         case .carnet: "book.closed"
         }
     }
-
-    /// What the tab will hold, said by Yumi until it is built.
-    var soon: String {
-        switch self {
-        case .yumi, .placard, .garderobe: ""
-        case .jeux: loc("Bientôt, des jeux rien que pour nous deux.")
-        case .carnet: loc("Bientôt, mon carnet : mes niveaux, mes évolutions et tout ce que je t'ai appris.")
-        }
-    }
 }
 
 struct PhoneRootView: View {
@@ -65,27 +56,8 @@ struct PhoneRootView: View {
         case .yumi: PhoneHomeView(phone: phone)
         case .placard: PhonePlacardView(phone: phone)
         case .garderobe: PhoneWardrobeView(phone: phone)
+        case .jeux: PhoneGamesView(phone: phone)
         case .carnet: PhoneJournalView(phone: phone)
-        default: PhoneSoonTab(tab: tab)
-        }
-    }
-}
-
-/// A tab not built yet: a Yumi of its own says what is coming.
-struct PhoneSoonTab: View {
-    let tab: PhoneTab
-
-    var body: some View {
-        ZStack {
-            PhoneTheme.background
-            VStack(spacing: u(14)) {
-                PhoneMiniYumi(state: .idle, mood: .curious).frame(width: u(110), height: u(110))
-                Text(tab.title).font(.system(size: u(22), weight: .bold))
-                Text(tab.soon)
-                    .font(.callout).foregroundStyle(PhoneTheme.soft)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, u(30))
-            }
         }
     }
 }
