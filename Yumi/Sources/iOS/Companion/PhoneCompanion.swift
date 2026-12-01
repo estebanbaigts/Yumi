@@ -1,0 +1,265 @@
+import Foundation
+import Observation
+import SwiftUI
+
+/// The game on the iPhone: Yumi's state (`Companion`), kept in a file, brought up to date at each
+/// return and every minute, and turned into what he does and says on screen.
+@MainActor
+@Observable
+final class PhoneCompanion {
+    private(set) var state: Companion
+    let catalog: Catalog
+    /// The last thing worth a toast (« +15 XP », « Niveau 4 ! »), with an id so that each pops.
+    private(set) var toast: PhoneToast?
+
+    @ObservationIgnored private let store: CompanionStore?
+    @ObservationIgnored private var random = SystemRandomNumberGenerator()
+    @ObservationIgnored private weak var character: PhoneCharacter?
+    @ObservationIgnored private var clock: Task<Void, Never>?
+
+    init(studio: Bool, character: PhoneCharacter) {
+        self.character = character
+        catalog = Self.loadCatalog()
+        let now = Date()
+        // Filming: a new Yumi each time, never saved
+        if studio {
+            store = nil
+            state = Companion(now: now, catalog: catalog)
+        } else {
+            let store = CompanionStore(url: AppIdentity.supportDirectory.appendingPathComponent("companion.json"))
+            self.store = store
+            state = store.loadOrStart(now: now, catalog: catalog)
+        }
+        refresh()
+    }
+
+    private static func loadCatalog() -> Catalog {
+        let empty = Catalog(foods: [], wardrobe: [], hugs: [], games: [], anecdotes: [], rewards: [],
+                            starter: Starter(coins: 0, foods: [:], items: []))
+        guard let url = Bundle.main.url(forResource: "catalog", withExtension: "json", subdirectory: "companion"),
+              let data = try? Data(contentsOf: url) else { return empty }
+        return (try? Catalog.load(from: data)) ?? empty
+    }
+
+    // MARK: - Time
+
+    /// While the app is in front: brought up to date every minute.
+    func setActive(_ active: Bool) {
+        clock?.cancel()
+        clock = nil
+        guard active else { return }
+        refresh()
+        clock = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(60))
+                self?.refresh()
+            }
+        }
+    }
+
+    func refresh() {
+        let events = state.advance(to: Date(), random: &random)
+        handle(events, quiet: false)
+        save()
+    }
+
+    // MARK: - Actions
+
+    func feed(_ food: Food) {
+        // A dish he knows: his usual face for it. A new one is discovered in `handle`.
+        if !state.asleep, (state.inventory.foods[food.id] ?? 0) > 0, let taste = state.tastes[food.id] {
+            switch taste {
+            case .loves: character?.react(pose: .jump, emote: .love, mood: .happy, sound: "gulp", line: loc("Miam !"))
+            case .likes: character?.react(pose: .pop, emote: .happy, sound: "gulp")
+            case .dislikes: character?.react(pose: .shake, emote: .annoyed, mood: .annoyed, sound: "annoyed", line: loc("Encore ça ? Bon…"))
+            }
+        }
+        act { $0.feed(food, now: Date(), catalog: catalog, random: &random) }
+    }
+    // His own reaction first: a craving met or a new level then speaks over it
+    func hug(_ hug: Hug) {
+        if !state.asleep, hug.level <= state.progress.level { reactToHug(hug) }
+        act { $0.hug(hug, now: Date(), catalog: catalog, random: &random) }
+    }
+    func care(_ care: Care) {
+        if !state.asleep { reactToCare(care) }
+        act { $0.care(care, now: Date(), catalog: catalog, random: &random) }
+    }
+    func buy(_ food: Food) { act { $0.buy(food: food) } }
+
+    func toggleSleep() {
+        if state.asleep {
+            act { $0.wakeUp() }
+        } else {
+            act { $0.goToSleep() }
+            character?.react(sound: "sleep", line: loc("Bonne nuit… Réveille-moi quand tu veux."))
+        }
+    }
+
+    /// Today's anecdote (picked once a day).
+    func anecdoteOfTheDay() -> Anecdote? {
+        let anecdote = state.anecdoteOfTheDay(now: Date(), catalog: catalog)
+        save()
+        return anecdote
+    }
+
+    func read(_ anecdote: Anecdote) { act { $0.read(anecdote, now: Date(), catalog: catalog) } }
+
+    func hasRead(_ anecdote: Anecdote) -> Bool { state.readAnecdotes.contains(anecdote.id) }
+
+    private func act(_ action: (inout Companion) -> [CompanionEvent]) {
+        let events = action(&state)
+        handle(events, quiet: true)
+        save()
+    }
+
+    private func save() {
+        try? store?.save(state)
+    }
+
+    // MARK: - What he shows
+
+    func text(_ localized: LocalizedText) -> String { localized.text(for: AppLanguage.current) }
+
+    /// The words of his current craving, shown in his bubble.
+    var cravingLine: String? {
+        guard let craving = state.craving, !state.asleep else { return nil }
+        return switch craving {
+        case .flavor(.fruit): loc("J'ai envie d'un fruit…")
+        case .flavor(.sweet): loc("J'ai envie de sucré…")
+        case .flavor(.savory): loc("J'ai envie de salé…")
+        case .flavor(.world): loc("J'ai envie d'un plat d'ailleurs…")
+        case .flavor(.drink): loc("J'ai soif…")
+        case .flavor(.weird): loc("J'ai envie d'un truc bizarre…")
+        case .hug: loc("Un câlin ?")
+        case .play: loc("On joue ?")
+        case .bath: loc("Je me sens tout collant… Un bain ?")
+        }
+    }
+
+    /// What he says when tapped: his craving first, then what he feels.
+    private var lines: [String] {
+        if state.asleep { return [loc("Zzz…")] }
+        var lines: [String] = []
+        if let cravingLine { lines.append(cravingLine) }
+        for need in state.needs.low {
+            let line: String = switch need {
+            case .hunger: loc("J'ai faim…")
+            case .sleep: loc("Je tombe de sommeil…")
+            case .hygiene: loc("Je ne sens pas très bon, là.")
+            case .mood: loc("Je m'ennuie un peu…")
+            case .health: loc("Je ne me sens pas bien…")
+            }
+            lines.append(line)
+        }
+        if lines.isEmpty {
+            lines = [loc("Je suis bien, là."), loc("Tu as vu mon anecdote du jour ?"), loc("Touche-moi encore, j'adore ça.")]
+        }
+        return lines
+    }
+
+    /// The face he keeps: sulking, unwell, or himself.
+    private var restingMood: YumiMood? {
+        if state.needs.isSulking { return .annoyed }
+        if !state.needs.low.isEmpty { return .worried }
+        return nil
+    }
+
+    /// `quiet`: the person just did something and he reacted; his next lines wait for a tap.
+    private func handle(_ events: [CompanionEvent], quiet: Bool) {
+        var xp = 0
+        var coins = 0
+        var big: String?
+        for event in events {
+            switch event {
+            case .xp(let amount): xp += amount
+            case .coins(let amount): coins += amount
+            case .levelUp(let level):
+                big = loc("Niveau \(level) !")
+                character?.react(pose: .celebrate, emote: .proud, mood: .happy, sound: "proud", line: loc("Niveau \(level) ! Je grandis !"))
+            case .reward(let reward):
+                if let line = rewardLine(reward) { big = (big.map { $0 + " " } ?? "") + line }
+            case .evolved:
+                character?.react(pose: .celebrate, emote: .love, mood: .happy, sound: "love", line: loc("Regarde-moi, j'ai changé !"))
+            case .discovered(_, let taste):
+                switch taste {
+                case .loves: character?.react(pose: .celebrate, emote: .love, mood: .happy, sound: "love", line: loc("Miam ! J'adore ça !"))
+                case .likes: character?.react(pose: .jump, emote: .happy, mood: .happy, sound: "gulp", line: loc("Pas mal du tout."))
+                case .dislikes: character?.react(pose: .shake, emote: .annoyed, mood: .annoyed, sound: "annoyed", line: loc("Beurk… Note-le quelque part : je n'aime pas ça."))
+                }
+            case .cravingMet:
+                character?.react(pose: .celebrate, emote: .love, mood: .happy, sound: "love", line: loc("C'est exactement ce que je voulais !"))
+            case .newCraving: break
+            case .streak(let days):
+                if days > 1 { big = loc("\(days) jours d'affilée !") }
+            case .wokeUp:
+                character?.react(pose: .stretch, emote: .yawn, sound: "yawn", line: loc("Bien dormi !"))
+            case .refused(let refusal): refused(refusal)
+            }
+        }
+        let parts = [xp > 0 ? loc("+\(xp) XP") : nil, coins > 0 ? loc("+\(coins) pièces") : nil].compactMap { $0 }
+        if let big { show(big, major: true) } else if !parts.isEmpty { show(parts.joined(separator: " · "), major: false) }
+        character?.reflect(asleep: state.asleep, mood: restingMood)
+        character?.setLines(lines, quiet: quiet)
+    }
+
+    private func rewardLine(_ reward: Reward) -> String? {
+        switch reward.kind {
+        case .coins: loc("+\(reward.amount) pièces")
+        case .food: reward.id.flatMap(catalog.food).map { "\($0.emoji) \(text($0.name))" }
+        case .item: reward.id.flatMap(catalog.item).map { "🎁 \(text($0.name))" }
+        case .hug: reward.id.flatMap(catalog.hug).map { "\($0.emoji) \(text($0.name))" }
+        case .game: reward.id.flatMap(catalog.game).map { "\($0.emoji) \(text($0.name))" }
+        }
+    }
+
+    private func refused(_ refusal: Refusal) {
+        switch refusal {
+        case .asleep: character?.say(loc("Chut… je dors."))
+        case .outOfStock: character?.react(emote: .surprised, line: loc("Il n'y en a plus…"))
+        case .notEnoughCoins: show(loc("Pas assez de pièces"), major: false)
+        case .locked(let level): show(loc("Au niveau \(level)"), major: false)
+        case .notOwned, .alreadyDone, .unknown: break
+        }
+    }
+
+    private func reactToHug(_ hug: Hug) {
+        if state.needs.isSulking {
+            character?.react(pose: .squash, emote: .annoyed, sound: "annoyed", line: loc("Hmpf… Bon, d'accord. Encore un."))
+            return
+        }
+        let (pose, emote, line): (YumiPose, BotEmote, String) = switch hug.id {
+        case "chatouilles": (.shake, .happy, loc("Hihi ! Arrête… Non, continue !"))
+        case "bisou": (.pop, .love, loc("Smack ! Moi aussi."))
+        case "check": (.boing, .proud, loc("Check ! Trop stylé."))
+        case "gratter": (.stretch, .wink, loc("Oh oui, juste là…"))
+        case "porter": (.jump, .happy, loc("Je vole ! Repose-moi doucement, hein."))
+        case "calin-doux": (.squash, .love, loc("Tout doux… J'aime bien."))
+        case "bisou-esquimau": (.dip, .love, loc("Nez contre nez !"))
+        case "high-five": (.wave, .proud, loc("Tape-m'en cinq ! Ouille… Encore !"))
+        case "faire-tourner": (.shake, .surprised, loc("Wouhouuu ! La tête me tourne…"))
+        case "calin-geant": (.celebrate, .love, loc("LE câlin géant ! Mon préféré."))
+        default: (.jump, .happy, loc("Merci !"))
+        }
+        character?.react(pose: pose, emote: emote, mood: .happy, sound: "love", line: line)
+    }
+
+    private func reactToCare(_ care: Care) {
+        switch care {
+        case .bath: character?.react(pose: .shake, emote: .happy, mood: .happy, sound: "pop", line: loc("Glou glou… Tout propre !"))
+        case .brush: character?.react(pose: .boing, emote: .wink, sound: "blip", line: loc("Des dents qui brillent !"))
+        case .bandage: character?.react(pose: .dip, emote: .love, sound: "blip", line: loc("Merci, ça va mieux."))
+        case .medicine: character?.react(pose: .shake, emote: .annoyed, mood: .annoyed, sound: "annoyed", line: loc("Bleurgh… C'est pour mon bien, je sais."))
+        }
+    }
+
+    private func show(_ text: String, major: Bool) {
+        toast = PhoneToast(text: text, major: major, id: (toast?.id ?? 0) + 1)
+    }
+}
+
+struct PhoneToast: Equatable {
+    var text: String
+    var major: Bool
+    var id: Int
+}

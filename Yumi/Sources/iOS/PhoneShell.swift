@@ -54,40 +54,9 @@ struct PhoneRootView: View {
 
     @ViewBuilder private func screen(_ tab: PhoneTab) -> some View {
         switch tab {
-        case .yumi: PhoneYumiTab(phone: phone)
+        case .yumi: PhoneHomeView(phone: phone)
         default: PhoneSoonTab(tab: tab)
         }
-    }
-}
-
-/// The Yumi tab: him, big, with what he has to say. Settings behind the gear.
-struct PhoneYumiTab: View {
-    let phone: Phone
-    @State private var settings = false
-
-    var body: some View {
-        ZStack {
-            PhoneTheme.background
-            VStack(spacing: 0) {
-                HStack {
-                    Text(AppIdentity.characterName).font(.system(size: u(26), weight: .bold))
-                    Spacer()
-                    Button { settings = true } label: {
-                        Image(systemName: "gearshape.fill").font(.system(size: u(15), weight: .semibold))
-                            .foregroundStyle(.white).frame(width: u(34), height: u(28))
-                            .background(.white.opacity(0.1), in: Capsule())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text(loc("Réglages")))
-                }
-                .padding(.horizontal, u(18)).padding(.top, u(2))
-                .phoneReveal(phone.revealed, step: 1)
-                Spacer()
-                PhoneYumi(character: phone.character, size: u(170), showsRemark: true)
-                Spacer()
-            }
-        }
-        .sheet(isPresented: $settings) { PhoneSettingsView(phone: phone) }
     }
 }
 

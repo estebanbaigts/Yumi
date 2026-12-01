@@ -18024,6 +18024,936 @@
           }
         }
       }
+    },
+    "Miam !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yum!"
+          }
+        }
+      }
+    },
+    "Encore ça ? Bon…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This again? Fine…"
+          }
+        }
+      }
+    },
+    "Bonne nuit… Réveille-moi quand tu veux.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Good night… Wake me up whenever you like."
+          }
+        }
+      }
+    },
+    "J'ai envie d'un fruit…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I fancy some fruit…"
+          }
+        }
+      }
+    },
+    "J'ai envie de sucré…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I fancy something sweet…"
+          }
+        }
+      }
+    },
+    "J'ai envie de salé…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I fancy something savoury…"
+          }
+        }
+      }
+    },
+    "J'ai envie d'un plat d'ailleurs…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I fancy food from far away…"
+          }
+        }
+      }
+    },
+    "J'ai soif…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm thirsty…"
+          }
+        }
+      }
+    },
+    "J'ai envie d'un truc bizarre…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I fancy something weird…"
+          }
+        }
+      }
+    },
+    "Un câlin ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A hug?"
+          }
+        }
+      }
+    },
+    "On joue ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shall we play?"
+          }
+        }
+      }
+    },
+    "Je me sens tout collant… Un bain ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I feel all sticky… A bath?"
+          }
+        }
+      }
+    },
+    "Zzz…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zzz…"
+          }
+        }
+      }
+    },
+    "J'ai faim…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm hungry…"
+          }
+        }
+      }
+    },
+    "Je tombe de sommeil…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm so sleepy…"
+          }
+        }
+      }
+    },
+    "Je ne sens pas très bon, là.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I don't smell great right now."
+          }
+        }
+      }
+    },
+    "Je m'ennuie un peu…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm a bit bored…"
+          }
+        }
+      }
+    },
+    "Je ne me sens pas bien…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I don't feel well…"
+          }
+        }
+      }
+    },
+    "Je suis bien, là.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I feel good right now."
+          }
+        }
+      }
+    },
+    "Tu as vu mon anecdote du jour ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Have you seen my fun fact of the day?"
+          }
+        }
+      }
+    },
+    "Niveau %lld !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld!"
+          }
+        }
+      }
+    },
+    "Niveau %lld ! Je grandis !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld! I'm growing up!"
+          }
+        }
+      }
+    },
+    "Regarde-moi, j'ai changé !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look at me, I've changed!"
+          }
+        }
+      }
+    },
+    "Miam ! J'adore ça !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yum! I love it!"
+          }
+        }
+      }
+    },
+    "Pas mal du tout.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not bad at all."
+          }
+        }
+      }
+    },
+    "Beurk… Note-le quelque part : je n'aime pas ça.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yuck… Write it down somewhere: I don't like it."
+          }
+        }
+      }
+    },
+    "C'est exactement ce que je voulais !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's exactly what I wanted!"
+          }
+        }
+      }
+    },
+    "%lld jours d'affilée !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days in a row!"
+          }
+        }
+      }
+    },
+    "Bien dormi !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slept well!"
+          }
+        }
+      }
+    },
+    "+%lld XP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld XP"
+          }
+        }
+      }
+    },
+    "+%lld pièces": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld coins"
+          }
+        }
+      }
+    },
+    "Chut… je dors.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shh… I'm sleeping."
+          }
+        }
+      }
+    },
+    "Il n'y en a plus…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There's none left…"
+          }
+        }
+      }
+    },
+    "Pas assez de pièces": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough coins"
+          }
+        }
+      }
+    },
+    "Au niveau %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At level %lld"
+          }
+        }
+      }
+    },
+    "Hmpf… Bon, d'accord. Encore un.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hmph… Fine. One more."
+          }
+        }
+      }
+    },
+    "Hihi ! Arrête… Non, continue !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hee hee! Stop… No, keep going!"
+          }
+        }
+      }
+    },
+    "Smack ! Moi aussi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mwah! Me too."
+          }
+        }
+      }
+    },
+    "Check ! Trop stylé.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bump! So cool."
+          }
+        }
+      }
+    },
+    "Oh oui, juste là…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oh yes, right there…"
+          }
+        }
+      }
+    },
+    "Je vole ! Repose-moi doucement, hein.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm flying! Put me down gently, OK?"
+          }
+        }
+      }
+    },
+    "Tout doux… J'aime bien.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So gentle… I like it."
+          }
+        }
+      }
+    },
+    "Nez contre nez !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nose to nose!"
+          }
+        }
+      }
+    },
+    "Tape-m'en cinq ! Ouille… Encore !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High five! Ouch… Again!"
+          }
+        }
+      }
+    },
+    "Wouhouuu ! La tête me tourne…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wheee! My head is spinning…"
+          }
+        }
+      }
+    },
+    "LE câlin géant ! Mon préféré.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "THE giant hug! My favourite."
+          }
+        }
+      }
+    },
+    "Merci !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you!"
+          }
+        }
+      }
+    },
+    "Glou glou… Tout propre !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glug glug… All clean!"
+          }
+        }
+      }
+    },
+    "Des dents qui brillent !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparkly teeth!"
+          }
+        }
+      }
+    },
+    "Merci, ça va mieux.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thanks, that's better."
+          }
+        }
+      }
+    },
+    "Bleurgh… C'est pour mon bien, je sais.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bleurgh… It's for my own good, I know."
+          }
+        }
+      }
+    },
+    "%lld pièces": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld coins"
+          }
+        }
+      }
+    },
+    "%lld jours d'affilée": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days in a row"
+          }
+        }
+      }
+    },
+    "Niv.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lv."
+          }
+        }
+      }
+    },
+    "%lld / %lld XP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld XP"
+          }
+        }
+      }
+    },
+    "Enfant au niveau %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Child at level %lld"
+          }
+        }
+      }
+    },
+    "Ado au niveau %lld · %@ %lld %%": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teen at level %lld · %@ %lld%%"
+          }
+        }
+      }
+    },
+    "Adulte au niveau %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adult at level %lld"
+          }
+        }
+      }
+    },
+    "Adulte": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adult"
+          }
+        }
+      }
+    },
+    "Anecdote du jour": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fun fact of the day"
+          }
+        }
+      }
+    },
+    "Lue ✓": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read ✓"
+          }
+        }
+      }
+    },
+    "Manger": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eat"
+          }
+        }
+      }
+    },
+    "Câlin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hug"
+          }
+        }
+      }
+    },
+    "Soins": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Care"
+          }
+        }
+      }
+    },
+    "Réveil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wake up"
+          }
+        }
+      }
+    },
+    "Bébé": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baby"
+          }
+        }
+      }
+    },
+    "Enfant": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Child"
+          }
+        }
+      }
+    },
+    "Ado %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ teen"
+          }
+        }
+      }
+    },
+    "Adulte %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ adult"
+          }
+        }
+      }
+    },
+    "gourmand": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "foodie"
+          }
+        }
+      }
+    },
+    "sportif": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sporty"
+          }
+        }
+      }
+    },
+    "savant": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "brainy"
+          }
+        }
+      }
+    },
+    "Faim": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hunger"
+          }
+        }
+      }
+    },
+    "Sommeil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep"
+          }
+        }
+      }
+    },
+    "Propreté": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hygiene"
+          }
+        }
+      }
+    },
+    "Humeur": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mood"
+          }
+        }
+      }
+    },
+    "Santé": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health"
+          }
+        }
+      }
+    },
+    "Mes plats": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My food"
+          }
+        }
+      }
+    },
+    "Boutique · 🪙 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shop · 🪙 %lld"
+          }
+        }
+      }
+    },
+    "Le placard est vide. Passe à la boutique !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pantry is empty. Pop over to the shop!"
+          }
+        }
+      }
+    },
+    "Niv. %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lv. %lld"
+          }
+        }
+      }
+    },
+    "❤️ adore · 🙂 aime · 😖 déteste · ❓ jamais goûté": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "❤️ loves · 🙂 likes · 😖 hates · ❓ never tasted"
+          }
+        }
+      }
+    },
+    "Bain": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bath"
+          }
+        }
+      }
+    },
+    "Brosse à dents": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toothbrush"
+          }
+        }
+      }
+    },
+    "Pansement": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plaster"
+          }
+        }
+      }
+    },
+    "Médicament": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medicine"
+          }
+        }
+      }
+    },
+    "Propreté +60": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hygiene +60"
+          }
+        }
+      }
+    },
+    "Propreté +20": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hygiene +20"
+          }
+        }
+      }
+    },
+    "Santé +10": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health +10"
+          }
+        }
+      }
+    },
+    "Santé +30": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Health +30"
+          }
+        }
+      }
+    },
+    "Je te pose une question dessus demain. Retiens bien !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'll ask you a question about it tomorrow. Remember it well!"
+          }
+        }
+      }
+    },
+    "Déjà lue ✓": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Already read ✓"
+          }
+        }
+      }
+    },
+    "J'ai lu ! (+%lld XP)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I've read it! (+%lld XP)"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

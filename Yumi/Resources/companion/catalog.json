@@ -1,0 +1,850 @@
+{
+  "foods": [
+    {
+      "id": "fraise",
+      "name": {
+        "fr": "Fraise",
+        "en": "Strawberry"
+      },
+      "emoji": "🍓",
+      "flavor": "fruit",
+      "taste": "loves",
+      "feeds": 12,
+      "price": 6
+    },
+    {
+      "id": "banane",
+      "name": {
+        "fr": "Banane",
+        "en": "Banana"
+      },
+      "emoji": "🍌",
+      "flavor": "fruit",
+      "taste": "likes",
+      "feeds": 18,
+      "price": 5
+    },
+    {
+      "id": "pomme",
+      "name": {
+        "fr": "Pomme",
+        "en": "Apple"
+      },
+      "emoji": "🍎",
+      "flavor": "fruit",
+      "taste": "likes",
+      "feeds": 15,
+      "price": 5
+    },
+    {
+      "id": "myrtilles",
+      "name": {
+        "fr": "Myrtilles",
+        "en": "Blueberries"
+      },
+      "emoji": "🫐",
+      "flavor": "fruit",
+      "taste": "loves",
+      "feeds": 10,
+      "price": 7,
+      "level": 3
+    },
+    {
+      "id": "pasteque",
+      "name": {
+        "fr": "Pastèque",
+        "en": "Watermelon"
+      },
+      "emoji": "🍉",
+      "flavor": "fruit",
+      "taste": "likes",
+      "feeds": 14,
+      "price": 8,
+      "level": 5
+    },
+    {
+      "id": "citron",
+      "name": {
+        "fr": "Citron",
+        "en": "Lemon"
+      },
+      "emoji": "🍋",
+      "flavor": "fruit",
+      "taste": "dislikes",
+      "feeds": 6,
+      "price": 4,
+      "level": 4
+    },
+    {
+      "id": "cookie",
+      "name": {
+        "fr": "Cookie",
+        "en": "Cookie"
+      },
+      "emoji": "🍪",
+      "flavor": "sweet",
+      "taste": "loves",
+      "feeds": 16,
+      "price": 8
+    },
+    {
+      "id": "donut",
+      "name": {
+        "fr": "Donut",
+        "en": "Doughnut"
+      },
+      "emoji": "🍩",
+      "flavor": "sweet",
+      "taste": "likes",
+      "feeds": 20,
+      "price": 10,
+      "level": 2
+    },
+    {
+      "id": "gateau",
+      "name": {
+        "fr": "Part de gâteau",
+        "en": "Slice of cake"
+      },
+      "emoji": "🍰",
+      "flavor": "sweet",
+      "taste": "loves",
+      "feeds": 25,
+      "price": 14,
+      "level": 6
+    },
+    {
+      "id": "glace",
+      "name": {
+        "fr": "Glace",
+        "en": "Ice cream"
+      },
+      "emoji": "🍦",
+      "flavor": "sweet",
+      "taste": "loves",
+      "feeds": 14,
+      "price": 9,
+      "level": 4
+    },
+    {
+      "id": "bonbon",
+      "name": {
+        "fr": "Bonbon",
+        "en": "Sweet"
+      },
+      "emoji": "🍬",
+      "flavor": "sweet",
+      "taste": "likes",
+      "feeds": 5,
+      "price": 3
+    },
+    {
+      "id": "crepe",
+      "name": {
+        "fr": "Crêpe",
+        "en": "Crêpe"
+      },
+      "emoji": "🥞",
+      "flavor": "sweet",
+      "taste": "likes",
+      "feeds": 22,
+      "price": 9,
+      "level": 7
+    },
+    {
+      "id": "pain",
+      "name": {
+        "fr": "Pain",
+        "en": "Bread"
+      },
+      "emoji": "🍞",
+      "flavor": "savory",
+      "taste": "likes",
+      "feeds": 20,
+      "price": 4
+    },
+    {
+      "id": "fromage",
+      "name": {
+        "fr": "Fromage",
+        "en": "Cheese"
+      },
+      "emoji": "🧀",
+      "flavor": "savory",
+      "taste": "likes",
+      "feeds": 18,
+      "price": 7,
+      "level": 2
+    },
+    {
+      "id": "brocoli",
+      "name": {
+        "fr": "Brocoli",
+        "en": "Broccoli"
+      },
+      "emoji": "🥦",
+      "flavor": "savory",
+      "taste": "dislikes",
+      "feeds": 20,
+      "price": 3
+    },
+    {
+      "id": "carotte",
+      "name": {
+        "fr": "Carotte",
+        "en": "Carrot"
+      },
+      "emoji": "🥕",
+      "flavor": "savory",
+      "taste": "likes",
+      "feeds": 14,
+      "price": 3,
+      "level": 2
+    },
+    {
+      "id": "frites",
+      "name": {
+        "fr": "Frites",
+        "en": "Fries"
+      },
+      "emoji": "🍟",
+      "flavor": "savory",
+      "taste": "loves",
+      "feeds": 24,
+      "price": 9,
+      "level": 5
+    },
+    {
+      "id": "oeuf",
+      "name": {
+        "fr": "Œuf au plat",
+        "en": "Fried egg"
+      },
+      "emoji": "🍳",
+      "flavor": "savory",
+      "taste": "likes",
+      "feeds": 20,
+      "price": 6,
+      "level": 3
+    },
+    {
+      "id": "sushi",
+      "name": {
+        "fr": "Sushi",
+        "en": "Sushi"
+      },
+      "emoji": "🍣",
+      "flavor": "world",
+      "taste": "likes",
+      "feeds": 22,
+      "price": 12,
+      "level": 8
+    },
+    {
+      "id": "pizza",
+      "name": {
+        "fr": "Pizza",
+        "en": "Pizza"
+      },
+      "emoji": "🍕",
+      "flavor": "world",
+      "taste": "loves",
+      "feeds": 30,
+      "price": 13
+    },
+    {
+      "id": "tacos",
+      "name": {
+        "fr": "Taco",
+        "en": "Taco"
+      },
+      "emoji": "🌮",
+      "flavor": "world",
+      "taste": "likes",
+      "feeds": 26,
+      "price": 11,
+      "level": 9
+    },
+    {
+      "id": "ramen",
+      "name": {
+        "fr": "Ramen",
+        "en": "Ramen"
+      },
+      "emoji": "🍜",
+      "flavor": "world",
+      "taste": "loves",
+      "feeds": 32,
+      "price": 14,
+      "level": 11
+    },
+    {
+      "id": "lait",
+      "name": {
+        "fr": "Lait",
+        "en": "Milk"
+      },
+      "emoji": "🥛",
+      "flavor": "drink",
+      "taste": "likes",
+      "feeds": 8,
+      "price": 3
+    },
+    {
+      "id": "jus",
+      "name": {
+        "fr": "Jus d'orange",
+        "en": "Orange juice"
+      },
+      "emoji": "🧃",
+      "flavor": "drink",
+      "taste": "loves",
+      "feeds": 8,
+      "price": 4,
+      "level": 2
+    },
+    {
+      "id": "chocolat-chaud",
+      "name": {
+        "fr": "Chocolat chaud",
+        "en": "Hot chocolate"
+      },
+      "emoji": "☕",
+      "flavor": "drink",
+      "taste": "loves",
+      "feeds": 10,
+      "price": 6,
+      "level": 4
+    },
+    {
+      "id": "piment",
+      "name": {
+        "fr": "Piment",
+        "en": "Chili pepper"
+      },
+      "emoji": "🌶️",
+      "flavor": "weird",
+      "taste": "dislikes",
+      "feeds": 4,
+      "price": 4,
+      "level": 10
+    },
+    {
+      "id": "champignon",
+      "name": {
+        "fr": "Champignon",
+        "en": "Mushroom"
+      },
+      "emoji": "🍄",
+      "flavor": "weird",
+      "taste": "likes",
+      "feeds": 10,
+      "price": 6,
+      "level": 12
+    }
+  ],
+  "wardrobe": [
+    {
+      "id": "bonnet",
+      "name": {
+        "fr": "Bonnet",
+        "en": "Beanie"
+      },
+      "slot": "head",
+      "rarity": "common",
+      "price": 60
+    },
+    {
+      "id": "noeud",
+      "name": {
+        "fr": "Nœud",
+        "en": "Bow"
+      },
+      "slot": "head",
+      "rarity": "common",
+      "price": 50
+    },
+    {
+      "id": "lunettes-rondes",
+      "name": {
+        "fr": "Lunettes rondes",
+        "en": "Round glasses"
+      },
+      "slot": "face",
+      "rarity": "common",
+      "price": 70
+    },
+    {
+      "id": "moustache",
+      "name": {
+        "fr": "Fausse moustache",
+        "en": "Fake moustache"
+      },
+      "slot": "face",
+      "rarity": "rare",
+      "level": 14
+    },
+    {
+      "id": "echarpe",
+      "name": {
+        "fr": "Écharpe",
+        "en": "Scarf"
+      },
+      "slot": "neck",
+      "rarity": "common",
+      "price": 80,
+      "level": 3
+    },
+    {
+      "id": "couronne",
+      "name": {
+        "fr": "Couronne",
+        "en": "Crown"
+      },
+      "slot": "head",
+      "rarity": "legendary",
+      "level": 20
+    },
+    {
+      "id": "chapeau-sorcier",
+      "name": {
+        "fr": "Chapeau de sorcier",
+        "en": "Wizard hat"
+      },
+      "slot": "head",
+      "rarity": "epic",
+      "price": 250,
+      "level": 10
+    },
+    {
+      "id": "contour-menthe",
+      "name": {
+        "fr": "Contour menthe",
+        "en": "Mint rim"
+      },
+      "slot": "rim",
+      "rarity": "rare",
+      "price": 150,
+      "level": 5
+    }
+  ],
+  "hugs": [
+    {
+      "id": "chatouilles",
+      "name": {
+        "fr": "Chatouilles",
+        "en": "Tickles"
+      },
+      "emoji": "🤭"
+    },
+    {
+      "id": "bisou",
+      "name": {
+        "fr": "Bisou",
+        "en": "Kiss"
+      },
+      "emoji": "😘"
+    },
+    {
+      "id": "check",
+      "name": {
+        "fr": "Check",
+        "en": "Fist bump"
+      },
+      "emoji": "👊"
+    },
+    {
+      "id": "gratter",
+      "name": {
+        "fr": "Gratter la tête",
+        "en": "Head scratch"
+      },
+      "emoji": "💆"
+    },
+    {
+      "id": "porter",
+      "name": {
+        "fr": "Porter",
+        "en": "Carry"
+      },
+      "emoji": "🤲",
+      "level": 3
+    },
+    {
+      "id": "calin-doux",
+      "name": {
+        "fr": "Câlin tout doux",
+        "en": "Gentle hug"
+      },
+      "emoji": "🫶"
+    },
+    {
+      "id": "bisou-esquimau",
+      "name": {
+        "fr": "Bisou esquimau",
+        "en": "Eskimo kiss"
+      },
+      "emoji": "👃",
+      "level": 6
+    },
+    {
+      "id": "high-five",
+      "name": {
+        "fr": "Tape-m'en cinq",
+        "en": "High five"
+      },
+      "emoji": "🙌",
+      "level": 8
+    },
+    {
+      "id": "faire-tourner",
+      "name": {
+        "fr": "Faire tourner",
+        "en": "Spin"
+      },
+      "emoji": "🌀",
+      "level": 18
+    },
+    {
+      "id": "calin-geant",
+      "name": {
+        "fr": "Câlin géant",
+        "en": "Giant hug"
+      },
+      "emoji": "🤗",
+      "level": 24
+    }
+  ],
+  "games": [
+    {
+      "id": "attrape-fraises",
+      "name": {
+        "fr": "Attrape-fraises",
+        "en": "Strawberry catch"
+      },
+      "emoji": "🍓"
+    },
+    {
+      "id": "memory",
+      "name": {
+        "fr": "Memory des grimaces",
+        "en": "Funny-face memory"
+      },
+      "emoji": "🃏",
+      "level": 4
+    }
+  ],
+  "anecdotes": [
+    {
+      "id": "pieuvre-coeurs",
+      "category": "animaux",
+      "emoji": "🐙",
+      "title": {
+        "fr": "La pieuvre a trois cœurs",
+        "en": "The octopus has three hearts"
+      },
+      "text": {
+        "fr": "Deux cœurs envoient le sang vers les branchies, le troisième vers le reste du corps. Et son sang est bleu : il transporte l'oxygène avec du cuivre, pas avec du fer comme le nôtre.",
+        "en": "Two hearts pump blood to the gills, the third to the rest of the body. And its blood is blue: it carries oxygen with copper, not with iron like ours."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de cœurs a une pieuvre ?",
+          "en": "How many hearts does an octopus have?"
+        },
+        "answers": [
+          {
+            "fr": "Un",
+            "en": "One"
+          },
+          {
+            "fr": "Deux",
+            "en": "Two"
+          },
+          {
+            "fr": "Trois",
+            "en": "Three"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "lune-eloigne",
+      "category": "espace",
+      "emoji": "🌕",
+      "title": {
+        "fr": "La Lune s'éloigne de nous",
+        "en": "The Moon is drifting away"
+      },
+      "text": {
+        "fr": "Chaque année, la Lune s'éloigne de la Terre d'environ 3,8 centimètres. C'est à peu près la vitesse à laquelle poussent tes ongles.",
+        "en": "Every year, the Moon moves about 3.8 centimetres further from Earth. That's roughly how fast your fingernails grow."
+      },
+      "quiz": {
+        "question": {
+          "fr": "De combien la Lune s'éloigne-t-elle chaque année ?",
+          "en": "How far does the Moon move away each year?"
+        },
+        "answers": [
+          {
+            "fr": "3,8 centimètres",
+            "en": "3.8 centimetres"
+          },
+          {
+            "fr": "3,8 mètres",
+            "en": "3.8 metres"
+          },
+          {
+            "fr": "3,8 kilomètres",
+            "en": "3.8 kilometres"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "loutres-main",
+      "category": "animaux",
+      "emoji": "🦦",
+      "title": {
+        "fr": "Les loutres se tiennent la main",
+        "en": "Sea otters hold hands"
+      },
+      "text": {
+        "fr": "Pour ne pas dériver pendant qu'elles dorment sur l'eau, les loutres de mer se tiennent souvent par la patte, ou s'enroulent dans des algues.",
+        "en": "So they don't drift apart while sleeping on the water, sea otters often hold paws, or wrap themselves in kelp."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Pourquoi les loutres de mer se tiennent-elles la patte ?",
+          "en": "Why do sea otters hold paws?"
+        },
+        "answers": [
+          {
+            "fr": "Pour ne pas dériver en dormant",
+            "en": "So they don't drift while sleeping"
+          },
+          {
+            "fr": "Pour se réchauffer",
+            "en": "To keep warm"
+          },
+          {
+            "fr": "Pour danser",
+            "en": "To dance"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "miel-eternel",
+      "category": "cuisine",
+      "emoji": "🍯",
+      "title": {
+        "fr": "Le miel se garde presque pour toujours",
+        "en": "Honey keeps almost forever"
+      },
+      "text": {
+        "fr": "Bien fermé, le miel peut se conserver des siècles : il contient très peu d'eau et il est trop sucré pour que les microbes y survivent. On en a retrouvé, encore mangeable, dans des tombes égyptiennes.",
+        "en": "Sealed well, honey can keep for centuries: it holds very little water and is too sugary for germs to survive in it. Still-edible honey has been found in Egyptian tombs."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Pourquoi le miel se garde-t-il si longtemps ?",
+          "en": "Why does honey keep so long?"
+        },
+        "answers": [
+          {
+            "fr": "Il est trop sucré pour les microbes",
+            "en": "It's too sugary for germs"
+          },
+          {
+            "fr": "Il est toujours froid",
+            "en": "It's always cold"
+          },
+          {
+            "fr": "Les abeilles le protègent",
+            "en": "Bees guard it"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "escargot-dents",
+      "category": "animaux",
+      "emoji": "🐌",
+      "title": {
+        "fr": "Un escargot a des milliers de dents",
+        "en": "A snail has thousands of teeth"
+      },
+      "text": {
+        "fr": "Sa langue, appelée radula, est couverte de milliers de dents minuscules. Il s'en sert comme d'une râpe pour gratter les feuilles.",
+        "en": "Its tongue, called a radula, is covered in thousands of tiny teeth. It uses it like a grater to scrape leaves."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Comment s'appelle la langue râpeuse de l'escargot ?",
+          "en": "What is a snail's rough tongue called?"
+        },
+        "answers": [
+          {
+            "fr": "La radula",
+            "en": "The radula"
+          },
+          {
+            "fr": "La trompe",
+            "en": "The trunk"
+          },
+          {
+            "fr": "Le bec",
+            "en": "The beak"
+          }
+        ],
+        "correct": 0
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "level": 2,
+      "kind": "coins",
+      "amount": 50
+    },
+    {
+      "level": 3,
+      "kind": "food",
+      "id": "cookie",
+      "amount": 3
+    },
+    {
+      "level": 4,
+      "kind": "game",
+      "id": "memory"
+    },
+    {
+      "level": 5,
+      "kind": "item",
+      "id": "contour-menthe"
+    },
+    {
+      "level": 6,
+      "kind": "hug",
+      "id": "bisou-esquimau"
+    },
+    {
+      "level": 7,
+      "kind": "coins",
+      "amount": 80
+    },
+    {
+      "level": 8,
+      "kind": "hug",
+      "id": "high-five"
+    },
+    {
+      "level": 9,
+      "kind": "food",
+      "id": "pizza",
+      "amount": 2
+    },
+    {
+      "level": 10,
+      "kind": "item",
+      "id": "chapeau-sorcier"
+    },
+    {
+      "level": 11,
+      "kind": "coins",
+      "amount": 100
+    },
+    {
+      "level": 12,
+      "kind": "food",
+      "id": "gateau",
+      "amount": 2
+    },
+    {
+      "level": 13,
+      "kind": "coins",
+      "amount": 100
+    },
+    {
+      "level": 14,
+      "kind": "item",
+      "id": "moustache"
+    },
+    {
+      "level": 15,
+      "kind": "food",
+      "id": "ramen",
+      "amount": 2
+    },
+    {
+      "level": 16,
+      "kind": "coins",
+      "amount": 120
+    },
+    {
+      "level": 17,
+      "kind": "food",
+      "id": "glace",
+      "amount": 3
+    },
+    {
+      "level": 18,
+      "kind": "hug",
+      "id": "faire-tourner"
+    },
+    {
+      "level": 19,
+      "kind": "coins",
+      "amount": 140
+    },
+    {
+      "level": 20,
+      "kind": "item",
+      "id": "couronne"
+    },
+    {
+      "level": 21,
+      "kind": "food",
+      "id": "chocolat-chaud",
+      "amount": 3
+    },
+    {
+      "level": 22,
+      "kind": "coins",
+      "amount": 160
+    },
+    {
+      "level": 23,
+      "kind": "food",
+      "id": "myrtilles",
+      "amount": 4
+    },
+    {
+      "level": 24,
+      "kind": "hug",
+      "id": "calin-geant"
+    },
+    {
+      "level": 25,
+      "kind": "coins",
+      "amount": 300
+    }
+  ],
+  "starter": {
+    "coins": 100,
+    "foods": {
+      "fraise": 3,
+      "banane": 2,
+      "cookie": 2,
+      "pain": 3,
+      "brocoli": 1,
+      "lait": 2
+    },
+    "items": []
+  }
+}

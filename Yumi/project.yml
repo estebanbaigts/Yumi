@@ -71,6 +71,10 @@ targets:
     sources:
       - path: Sources/iOS
       - path: Sources/App/Companion
+      # The companion's content: dishes, clothes, hugs, games, anecdotes, rewards
+      - path: Resources/companion
+        buildPhase: resources
+        type: folder
       # The companion (docs/plan-compagnon-iphone.md) only calls the character and the core.
       # The rest is shared code the character's contracts still refer to: compiled, never used.
       # The same parts the tests compile without the app, minus what only a Mac can do

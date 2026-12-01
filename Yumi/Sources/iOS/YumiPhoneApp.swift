@@ -18,6 +18,8 @@ struct YumiPhoneApp: App {
                                 name: { nil },
                                 reveal: { phone.revealed = true }) {
                         opening = false
+                        // The opening played with his face: back to how the game says he is
+                        phone.companion.refresh()
                     }
                     // Removed at once: by then it draws nothing
                     .transition(.identity)
@@ -28,6 +30,8 @@ struct YumiPhoneApp: App {
         .onChange(of: scenePhase) { _, phase in
             // His eyes follow only while the app is in front: the camera stops at once otherwise
             phone.watcher.setActive(phase == .active, phone: phone)
+            // The game catches up with the time spent away, then follows the minutes
+            phone.companion.setActive(phase == .active)
         }
     }
 }
@@ -38,7 +42,9 @@ struct YumiPhoneApp: App {
 @Observable
 final class Phone {
     let studio = StudioMode.isOn
-    let character = PhoneCharacter()
+    let character: PhoneCharacter
+    /// The game: his needs, levels, cupboard and anecdotes.
+    let companion: PhoneCompanion
     /// The screens' content shows once the opening is over.
     var revealed = false
     /// The tab shown.
@@ -62,6 +68,9 @@ final class Phone {
     }
 
     init() {
+        let character = PhoneCharacter()
+        self.character = character
+        companion = PhoneCompanion(studio: StudioMode.isOn, character: character)
         // The opening says hello (PhoneSplash): the screens do not greet a second time
         character.greetedAtLaunch()
         #if DEBUG
