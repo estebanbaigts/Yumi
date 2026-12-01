@@ -3,8 +3,8 @@ import Observation
 import SwiftUI
 
 /// Yumi on the iPhone: one character for every screen, so he greets once per launch and keeps
-/// his mood from one tab to the other. He says something useful about the day, reacts to a tap
-/// and to the finger, thinks while he answers, and has the habits of the hour.
+/// his mood from one tab to the other. He reacts to a tap and to the finger, and has the habits
+/// of the hour.
 @MainActor
 @Observable
 final class PhoneCharacter {
@@ -31,6 +31,7 @@ final class PhoneCharacter {
         greeted = true
         engine.setLook(accent: .current(), costume: .current())
         engine.setState(Self.isNight() ? .sleeping : .idle, force: true)
+        sayFirst()
         habitLater()
     }
 
@@ -45,6 +46,7 @@ final class PhoneCharacter {
         }
         engine.setState(.idle, force: true)
         engine.greet()
+        sayFirst()
         habitLater()
     }
 
@@ -80,29 +82,6 @@ final class PhoneCharacter {
     /// The finger on him or near him: he looks at it. `point` from -1 to 1 on each axis.
     func look(at point: CGPoint?) { engine.setGaze(point) }
 
-    func thinking(_ on: Bool) {
-        engine.setHabit(nil)
-        engine.setState(on ? .thinking : .idle)
-    }
-
-    /// The end of an answer or an action.
-    func finished(success: Bool) {
-        engine.setState(.idle)
-        if success {
-            engine.play(.celebrate)
-            engine.setMood(.happy)
-        } else {
-            engine.play(.shake)
-            engine.setMood(.worried)
-        }
-        Task { [engine] in
-            try? await Task.sleep(for: .seconds(3))
-            engine.setMood(nil)
-        }
-    }
-
-    func asking(_ on: Bool) { engine.setState(on ? .approval : .idle) }
-
     /// The three taps of `slap`: dizzy for a moment, then himself again.
     func dizzy() {
         engine.setState(.dizzy)
@@ -112,39 +91,20 @@ final class PhoneCharacter {
         }
     }
 
-    /// What he can say today, from what the person allowed him to read.
-    func update(from today: PhoneToday, name: String?, mac: LinkSnapshot?) {
-        var lines: [String] = []
-        let now = Date()
-        if let event = today.events.first(where: { $0.start > now && !$0.isAllDay }) {
-            let minutes = Int(event.start.timeIntervalSince(now) / 60)
-            if minutes < 60 {
-                lines.append(loc("« \(event.title) » dans \(minutes) min."))
-            } else {
-                lines.append(loc("Prochain : « \(event.title) » à \(event.start.formatted(date: .omitted, time: .shortened))."))
-            }
-        } else if today.calendarAccess == .granted {
-            lines.append(loc("Rien d'autre à l'agenda aujourd'hui. Profite."))
-        }
-        if case .ready(let report) = today.weather {
-            lines.append(WeatherSummary.advice(report, now: now))
-        }
-        if let first = today.reminders.first {
-            lines.append(today.reminders.count == 1 ? loc("N'oublie pas : \(first.title).")
-                                                    : loc("\(today.reminders.count) rappels t'attendent, dont « \(first.title) »."))
-        }
-        if let waiting = mac?.approvals.first {
-            lines.insert(loc("Ton Mac attend ton accord : \(waiting.summary)."), at: 0)
-        }
-        if lines.isEmpty {
-            lines.append(name.map { loc("Je suis là, \($0). Parle-moi quand tu veux.") } ?? loc("Je suis là. Parle-moi quand tu veux."))
-        }
-        let changed = lines != remarks
-        remarks = lines
-        if changed {
-            next = 0
-            say(lines[0])
-        }
+    /// What he says while the tabs are being built: one line per tap, in turn.
+    private static let lines = [
+        loc("Coucou ! Ici, c'est chez moi."),
+        loc("Bientôt, j'aurai faim, sommeil, et plein d'histoires à te raconter."),
+        loc("Touche-moi encore, j'adore ça."),
+        loc("Tu reviens demain ? J'aurai une anecdote pour toi."),
+    ]
+
+    /// The first line, shown under him on the Yumi tab.
+    private func sayFirst() {
+        guard remarks.isEmpty else { return }
+        remarks = Self.lines
+        next = 0
+        say(remarks[0])
     }
 
     private func say(_ text: String) {

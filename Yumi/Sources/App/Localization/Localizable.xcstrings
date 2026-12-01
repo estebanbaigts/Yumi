@@ -17874,6 +17874,156 @@
           }
         }
       }
+    },
+    "Placard": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pantry"
+          }
+        }
+      }
+    },
+    "Jeux": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Games"
+          }
+        }
+      }
+    },
+    "Garde-robe": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wardrobe"
+          }
+        }
+      }
+    },
+    "Carnet": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Journal"
+          }
+        }
+      }
+    },
+    "Bientôt, mon placard : plein de plats à goûter, et tu découvriras ce que j'adore.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soon, my pantry: lots of food to taste, and you'll find out what I love."
+          }
+        }
+      }
+    },
+    "Bientôt, des jeux rien que pour nous deux.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soon, games just for the two of us."
+          }
+        }
+      }
+    },
+    "Bientôt, ma garde-robe : chapeaux, lunettes, écharpes… J'ai hâte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soon, my wardrobe: hats, glasses, scarves… I can't wait."
+          }
+        }
+      }
+    },
+    "Bientôt, mon carnet : mes niveaux, mes évolutions et tout ce que je t'ai appris.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soon, my journal: my levels, my evolutions and everything I've taught you."
+          }
+        }
+      }
+    },
+    "Coucou ! Ici, c'est chez moi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hi! This is my home."
+          }
+        }
+      }
+    },
+    "Bientôt, j'aurai faim, sommeil, et plein d'histoires à te raconter.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soon I'll get hungry, sleepy, and have lots of stories to tell you."
+          }
+        }
+      }
+    },
+    "Touche-moi encore, j'adore ça.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touch me again, I love it."
+          }
+        }
+      }
+    },
+    "Tu reviens demain ? J'aurai une anecdote pour toi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coming back tomorrow? I'll have a fun fact for you."
+          }
+        }
+      }
+    },
+    "Mes yeux suivent ton iPhone": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "My eyes follow your iPhone"
+          }
+        }
+      }
+    },
+    "Suivre ton visage (caméra)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Follow your face (camera)"
+          }
+        }
+      }
+    },
+    "Rien n'est enregistré, et la caméra s'arrête dès que je ne suis plus à l'écran.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is recorded, and the camera stops as soon as I'm off screen."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
