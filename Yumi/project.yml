@@ -70,6 +70,7 @@ targets:
     platform: iOS
     sources:
       - path: Sources/iOS
+      - path: Sources/App/Companion
       # The companion (docs/plan-compagnon-iphone.md) only calls the character and the core.
       # The rest is shared code the character's contracts still refer to: compiled, never used.
       # The same parts the tests compile without the app, minus what only a Mac can do
@@ -325,6 +326,8 @@ targets:
           - iOSShared/**
           - iOSWidgets/**
           - iOSNotify/**
+          # The iPhone companion's game: the Mac has no use for it
+          - App/Companion/**
       - path: Assets.xcassets
         buildPhase: resources
       - path: Resources/sounds
@@ -392,6 +395,8 @@ targets:
           - iOSShared/**
           - iOSWidgets/**
           - iOSNotify/**
+          # The iPhone companion's game: the Mac has no use for it
+          - App/Companion/**
       - path: Assets.xcassets
         buildPhase: resources
       - path: Resources/sounds
@@ -451,6 +456,7 @@ targets:
     platform: macOS
     sources:
       - path: Tests
+      - path: Sources/App/Companion
       - path: Sources/App/Island/IslandStateMachine.swift
       - path: Sources/App/Island/IslandLayout.swift
       - path: Sources/App/Core
