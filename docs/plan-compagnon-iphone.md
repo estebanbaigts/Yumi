@@ -52,7 +52,7 @@ Les écrans iPhone sont dans `Sources/iOS/Companion/`.
 ## Première version pour TestFlight (étapes 1 à 5)
 
 - Niveaux 1 à 25, jusqu'à la première évolution (ado, trois branches).
-- Environ 120 anecdotes vérifiées, avec leur quiz, en français et en anglais.
+- Plus de 120 anecdotes vérifiées (136 aujourd'hui), avec leur quiz, en français et en anglais.
 - Environ 60 plats, 80 pièces de garde-robe, 12 câlins, 1 jeu.
 - Le reste arrive ensuite par lots de contenu, sans changer le code.
 

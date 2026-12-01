@@ -1460,12 +1460,12 @@
       "category": "animaux",
       "emoji": "🦦",
       "title": {
-        "fr": "Les loutres se tiennent la main",
-        "en": "Sea otters hold hands"
+        "fr": "Les loutres de mer se tiennent parfois la patte",
+        "en": "Sea otters sometimes hold paws"
       },
       "text": {
-        "fr": "Pour ne pas dériver pendant qu'elles dorment sur l'eau, les loutres de mer se tiennent souvent par la patte, ou s'enroulent dans des algues.",
-        "en": "So they don't drift apart while sleeping on the water, sea otters often hold paws, or wrap themselves in kelp."
+        "fr": "Pour ne pas dériver pendant qu'elles dorment sur l'eau, les loutres de mer se tiennent parfois par la patte. Le plus souvent, elles s'enroulent plutôt dans des algues.",
+        "en": "So they don't drift apart while sleeping on the water, sea otters sometimes hold paws. More often, they wrap themselves in kelp instead."
       },
       "quiz": {
         "question": {
@@ -1498,8 +1498,8 @@
         "en": "Honey keeps almost forever"
       },
       "text": {
-        "fr": "Bien fermé, le miel peut se conserver des siècles : il contient très peu d'eau et il est trop sucré pour que les microbes y survivent. On en a retrouvé, encore mangeable, dans des tombes égyptiennes.",
-        "en": "Sealed well, honey can keep for centuries: it holds very little water and is too sugary for germs to survive in it. Still-edible honey has been found in Egyptian tombs."
+        "fr": "Bien fermé, le miel peut se conserver des siècles : il contient très peu d'eau et il est trop sucré pour que les microbes y survivent. Les archéologues en ont retrouvé, encore intact, dans des tombes égyptiennes vieilles de milliers d'années.",
+        "en": "Sealed well, honey can keep for centuries: it holds very little water and is too sugary for germs to survive in it. Archaeologists have found unspoiled honey in Egyptian tombs thousands of years old."
       },
       "quiz": {
         "question": {
@@ -1555,6 +1555,4460 @@
           }
         ],
         "correct": 0
+      }
+    },
+    {
+      "id": "venus-rotation-lente",
+      "category": "espace",
+      "emoji": "⏳",
+      "title": {
+        "fr": "Vénus met plus de temps à tourner sur elle-même qu'à faire le tour du Soleil",
+        "en": "Venus takes longer to spin once than to go around the Sun"
+      },
+      "text": {
+        "fr": "Vénus tourne sur elle-même très lentement : un tour prend environ 243 jours terrestres. Pour faire le tour du Soleil, Vénus n'a besoin que d'environ 225 jours. Sur Vénus, un tour sur elle-même dure donc plus longtemps qu'une année entière !",
+        "en": "Venus spins very slowly: one turn takes about 243 Earth days. To go around the Sun, Venus needs only about 225 days. So on Venus, one spin takes longer than a whole year!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de temps met Vénus pour faire un tour sur elle-même ?",
+          "en": "How long does Venus take to spin around once?"
+        },
+        "answers": [
+          {
+            "fr": "Environ 24 heures",
+            "en": "About 24 hours"
+          },
+          {
+            "fr": "Environ 243 jours",
+            "en": "About 243 days"
+          },
+          {
+            "fr": "Environ 10 ans",
+            "en": "About 10 years"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "colibri-coeur",
+      "category": "animaux",
+      "emoji": "🐦",
+      "title": {
+        "fr": "Le cœur du colibri bat à toute vitesse",
+        "en": "A hummingbird's heart races"
+      },
+      "text": {
+        "fr": "Quand il vole, le cœur d'un colibri peut battre plus de 1 000 fois par minute. Celui d'un adulte au repos bat plutôt entre 60 et 100 fois par minute. Le colibri est aussi l'un des seuls oiseaux capables de voler en marche arrière !",
+        "en": "When it flies, a hummingbird's heart can beat more than 1,000 times a minute. A resting adult's heart beats about 60 to 100 times a minute. The hummingbird is also one of the only birds that can fly backwards!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de fois le cœur d'un colibri peut-il battre en une minute quand il vole ?",
+          "en": "How many times can a hummingbird's heart beat in a minute when it flies?"
+        },
+        "answers": [
+          {
+            "fr": "Environ 80 fois",
+            "en": "About 80 times"
+          },
+          {
+            "fr": "Plus de 1 000 fois",
+            "en": "More than 1,000 times"
+          },
+          {
+            "fr": "Environ 10 fois",
+            "en": "About 10 times"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "coeur-cent-mille-battements",
+      "category": "corps",
+      "emoji": "❤️",
+      "title": {
+        "fr": "Ton cœur bat environ 100 000 fois par jour",
+        "en": "Your heart beats about 100,000 times a day"
+      },
+      "text": {
+        "fr": "Au repos, le cœur d'un adulte bat entre 60 et 100 fois par minute. Ça fait environ 100 000 battements chaque jour. Il ne s'arrête jamais pour faire une pause, même quand tu dors !",
+        "en": "At rest, an adult's heart beats between 60 and 100 times a minute. That adds up to about 100,000 beats every day. It never takes a break, even while you sleep!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de fois environ le cœur bat-il en une journée ?",
+          "en": "About how many times does the heart beat in a day?"
+        },
+        "answers": [
+          {
+            "fr": "1 000 fois",
+            "en": "1,000 times"
+          },
+          {
+            "fr": "100 000 fois",
+            "en": "100,000 times"
+          },
+          {
+            "fr": "10 millions de fois",
+            "en": "10 million times"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "billets-chine",
+      "category": "inventions",
+      "emoji": "💵",
+      "title": {
+        "fr": "Les premiers billets de banque sont chinois",
+        "en": "The first banknotes came from China"
+      },
+      "text": {
+        "fr": "Les premiers billets de banque officiels sont apparus en Chine il y a environ 1 000 ans. Ces billets étaient plus légers à transporter que de lourdes pièces de métal. En Europe, il a fallu attendre 1661 pour voir les premiers billets, en Suède.",
+        "en": "The first official banknotes appeared in China about 1,000 years ago. These notes were lighter to carry than heavy metal coins. Europe had to wait until 1661 for its first banknotes, in Sweden."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Où sont apparus les premiers billets de banque ?",
+          "en": "Where did the first banknotes appear?"
+        },
+        "answers": [
+          {
+            "fr": "En Suède",
+            "en": "In Sweden"
+          },
+          {
+            "fr": "En Égypte",
+            "en": "In Egypt"
+          },
+          {
+            "fr": "En Chine",
+            "en": "In China"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "baleine-bleue-geante",
+      "category": "ocean",
+      "emoji": "🐋",
+      "title": {
+        "fr": "La baleine bleue est le plus gros animal de tous les temps",
+        "en": "The blue whale is the biggest animal ever"
+      },
+      "text": {
+        "fr": "Elle est plus grosse que tous les dinosaures connus. Elle peut mesurer environ 30 mètres, plus que deux bus mis bout à bout. Son cœur peut peser à lui seul plus de 180 kilos !",
+        "en": "It is bigger than any known dinosaur. It can be about 30 metres long, more than two buses end to end. Its heart alone can weigh more than 180 kilos!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quel est le plus gros animal ayant jamais existé ?",
+          "en": "What is the biggest animal that ever lived?"
+        },
+        "answers": [
+          {
+            "fr": "Un dinosaure",
+            "en": "A dinosaur"
+          },
+          {
+            "fr": "La baleine bleue",
+            "en": "The blue whale"
+          },
+          {
+            "fr": "L'éléphant",
+            "en": "The elephant"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "arbre-plus-haut-du-monde",
+      "category": "plantes",
+      "emoji": "🌲",
+      "title": {
+        "fr": "L'arbre le plus haut connu mesure plus de 115 mètres",
+        "en": "The tallest known tree is more than 115 metres tall"
+      },
+      "text": {
+        "fr": "C'est un séquoia à feuilles d'if qui pousse en Californie, aux États-Unis. On l'a surnommé Hyperion. Il est plus haut qu'un immeuble de 30 étages !",
+        "en": "It is a coast redwood growing in California, in the United States. It has been nicknamed Hyperion. It is taller than a 30-storey building!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Comment s'appelle l'arbre le plus haut connu ?",
+          "en": "What is the tallest known tree called?"
+        },
+        "answers": [
+          {
+            "fr": "Hyperion",
+            "en": "Hyperion"
+          },
+          {
+            "fr": "Titan",
+            "en": "Titan"
+          },
+          {
+            "fr": "Géant",
+            "en": "Giant"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "amazone-fleuve",
+      "category": "terre",
+      "emoji": "🏞️",
+      "title": {
+        "fr": "L'Amazone transporte plus d'eau que tout autre fleuve",
+        "en": "The Amazon carries more water than any other river"
+      },
+      "text": {
+        "fr": "L'Amazone traverse l'Amérique du Sud jusqu'à l'océan Atlantique. Aucun autre fleuve au monde ne déverse autant d'eau dans la mer. À lui seul, il apporte entre 15 et 20 % de toute l'eau des fleuves qui arrive dans les océans !",
+        "en": "The Amazon crosses South America to the Atlantic Ocean. No other river in the world pours so much water into the sea. On its own, it brings between 15 and 20 percent of all the river water that reaches the oceans!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Sur quel continent coule l'Amazone ?",
+          "en": "Which continent does the Amazon flow through?"
+        },
+        "answers": [
+          {
+            "fr": "L'Afrique",
+            "en": "Africa"
+          },
+          {
+            "fr": "L'Asie",
+            "en": "Asia"
+          },
+          {
+            "fr": "L'Amérique du Sud",
+            "en": "South America"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "girafe-langue",
+      "category": "animaux",
+      "emoji": "🦒",
+      "title": {
+        "fr": "La girafe a une langue géante et foncée",
+        "en": "A giraffe's tongue is huge and dark"
+      },
+      "text": {
+        "fr": "La langue d'une girafe mesure environ 45 à 50 centimètres. Elle s'en sert pour attraper les feuilles entre les épines des acacias. Sa langue est très foncée, presque violette.",
+        "en": "A giraffe's tongue is about 45 to 50 centimetres long. It uses it to grab leaves from between the thorns of acacia trees. Its tongue is very dark, almost purple."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quelle est la longueur de la langue d'une girafe ?",
+          "en": "How long is a giraffe's tongue?"
+        },
+        "answers": [
+          {
+            "fr": "Environ 45 à 50 centimètres",
+            "en": "About 45 to 50 centimetres"
+          },
+          {
+            "fr": "Environ 5 centimètres",
+            "en": "About 5 centimetres"
+          },
+          {
+            "fr": "Environ 2 mètres",
+            "en": "About 2 metres"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "eau-voyage-ciel",
+      "category": "meteo",
+      "emoji": "💧",
+      "title": {
+        "fr": "L'eau ne reste que quelques jours dans le ciel",
+        "en": "Water stays only a few days in the sky"
+      },
+      "text": {
+        "fr": "Avec la chaleur du Soleil, l'eau des mers et des lacs s'évapore et monte dans l'air. Elle n'y reste en moyenne qu'environ 9 jours. Ensuite, elle retombe en pluie ou en neige, et le voyage recommence !",
+        "en": "With the Sun's heat, water from seas and lakes evaporates and rises into the air. On average, it stays there for only about 9 days. Then it falls back as rain or snow, and the journey starts again!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de temps l'eau reste-t-elle en général dans l'air ?",
+          "en": "How long does water usually stay in the air?"
+        },
+        "answers": [
+          {
+            "fr": "Quelques jours",
+            "en": "A few days"
+          },
+          {
+            "fr": "Quelques minutes",
+            "en": "A few minutes"
+          },
+          {
+            "fr": "Quelques années",
+            "en": "A few years"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "papier-papyrus",
+      "category": "mots",
+      "emoji": "🌾",
+      "title": {
+        "fr": "Le mot papier vient d'une plante",
+        "en": "The word paper comes from a plant"
+      },
+      "text": {
+        "fr": "Le mot papier vient de papyrus, une grande plante qui poussait en abondance au bord du Nil. Les anciens Égyptiens découpaient sa tige en fines bandes. Ils pressaient ensuite ces bandes ensemble pour obtenir des feuilles sur lesquelles écrire.",
+        "en": "The word paper comes from papyrus, a tall plant that grew in large numbers along the River Nile. The ancient Egyptians cut its stem into thin strips. Then they pressed the strips together to make sheets to write on."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Au bord de quel fleuve poussait le papyrus ?",
+          "en": "Along which river did papyrus grow?"
+        },
+        "answers": [
+          {
+            "fr": "La Seine",
+            "en": "The Seine"
+          },
+          {
+            "fr": "Le Nil",
+            "en": "The Nile"
+          },
+          {
+            "fr": "L'Amazone",
+            "en": "The Amazon"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "cleopatre-pyramide-lune",
+      "category": "histoire",
+      "emoji": "🏺",
+      "title": {
+        "fr": "Cléopâtre est plus proche de nous que de la grande pyramide",
+        "en": "Cleopatra lived closer to us than to the Great Pyramid"
+      },
+      "text": {
+        "fr": "Cléopâtre a vécu il y a environ 2 000 ans, et la grande pyramide de Gizeh avait déjà environ 2 500 ans à son époque. Elle a donc vécu plus près des premiers pas sur la Lune que de la construction de cette pyramide. Pour elle aussi, la pyramide était un monument très ancien !",
+        "en": "Cleopatra lived about 2,000 years ago, and the Great Pyramid of Giza was already about 2,500 years old in her time. So she lived closer to the first Moon landing than to the building of that pyramid. Even for her, the pyramid was a very old monument!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Cléopâtre a vécu plus près de quel événement ?",
+          "en": "Which event did Cleopatra live closer to?"
+        },
+        "answers": [
+          {
+            "fr": "La construction de la grande pyramide",
+            "en": "The building of the Great Pyramid"
+          },
+          {
+            "fr": "Les premiers pas sur la Lune",
+            "en": "The first Moon landing"
+          },
+          {
+            "fr": "Aucun des deux, elle est pile au milieu",
+            "en": "Neither, she is exactly in the middle"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "abeilles-danse",
+      "category": "animaux",
+      "emoji": "🐝",
+      "title": {
+        "fr": "Les abeilles dansent pour se parler",
+        "en": "Bees dance to talk to each other"
+      },
+      "text": {
+        "fr": "Quand une abeille trouve de bonnes fleurs loin de la ruche, elle rentre et fait une danse en frétillant. L'angle et la durée de sa danse indiquent aux autres la direction et la distance des fleurs. Le savant qui a compris ce langage, Karl von Frisch, a reçu un prix Nobel en 1973.",
+        "en": "When a honeybee finds good flowers far from the hive, it flies back home and does a waggle dance. The angle and length of the dance tell the other bees the direction and distance of the flowers. The scientist who cracked this language, Karl von Frisch, won a Nobel Prize in 1973."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Comment une abeille indique-t-elle où se trouvent les fleurs ?",
+          "en": "How does a bee show where the flowers are?"
+        },
+        "answers": [
+          {
+            "fr": "En bourdonnant très fort",
+            "en": "By buzzing very loudly"
+          },
+          {
+            "fr": "En laissant des traces de pollen",
+            "en": "By leaving a trail of pollen"
+          },
+          {
+            "fr": "En dansant dans la ruche",
+            "en": "By dancing in the hive"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "zero-inde",
+      "category": "nombres",
+      "emoji": "0️⃣",
+      "title": {
+        "fr": "Le zéro a été une grande invention",
+        "en": "Zero was a great invention"
+      },
+      "text": {
+        "fr": "Le zéro n'a pas toujours été considéré comme un nombre. En Inde, au VIIe siècle, le mathématicien Brahmagupta a écrit des règles pour calculer avec lui. Nos chiffres de 0 à 9 viennent d'Inde et sont arrivés en Europe en passant par le monde arabe.",
+        "en": "Zero was not always treated as a number. In India, in the 7th century, the mathematician Brahmagupta wrote down rules for calculating with it. Our digits from 0 to 9 come from India and reached Europe through the Arab world."
+      },
+      "quiz": {
+        "question": {
+          "fr": "D'où viennent nos chiffres de 0 à 9 ?",
+          "en": "Where do our digits from 0 to 9 come from?"
+        },
+        "answers": [
+          {
+            "fr": "D'Égypte",
+            "en": "Egypt"
+          },
+          {
+            "fr": "D'Inde",
+            "en": "India"
+          },
+          {
+            "fr": "De Rome",
+            "en": "Rome"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "chocolat-monnaie",
+      "category": "cuisine",
+      "emoji": "🍫",
+      "title": {
+        "fr": "Le cacao a servi de monnaie",
+        "en": "Cocoa beans were once money"
+      },
+      "text": {
+        "fr": "Il y a très longtemps, au Mexique et en Amérique centrale, le chocolat se buvait. Cette boisson était souvent amère, parfois épicée au piment. Les Aztèques utilisaient même les fèves de cacao comme monnaie !",
+        "en": "Long ago, in Mexico and Central America, chocolate was something you drank. The drink was often bitter, sometimes spiced with chilli. The Aztecs even used cocoa beans as money!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "À quoi servaient aussi les fèves de cacao chez les Aztèques ?",
+          "en": "What else did the Aztecs use cocoa beans for?"
+        },
+        "answers": [
+          {
+            "fr": "À faire de la peinture",
+            "en": "To make paint"
+          },
+          {
+            "fr": "À payer",
+            "en": "To pay for things"
+          },
+          {
+            "fr": "À jouer aux billes",
+            "en": "To play marbles"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "saturne-legere",
+      "category": "espace",
+      "emoji": "🪐",
+      "title": {
+        "fr": "Saturne est moins dense que l'eau",
+        "en": "Saturn is less dense than water"
+      },
+      "text": {
+        "fr": "Saturne est une planète géante faite surtout de gaz, comme l'hydrogène et l'hélium. Pour sa taille, Saturne est si légère qu'elle est moins dense que l'eau. C'est la seule planète du Système solaire dans ce cas !",
+        "en": "Saturn is a giant planet made mostly of gas, such as hydrogen and helium. For its size, Saturn is so light that it is less dense than water. It is the only planet in the Solar System like that!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quelle planète est moins dense que l'eau ?",
+          "en": "Which planet is less dense than water?"
+        },
+        "answers": [
+          {
+            "fr": "Mars",
+            "en": "Mars"
+          },
+          {
+            "fr": "Jupiter",
+            "en": "Jupiter"
+          },
+          {
+            "fr": "Saturne",
+            "en": "Saturn"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "bebe-300-os",
+      "category": "corps",
+      "emoji": "🦴",
+      "title": {
+        "fr": "Un bébé a plus d'os qu'un adulte",
+        "en": "A baby has more bones than an adult"
+      },
+      "text": {
+        "fr": "Un bébé naît avec environ 300 os ou morceaux d'os. En grandissant, certains se soudent entre eux, comme ceux du crâne. Un adulte n'en a plus que 206 en général !",
+        "en": "A baby is born with about 300 bones or pieces of bone. As it grows, some of them join together, like the ones in the skull. An adult usually has only 206!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien d'os a un adulte ?",
+          "en": "How many bones does an adult have?"
+        },
+        "answers": [
+          {
+            "fr": "206",
+            "en": "206"
+          },
+          {
+            "fr": "300",
+            "en": "300"
+          },
+          {
+            "fr": "150",
+            "en": "150"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "papier-cai-lun",
+      "category": "inventions",
+      "emoji": "📄",
+      "title": {
+        "fr": "Le papier a été fait avec de vieux filets de pêche",
+        "en": "Paper was once made from old fishing nets"
+      },
+      "text": {
+        "fr": "Le papier a été inventé en Chine il y a plus de 2 000 ans. Vers l'an 105, un fonctionnaire nommé Cai Lun a amélioré sa fabrication. Cai Lun utilisait de l'écorce d'arbre, des chiffons et même de vieux filets de pêche !",
+        "en": "Paper was invented in China more than 2,000 years ago. Around the year 105, an official called Cai Lun improved the way it was made. Cai Lun used tree bark, rags and even old fishing nets!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Dans quel pays le papier a-t-il été inventé ?",
+          "en": "In which country was paper invented?"
+        },
+        "answers": [
+          {
+            "fr": "En Chine",
+            "en": "In China"
+          },
+          {
+            "fr": "En Grèce",
+            "en": "In Greece"
+          },
+          {
+            "fr": "En France",
+            "en": "In France"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "pianoforte-doux-fort",
+      "category": "musique",
+      "emoji": "🎹",
+      "title": {
+        "fr": "Le piano s'appelait « doux-fort »",
+        "en": "The piano was named “soft-loud”"
+      },
+      "text": {
+        "fr": "Le piano a été inventé en Italie vers 1700 par Bartolomeo Cristofori. Son nom complet, pianoforte, veut dire « doux-fort » en italien. Selon la force du doigt, il pouvait jouer doucement ou fort, ce que le clavecin ne savait pas faire !",
+        "en": "The piano was invented in Italy around 1700 by Bartolomeo Cristofori. Its full name, pianoforte, means “soft-loud” in Italian. Depending on how hard you pressed, it could play softly or loudly, which the harpsichord couldn't do!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Que veut dire « pianoforte » en italien ?",
+          "en": "What does “pianoforte” mean in Italian?"
+        },
+        "answers": [
+          {
+            "fr": "Grand clavier",
+            "en": "Big keyboard"
+          },
+          {
+            "fr": "Doux-fort",
+            "en": "Soft-loud"
+          },
+          {
+            "fr": "Boîte à musique",
+            "en": "Music box"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "marathon-42-195",
+      "category": "sport",
+      "emoji": "🏃",
+      "title": {
+        "fr": "Le marathon mesure 42,195 km",
+        "en": "A marathon is 42.195 km long"
+      },
+      "text": {
+        "fr": "La distance du marathon vient des Jeux olympiques de Londres, en 1908. Ce jour-là, le parcours mesurait exactement 42,195 kilomètres. Cette longueur est devenue la distance officielle en 1921 !",
+        "en": "The marathon distance comes from the London Olympic Games in 1908. That day, the course was exactly 42.195 kilometres long. This length became the official distance in 1921!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "D'où vient la distance du marathon ?",
+          "en": "Where does the marathon distance come from?"
+        },
+        "answers": [
+          {
+            "fr": "Des Jeux de Londres en 1908",
+            "en": "The 1908 London Games"
+          },
+          {
+            "fr": "D'une course en Égypte",
+            "en": "A race in Egypt"
+          },
+          {
+            "fr": "D'un tour de lac",
+            "en": "A lap around a lake"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "chouette-tete",
+      "category": "animaux",
+      "emoji": "🦉",
+      "title": {
+        "fr": "La chouette tourne la tête presque en entier",
+        "en": "Owls can turn their heads almost all the way round"
+      },
+      "text": {
+        "fr": "Une chouette peut tourner la tête d'environ 270 degrés, soit les trois quarts d'un tour. Elle en a besoin, car ses yeux ne peuvent pas bouger dans leurs orbites. Pour regarder ailleurs, elle tourne donc toute la tête !",
+        "en": "An owl can turn its head about 270 degrees, which is three quarters of a full turn. It needs to, because its eyes cannot move in their sockets. So to look somewhere else, it turns its whole head!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Pourquoi la chouette tourne-t-elle autant la tête ?",
+          "en": "Why does an owl turn its head so far?"
+        },
+        "answers": [
+          {
+            "fr": "Ses yeux ne peuvent pas bouger",
+            "en": "Its eyes cannot move"
+          },
+          {
+            "fr": "Elle n'a qu'un seul œil",
+            "en": "It only has one eye"
+          },
+          {
+            "fr": "Elle entend mal",
+            "en": "It cannot hear well"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "corail-animal",
+      "category": "ocean",
+      "emoji": "🪸",
+      "title": {
+        "fr": "Le corail est un animal",
+        "en": "Coral is an animal"
+      },
+      "text": {
+        "fr": "Le corail est souvent pris pour une plante ou un caillou. En fait, il est fait de milliers de petits animaux appelés polypes. Ce sont des cousins des méduses !",
+        "en": "Coral is often mistaken for a plant or a rock. In fact, it is made of thousands of tiny animals called polyps. They are cousins of jellyfish!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Le corail, c'est…",
+          "en": "Coral is…"
+        },
+        "answers": [
+          {
+            "fr": "Une plante",
+            "en": "A plant"
+          },
+          {
+            "fr": "Un caillou",
+            "en": "A rock"
+          },
+          {
+            "fr": "Un animal",
+            "en": "An animal"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "bambou-champion",
+      "category": "plantes",
+      "emoji": "🎋",
+      "title": {
+        "fr": "Certains bambous poussent de presque un mètre par jour",
+        "en": "Some bamboo grows almost a metre a day"
+      },
+      "text": {
+        "fr": "Le bambou fait partie des plantes qui poussent le plus vite au monde. Certaines espèces peuvent grandir d'environ 90 centimètres en une seule journée. Avec de la patience, on pourrait presque le voir pousser !",
+        "en": "Bamboo is one of the fastest-growing plants in the world. Some species can grow about 90 centimetres in a single day. With a bit of patience, you could almost watch it grow!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "De combien certains bambous peuvent-ils pousser en un jour ?",
+          "en": "How much can some bamboo grow in one day?"
+        },
+        "answers": [
+          {
+            "fr": "Environ 1 centimètre",
+            "en": "About 1 centimetre"
+          },
+          {
+            "fr": "Environ 90 centimètres",
+            "en": "About 90 centimetres"
+          },
+          {
+            "fr": "Environ 10 mètres",
+            "en": "About 10 metres"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "everest-grandit",
+      "category": "terre",
+      "emoji": "🏔️",
+      "title": {
+        "fr": "L'Everest grandit encore un peu chaque année",
+        "en": "Everest is still growing a little every year"
+      },
+      "text": {
+        "fr": "L'Everest est né de la poussée de l'Inde contre l'Asie, et cette poussée continue encore aujourd'hui. Avec d'autres forces de la Terre, elle soulève la montagne de quelques millimètres chaque année. La hauteur de l'Everest mesurée en 2020 est de 8 848,86 mètres !",
+        "en": "Everest was born from India pushing against Asia, and that push is still going on today. Together with other forces inside the Earth, it lifts the mountain by a few millimetres every year. The height of Everest measured in 2020 is 8,848.86 metres!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Pourquoi l'Everest grandit-il encore ?",
+          "en": "Why is Everest still growing?"
+        },
+        "answers": [
+          {
+            "fr": "Parce que la neige s'accumule",
+            "en": "Because snow keeps piling up"
+          },
+          {
+            "fr": "Parce que l'Inde pousse contre l'Asie",
+            "en": "Because India is pushing against Asia"
+          },
+          {
+            "fr": "Parce que des arbres poussent dessus",
+            "en": "Because trees grow on it"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "soleil-terres",
+      "category": "espace",
+      "emoji": "☀️",
+      "title": {
+        "fr": "Le Soleil pourrait contenir plus d'un million de Terres",
+        "en": "The Sun could hold over a million Earths"
+      },
+      "text": {
+        "fr": "Le Soleil est une étoile immense. Il faudrait environ 1,3 million de Terres pour remplir le Soleil. Pourtant, il existe dans l'Univers des étoiles bien plus grandes que lui !",
+        "en": "The Sun is a huge star. It would take about 1.3 million Earths to fill up the Sun. Yet there are stars in the Universe that are much bigger than it!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de Terres faudrait-il environ pour remplir le Soleil ?",
+          "en": "About how many Earths would it take to fill the Sun?"
+        },
+        "answers": [
+          {
+            "fr": "Environ 1,3 million",
+            "en": "About 1.3 million"
+          },
+          {
+            "fr": "Environ 100",
+            "en": "About 100"
+          },
+          {
+            "fr": "Environ 13",
+            "en": "About 13"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "papillon-pattes-gout",
+      "category": "animaux",
+      "emoji": "🦋",
+      "title": {
+        "fr": "Les papillons goûtent avec leurs pattes",
+        "en": "Butterflies taste with their feet"
+      },
+      "text": {
+        "fr": "Les papillons ont des capteurs de goût sur leurs pattes. En se posant sur une feuille, ils peuvent savoir si elle est bonne. La femelle s'en sert pour choisir la plante où pondre ses œufs, pour que ses chenilles aient de quoi manger.",
+        "en": "Butterflies have taste sensors on their feet. When they land on a leaf, they can tell whether it is good. A female uses this to pick the plant where she lays her eggs, so her caterpillars will have food."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Avec quoi les papillons goûtent-ils les feuilles ?",
+          "en": "What do butterflies use to taste leaves?"
+        },
+        "answers": [
+          {
+            "fr": "Avec leurs ailes",
+            "en": "Their wings"
+          },
+          {
+            "fr": "Avec leurs antennes seulement",
+            "en": "Only their antennae"
+          },
+          {
+            "fr": "Avec leurs pattes",
+            "en": "Their feet"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "nuage-lourd",
+      "category": "meteo",
+      "emoji": "☁️",
+      "title": {
+        "fr": "Un nuage peut peser 500 tonnes",
+        "en": "A cloud can weigh 500 tonnes"
+      },
+      "text": {
+        "fr": "Un nuage blanc et gonflé comme du coton contient énormément de gouttelettes d'eau. Un nuage de taille moyenne peut peser environ 500 tonnes, autant qu'une centaine d'éléphants. Il flotte quand même, car ses gouttelettes sont minuscules, très éparpillées et portées par l'air qui monte !",
+        "en": "A white, fluffy cloud holds a huge number of water droplets. An average-sized cloud can weigh about 500 tonnes, as much as about a hundred elephants. It still floats, because its droplets are tiny, very spread out and held up by rising air!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Pourquoi un nuage flotte-t-il malgré son poids ?",
+          "en": "Why does a cloud float despite its weight?"
+        },
+        "answers": [
+          {
+            "fr": "Il est plein d'hélium",
+            "en": "It is full of helium"
+          },
+          {
+            "fr": "Ses gouttelettes sont minuscules et éparpillées",
+            "en": "Its droplets are tiny and spread out"
+          },
+          {
+            "fr": "Le Soleil le tire vers le haut",
+            "en": "The Sun pulls it up"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "etrier-plus-petit-os",
+      "category": "corps",
+      "emoji": "👂",
+      "title": {
+        "fr": "Le plus petit os du corps est dans ton oreille",
+        "en": "The smallest bone in your body is in your ear"
+      },
+      "text": {
+        "fr": "Il s'appelle l'étrier et mesure environ 3 millimètres. Il aide à transmettre les sons jusqu'à l'intérieur de l'oreille. Il est encore plus petit qu'un grain de riz !",
+        "en": "It is called the stapes and is about 3 millimetres long. It helps carry sounds to the inside of the ear. It is even smaller than a grain of rice!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Où se trouve le plus petit os du corps ?",
+          "en": "Where is the smallest bone in the body?"
+        },
+        "answers": [
+          {
+            "fr": "Dans le petit doigt",
+            "en": "In the little finger"
+          },
+          {
+            "fr": "Dans le nez",
+            "en": "In the nose"
+          },
+          {
+            "fr": "Dans l'oreille",
+            "en": "In the ear"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "crayon-sans-plomb",
+      "category": "inventions",
+      "emoji": "✏️",
+      "title": {
+        "fr": "Il n'y a pas de plomb dans un crayon",
+        "en": "There is no lead in a pencil"
+      },
+      "text": {
+        "fr": "La mine d'un crayon ne contient pas de plomb. Elle est faite de graphite, une forme de carbone, mélangé à de l'argile. Plus il y a d'argile, plus la mine est dure et plus le trait est clair.",
+        "en": "A pencil's lead contains no lead at all. It is made of graphite, a form of carbon, mixed with clay. The more clay there is, the harder the lead and the lighter the line."
+      },
+      "quiz": {
+        "question": {
+          "fr": "De quoi est faite la mine d'un crayon ?",
+          "en": "What is pencil lead made of?"
+        },
+        "answers": [
+          {
+            "fr": "De plomb",
+            "en": "Lead metal"
+          },
+          {
+            "fr": "De charbon de bois",
+            "en": "Charcoal"
+          },
+          {
+            "fr": "De graphite et d'argile",
+            "en": "Graphite and clay"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "alphabet-alpha-beta",
+      "category": "mots",
+      "emoji": "🔤",
+      "title": {
+        "fr": "Le mot alphabet, ce sont deux lettres grecques",
+        "en": "The word alphabet is made of two Greek letters"
+      },
+      "text": {
+        "fr": "Le mot alphabet vient des deux premières lettres grecques : alpha et bêta. Les Grecs avaient emprunté leurs lettres aux Phéniciens il y a environ 2 800 ans. Notre lettre A vient d'un ancien signe qui représentait une tête de bœuf.",
+        "en": "The word alphabet comes from the first two Greek letters: alpha and beta. The Greeks borrowed their letters from the Phoenicians about 2,800 years ago. Our letter A comes from an ancient sign that showed an ox's head."
+      },
+      "quiz": {
+        "question": {
+          "fr": "De quelles lettres vient le mot alphabet ?",
+          "en": "Which letters does the word alphabet come from?"
+        },
+        "answers": [
+          {
+            "fr": "Alpha et bêta",
+            "en": "Alpha and beta"
+          },
+          {
+            "fr": "A et Z",
+            "en": "A and Z"
+          },
+          {
+            "fr": "Oméga et delta",
+            "en": "Omega and delta"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "koala-empreintes",
+      "category": "animaux",
+      "emoji": "🐨",
+      "title": {
+        "fr": "Le koala a des empreintes digitales comme nous",
+        "en": "Koalas have fingerprints like ours"
+      },
+      "text": {
+        "fr": "Le koala a des empreintes digitales au bout des doigts. Elles ressemblent beaucoup aux nôtres, au point qu'on peut avoir du mal à les distinguer. Elles l'aident sans doute à bien tenir les branches et les feuilles d'eucalyptus.",
+        "en": "Koalas have fingerprints on the tips of their fingers. They look a lot like ours, so much that they can be hard to tell apart. They probably help koalas grip branches and eucalyptus leaves."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qu'est-ce que le koala a de très proche de nous ?",
+          "en": "What does a koala have that is very much like ours?"
+        },
+        "answers": [
+          {
+            "fr": "Ses dents",
+            "en": "Its teeth"
+          },
+          {
+            "fr": "Ses empreintes digitales",
+            "en": "Its fingerprints"
+          },
+          {
+            "fr": "Sa voix",
+            "en": "Its voice"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "lumiere-soleil",
+      "category": "espace",
+      "emoji": "🌅",
+      "title": {
+        "fr": "La lumière du Soleil voyage plus de 8 minutes",
+        "en": "Sunlight travels for over 8 minutes"
+      },
+      "text": {
+        "fr": "La lumière est la chose la plus rapide de l'Univers. Pourtant, la lumière du Soleil met un peu plus de 8 minutes pour arriver jusqu'à la Terre. Le Soleil que l'on voit dans le ciel est donc celui d'il y a 8 minutes !",
+        "en": "Light is the fastest thing in the Universe. Even so, sunlight takes a little over 8 minutes to reach Earth. So the Sun we see in the sky is how it looked 8 minutes ago!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de temps met la lumière du Soleil pour arriver sur Terre ?",
+          "en": "How long does sunlight take to reach Earth?"
+        },
+        "answers": [
+          {
+            "fr": "Une seconde",
+            "en": "One second"
+          },
+          {
+            "fr": "Un peu plus de 8 minutes",
+            "en": "A little over 8 minutes"
+          },
+          {
+            "fr": "Une journée",
+            "en": "One day"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "grande-barriere-corail",
+      "category": "ocean",
+      "emoji": "🌏",
+      "title": {
+        "fr": "Le plus grand récif de corail mesure plus de 2 000 km",
+        "en": "The biggest coral reef is over 2,000 km long"
+      },
+      "text": {
+        "fr": "La Grande Barrière de corail se trouve au large de l'Australie. Elle s'étend sur environ 2 300 kilomètres. Elle est faite de milliers de récifs construits par de minuscules coraux !",
+        "en": "The Great Barrier Reef lies off the coast of Australia. It stretches for about 2,300 kilometres. It is made of thousands of reefs built by tiny corals!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Près de quel pays se trouve la Grande Barrière de corail ?",
+          "en": "Which country is the Great Barrier Reef near?"
+        },
+        "answers": [
+          {
+            "fr": "Le Brésil",
+            "en": "Brazil"
+          },
+          {
+            "fr": "L'Australie",
+            "en": "Australia"
+          },
+          {
+            "fr": "Le Japon",
+            "en": "Japan"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "tournesols-suivent-soleil",
+      "category": "plantes",
+      "emoji": "🌻",
+      "title": {
+        "fr": "Les jeunes tournesols suivent le Soleil",
+        "en": "Young sunflowers follow the Sun"
+      },
+      "text": {
+        "fr": "Quand ils poussent, les jeunes tournesols tournent leur tête de l'est vers l'ouest pendant la journée. La nuit, ils se retournent vers l'est pour attendre le lever du Soleil. Une fois adultes, ils restent tournés vers l'est !",
+        "en": "While they are growing, young sunflowers turn their heads from east to west during the day. At night, they turn back to the east to wait for sunrise. Once fully grown, they stay facing east!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Vers où regardent les tournesols adultes ?",
+          "en": "Which way do fully grown sunflowers face?"
+        },
+        "answers": [
+          {
+            "fr": "Vers le nord",
+            "en": "North"
+          },
+          {
+            "fr": "Vers l'ouest",
+            "en": "West"
+          },
+          {
+            "fr": "Vers l'est",
+            "en": "East"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "grande-pyramide-record",
+      "category": "histoire",
+      "emoji": "🔺",
+      "title": {
+        "fr": "La grande pyramide a été un record pendant des milliers d'années",
+        "en": "The Great Pyramid held a record for thousands of years"
+      },
+      "text": {
+        "fr": "La grande pyramide de Gizeh, en Égypte, a été construite il y a environ 4 500 ans. À l'origine, elle mesurait environ 146 mètres de haut. Pendant des milliers d'années, aucune construction humaine n'a été plus haute.",
+        "en": "The Great Pyramid of Giza, in Egypt, was built about 4,500 years ago. It was originally about 146 metres tall. For thousands of years, nothing built by people was taller."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien mesurait à peu près la grande pyramide à l'origine ?",
+          "en": "Roughly how tall was the Great Pyramid originally?"
+        },
+        "answers": [
+          {
+            "fr": "Environ 46 mètres",
+            "en": "About 46 metres"
+          },
+          {
+            "fr": "Environ 146 mètres",
+            "en": "About 146 metres"
+          },
+          {
+            "fr": "Environ 446 mètres",
+            "en": "About 446 metres"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "paresseux-algues",
+      "category": "animaux",
+      "emoji": "🦥",
+      "title": {
+        "fr": "Le paresseux a parfois le pelage vert",
+        "en": "Sloths can have green fur"
+      },
+      "text": {
+        "fr": "De minuscules algues poussent dans les poils du paresseux, qui bouge très lentement. Elles lui donnent une couleur un peu verte. Cela peut l'aider à se cacher dans les feuilles des arbres où il vit !",
+        "en": "Tiny algae grow in the fur of sloths, which move very slowly. The algae give them a slightly green colour. It may help them hide among the leaves of the trees where they live!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qu'est-ce qui pousse dans les poils du paresseux ?",
+          "en": "What grows in a sloth's fur?"
+        },
+        "answers": [
+          {
+            "fr": "Des fleurs",
+            "en": "Flowers"
+          },
+          {
+            "fr": "Des algues",
+            "en": "Algae"
+          },
+          {
+            "fr": "Des champignons géants",
+            "en": "Giant mushrooms"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "mauna-kea",
+      "category": "terre",
+      "emoji": "🏝️",
+      "title": {
+        "fr": "Depuis le fond de l'océan, le Mauna Kea dépasse l'Everest",
+        "en": "From the ocean floor, Mauna Kea is taller than Everest"
+      },
+      "text": {
+        "fr": "Le Mauna Kea est un volcan de l'île d'Hawaï, dont une grande partie est cachée sous la mer. Mesuré depuis sa base au fond de l'océan, le Mauna Kea dépasse les 10 000 mètres. C'est plus que l'Everest, la plus haute montagne au-dessus du niveau de la mer !",
+        "en": "Mauna Kea is a volcano on the island of Hawaii, and much of it is hidden under the sea. Measured from its base on the ocean floor, Mauna Kea is more than 10,000 metres tall. That is more than Everest, the highest mountain above sea level!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Mesuré depuis sa base, combien mesure le Mauna Kea ?",
+          "en": "Measured from its base, how tall is Mauna Kea?"
+        },
+        "answers": [
+          {
+            "fr": "Plus de 10 000 mètres",
+            "en": "More than 10,000 metres"
+          },
+          {
+            "fr": "Environ 1 000 mètres",
+            "en": "About 1,000 metres"
+          },
+          {
+            "fr": "Environ 500 mètres",
+            "en": "About 500 metres"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "plus-grand-le-matin",
+      "category": "corps",
+      "emoji": "📏",
+      "title": {
+        "fr": "Tu es un peu plus grand le matin",
+        "en": "You are a little taller in the morning"
+      },
+      "text": {
+        "fr": "Pendant la journée, les petits coussins entre les os de ton dos se tassent un peu. La nuit, ton dos se repose à l'horizontale et ils reprennent leur forme. Le matin, tu peux mesurer environ un centimètre de plus que le soir !",
+        "en": "During the day, the little cushions between the bones of your back get squashed a bit. At night, lying down, your back rests and they get their shape back. In the morning, you can be about one centimetre taller than in the evening!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "À quel moment de la journée est-on le plus grand ?",
+          "en": "At what time of day are we tallest?"
+        },
+        "answers": [
+          {
+            "fr": "Le soir",
+            "en": "In the evening"
+          },
+          {
+            "fr": "Le matin",
+            "en": "In the morning"
+          },
+          {
+            "fr": "À midi",
+            "en": "At noon"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "gomme-mie-de-pain",
+      "category": "inventions",
+      "emoji": "🍞",
+      "title": {
+        "fr": "Avant la gomme, on effaçait avec du pain",
+        "en": "Before erasers, people rubbed out pencil with bread"
+      },
+      "text": {
+        "fr": "Avant l'invention de la gomme, on effaçait souvent les traits de crayon avec de la mie de pain. En 1770, le savant anglais Joseph Priestley a écrit qu'un morceau de caoutchouc effaçait très bien. C'est pour cela qu'en anglais britannique, une gomme s'appelle encore « rubber ».",
+        "en": "Before erasers were invented, people often rubbed out pencil marks with soft bread. In 1770, the English scientist Joseph Priestley wrote that a piece of natural rubber erased very well. That is why in British English an eraser is still called a rubber."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Avec quoi effaçait-on le crayon avant la gomme ?",
+          "en": "What did people use to erase pencil before erasers?"
+        },
+        "answers": [
+          {
+            "fr": "De la mie de pain",
+            "en": "Soft bread"
+          },
+          {
+            "fr": "Du sable",
+            "en": "Sand"
+          },
+          {
+            "fr": "De l'eau salée",
+            "en": "Salt water"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "elephant-saut",
+      "category": "animaux",
+      "emoji": "🐘",
+      "title": {
+        "fr": "L'éléphant ne saute jamais",
+        "en": "Elephants never jump"
+      },
+      "text": {
+        "fr": "Un éléphant adulte ne peut pas sauter. Ses pattes sont faites pour porter son poids énorme, pas pour décoller du sol. Même quand il se dépêche, il garde toujours au moins une patte posée par terre.",
+        "en": "A grown-up elephant cannot jump. Its legs are built to carry its huge weight, not to leave the ground. Even when it hurries, it always keeps at least one foot on the ground."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quand un éléphant se dépêche, combien de pattes garde-t-il au minimum au sol ?",
+          "en": "When an elephant hurries, how many feet does it always keep on the ground?"
+        },
+        "answers": [
+          {
+            "fr": "Aucune",
+            "en": "None"
+          },
+          {
+            "fr": "Au moins une",
+            "en": "At least one"
+          },
+          {
+            "fr": "Toujours les quatre",
+            "en": "Always all four"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "soixante-minutes",
+      "category": "nombres",
+      "emoji": "⏰",
+      "title": {
+        "fr": "Les 60 minutes d'une heure viennent de Babylone",
+        "en": "The 60 minutes in an hour come from Babylon"
+      },
+      "text": {
+        "fr": "Il y a 60 minutes dans une heure et 60 secondes dans une minute. Ce découpage vient du système des Babyloniens, qui comptaient par groupes de 60 il y a environ 4 000 ans. Le nombre 60 est pratique, car on peut le partager en 2, 3, 4, 5, 6, 10, 12, 15, 20 ou 30.",
+        "en": "There are 60 minutes in an hour and 60 seconds in a minute. This comes from the Babylonians' number system, which counted in groups of 60 about 4,000 years ago. The number 60 is handy because it can be divided by 2, 3, 4, 5, 6, 10, 12, 15, 20 or 30."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Par groupes de combien comptaient les Babyloniens ?",
+          "en": "In groups of how many did the Babylonians count?"
+        },
+        "answers": [
+          {
+            "fr": "10",
+            "en": "10"
+          },
+          {
+            "fr": "100",
+            "en": "100"
+          },
+          {
+            "fr": "60",
+            "en": "60"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "popcorn-vapeur",
+      "category": "cuisine",
+      "emoji": "🍿",
+      "title": {
+        "fr": "Le pop-corn éclate grâce à la vapeur",
+        "en": "Popcorn pops thanks to steam"
+      },
+      "text": {
+        "fr": "Chaque grain de maïs à éclater contient un tout petit peu d'eau. Quand on le chauffe, cette eau devient de la vapeur et pousse sur l'enveloppe. L'enveloppe finit par céder et l'intérieur gonfle comme une mousse !",
+        "en": "Each popping corn kernel holds a tiny bit of water. When it is heated, that water turns into steam and pushes on the shell. The shell finally bursts and the inside puffs up like foam!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qu'est-ce qui fait éclater le grain de maïs ?",
+          "en": "What makes the corn kernel pop?"
+        },
+        "answers": [
+          {
+            "fr": "La vapeur d'eau à l'intérieur",
+            "en": "The steam inside it"
+          },
+          {
+            "fr": "Le sel",
+            "en": "The salt"
+          },
+          {
+            "fr": "Le beurre",
+            "en": "The butter"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "eclair-brulant",
+      "category": "meteo",
+      "emoji": "⚡",
+      "title": {
+        "fr": "Un éclair est plus chaud que la surface du Soleil",
+        "en": "Lightning is hotter than the surface of the Sun"
+      },
+      "text": {
+        "fr": "Un éclair chauffe l'air autour de lui à environ 28 000 °C. C'est à peu près cinq fois plus chaud que la surface du Soleil. Tout cela ne dure qu'une fraction de seconde !",
+        "en": "A lightning bolt heats the air around it to about 28,000 °C. That is about five times hotter than the surface of the Sun. It all lasts only a fraction of a second!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de fois plus chaud que la surface du Soleil peut être un éclair ?",
+          "en": "How many times hotter than the Sun's surface can lightning be?"
+        },
+        "answers": [
+          {
+            "fr": "Deux fois",
+            "en": "Twice"
+          },
+          {
+            "fr": "Dix fois",
+            "en": "Ten times"
+          },
+          {
+            "fr": "Environ cinq fois",
+            "en": "About five times"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "empreintes-lune",
+      "category": "espace",
+      "emoji": "👣",
+      "title": {
+        "fr": "Les traces de pas sur la Lune peuvent durer très longtemps",
+        "en": "Footprints on the Moon can last a very long time"
+      },
+      "text": {
+        "fr": "Sur la Lune, il n'y a ni vent ni pluie pour effacer ce qui est dessiné dans la poussière. Les traces laissées par les astronautes entre 1969 et 1972 sont sans doute encore là. Ces empreintes pourraient rester visibles pendant des centaines de milliers, voire des millions d'années !",
+        "en": "On the Moon, there is no wind or rain to wipe away marks in the dust. The footprints left by astronauts between 1969 and 1972 are probably still there. These footprints could stay visible for hundreds of thousands, maybe even millions, of years!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Pourquoi les traces de pas restent-elles si longtemps sur la Lune ?",
+          "en": "Why do footprints last so long on the Moon?"
+        },
+        "answers": [
+          {
+            "fr": "Parce qu'il n'y a ni vent ni pluie",
+            "en": "Because there is no wind or rain"
+          },
+          {
+            "fr": "Parce qu'il y fait toujours nuit",
+            "en": "Because it is always night there"
+          },
+          {
+            "fr": "Parce que le sol est gelé",
+            "en": "Because the ground is frozen"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "martinet-vol",
+      "category": "animaux",
+      "emoji": "☁️",
+      "title": {
+        "fr": "Le martinet peut voler dix mois sans se poser",
+        "en": "Swifts can fly for ten months without landing"
+      },
+      "text": {
+        "fr": "Le martinet noir passe presque toute sa vie dans les airs. Des chercheurs ont découvert que certains volent jusqu'à environ dix mois d'affilée sans jamais se poser. Il attrape même les insectes dont il se nourrit en plein vol !",
+        "en": "The common swift spends almost its whole life in the air. Researchers found that some stay up for about ten months in a row without ever landing. It even catches the insects it eats while flying!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de temps un martinet peut-il voler sans se poser ?",
+          "en": "How long can a swift fly without landing?"
+        },
+        "answers": [
+          {
+            "fr": "Environ dix mois",
+            "en": "About ten months"
+          },
+          {
+            "fr": "Environ dix minutes",
+            "en": "About ten minutes"
+          },
+          {
+            "fr": "Environ dix jours",
+            "en": "About ten days"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "marees-lune",
+      "category": "ocean",
+      "emoji": "🌕",
+      "title": {
+        "fr": "C'est surtout la Lune qui fait les marées",
+        "en": "The Moon is the main cause of tides"
+      },
+      "text": {
+        "fr": "La Lune attire l'eau des océans, un tout petit peu, mais sur toute la planète. Cela fait monter et descendre la mer. Dans beaucoup d'endroits, il y a deux marées hautes par jour !",
+        "en": "The Moon pulls on the water of the oceans, just a little, but all over the planet. This makes the sea rise and fall. In many places, there are two high tides a day!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qu'est-ce qui cause surtout les marées ?",
+          "en": "What mainly causes the tides?"
+        },
+        "answers": [
+          {
+            "fr": "Le vent",
+            "en": "The wind"
+          },
+          {
+            "fr": "Les baleines",
+            "en": "Whales"
+          },
+          {
+            "fr": "La Lune",
+            "en": "The Moon"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "banane-baie",
+      "category": "plantes",
+      "emoji": "🍌",
+      "title": {
+        "fr": "La banane est une baie, mais pas la fraise",
+        "en": "A banana is a berry, but a strawberry isn't"
+      },
+      "text": {
+        "fr": "Pour les botanistes, une baie est un fruit charnu qui vient d'une seule partie de la fleur, appelée ovaire, et garde ses graines à l'intérieur. La banane, la tomate et le raisin rentrent dans cette famille. La fraise, elle, n'est pas une baie : sa partie rouge vient de la base de la fleur, et ses petits grains à l'extérieur sont en fait ses vrais fruits !",
+        "en": "To botanists, a berry is a fleshy fruit that grows from a single part of the flower, called the ovary, and keeps its seeds inside. Bananas, tomatoes and grapes belong to this family. A strawberry is not a berry: its red part grows from the base of the flower, and the little pips on the outside are actually its real fruits!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Lequel de ces fruits est une baie pour les botanistes ?",
+          "en": "Which of these fruits is a berry to botanists?"
+        },
+        "answers": [
+          {
+            "fr": "La banane",
+            "en": "The banana"
+          },
+          {
+            "fr": "La fraise",
+            "en": "The strawberry"
+          },
+          {
+            "fr": "La framboise",
+            "en": "The raspberry"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "robot-corvee",
+      "category": "mots",
+      "emoji": "🤖",
+      "title": {
+        "fr": "Le mot « robot » vient du tchèque",
+        "en": "The word “robot” comes from Czech"
+      },
+      "text": {
+        "fr": "Le mot « robot » est apparu en 1920 dans une pièce de théâtre de l'écrivain tchèque Karel Čapek. Il vient du mot tchèque « robota », qui veut dire corvée ou travail forcé. C'est son frère, le peintre Josef Čapek, qui lui a soufflé ce mot !",
+        "en": "The word “robot” first appeared in 1920 in a play by the Czech writer Karel Čapek. It comes from the Czech word “robota”, which means hard, forced work. It was his brother, the painter Josef Čapek, who suggested the word!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Que veut dire « robota » en tchèque ?",
+          "en": "What does “robota” mean in Czech?"
+        },
+        "answers": [
+          {
+            "fr": "Machine",
+            "en": "Machine"
+          },
+          {
+            "fr": "Métal",
+            "en": "Metal"
+          },
+          {
+            "fr": "Corvée",
+            "en": "Hard, boring work"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "chatouilles-impossibles",
+      "category": "corps",
+      "emoji": "🤭",
+      "title": {
+        "fr": "Tu ne peux pas te chatouiller toi-même",
+        "en": "You can't tickle yourself"
+      },
+      "text": {
+        "fr": "Ton cerveau prévoit à l'avance ce que tes propres mains vont faire. Comme il n'y a pas de surprise, la sensation est beaucoup plus faible. Les chatouilles marchent surtout quand c'est quelqu'un d'autre !",
+        "en": "Your brain predicts in advance what your own hands are going to do. Since there is no surprise, the feeling is much weaker. Tickling mostly works when someone else does it!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Pourquoi ne peut-on pas se chatouiller soi-même ?",
+          "en": "Why can't we tickle ourselves?"
+        },
+        "answers": [
+          {
+            "fr": "Le cerveau prévoit le geste",
+            "en": "The brain predicts the movement"
+          },
+          {
+            "fr": "La peau devient trop dure",
+            "en": "The skin gets too hard"
+          },
+          {
+            "fr": "Les mains sont trop froides",
+            "en": "The hands are too cold"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "imprimerie-bi-sheng",
+      "category": "inventions",
+      "emoji": "🖨️",
+      "title": {
+        "fr": "On imprimait en Chine bien avant Gutenberg",
+        "en": "Printing with movable type began in China long before Gutenberg"
+      },
+      "text": {
+        "fr": "Vers 1040, en Chine, un artisan nommé Bi Sheng a inventé des caractères mobiles en argile cuite. Chaque caractère pouvait être déplacé et réutilisé pour imprimer un nouveau texte. C'était environ 400 ans avant l'imprimerie de Gutenberg en Europe.",
+        "en": "Around 1040, in China, a craftsman called Bi Sheng invented movable type made of baked clay. Each character could be moved and reused to print a new text. That was about 400 years before Gutenberg's printing press in Europe."
+      },
+      "quiz": {
+        "question": {
+          "fr": "En quoi étaient faits les caractères de Bi Sheng ?",
+          "en": "What was Bi Sheng's movable type made of?"
+        },
+        "answers": [
+          {
+            "fr": "En argile cuite",
+            "en": "Baked clay"
+          },
+          {
+            "fr": "En verre",
+            "en": "Glass"
+          },
+          {
+            "fr": "En chocolat",
+            "en": "Chocolate"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "mozart-cinq-ans",
+      "category": "musique",
+      "emoji": "🎼",
+      "title": {
+        "fr": "Mozart composait déjà à 5 ans",
+        "en": "Mozart was composing at age 5"
+      },
+      "text": {
+        "fr": "Wolfgang Amadeus Mozart a écrit ses premiers petits morceaux vers l'âge de 5 ans. À 6 ans, il partait déjà en tournée pour jouer devant des princes. Il a composé plus de 600 œuvres dans sa vie !",
+        "en": "Wolfgang Amadeus Mozart wrote his first little pieces at around age 5. At 6, he was already touring to play for princes. He composed more than 600 works in his life!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Vers quel âge Mozart a-t-il écrit ses premiers morceaux ?",
+          "en": "At about what age did Mozart write his first pieces?"
+        },
+        "answers": [
+          {
+            "fr": "5 ans",
+            "en": "5"
+          },
+          {
+            "fr": "12 ans",
+            "en": "12"
+          },
+          {
+            "fr": "20 ans",
+            "en": "20"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "basket-paniers-peches",
+      "category": "sport",
+      "emoji": "🏀",
+      "title": {
+        "fr": "Le basket se jouait avec des paniers à pêches",
+        "en": "Basketball was played with peach baskets"
+      },
+      "text": {
+        "fr": "Le basket a été inventé en 1891 aux États-Unis par un professeur, James Naismith. Les premiers paniers étaient de vrais paniers à pêches, avec un fond. Il fallait donc aller rechercher le ballon après chaque panier marqué !",
+        "en": "Basketball was invented in 1891 in the United States by a teacher, James Naismith. The first baskets were real peach baskets, with a bottom. So someone had to fetch the ball after every basket scored!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Avec quoi étaient faits les premiers paniers de basket ?",
+          "en": "What were the first basketball hoops made from?"
+        },
+        "answers": [
+          {
+            "fr": "Des seaux en fer",
+            "en": "Iron buckets"
+          },
+          {
+            "fr": "Des chapeaux",
+            "en": "Hats"
+          },
+          {
+            "fr": "Des paniers à pêches",
+            "en": "Peach baskets"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "sterne-deux-etes",
+      "category": "animaux",
+      "emoji": "🧭",
+      "title": {
+        "fr": "La sterne arctique vit deux étés par an",
+        "en": "The Arctic tern gets two summers a year"
+      },
+      "text": {
+        "fr": "La sterne arctique fait chaque année l'aller-retour entre le nord et le sud de la planète. Pour certaines sternes, ce voyage dépasse 70 000 kilomètres par an : c'est la plus longue migration connue. Elle profite ainsi de l'été dans l'Arctique, puis de l'été près de l'Antarctique !",
+        "en": "Every year, the Arctic tern flies from the far north of the planet to the far south and back. For some terns, this trip adds up to more than 70,000 kilometres a year: it is the longest migration known. That way it enjoys summer in the Arctic, then summer near Antarctica!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien d'étés la sterne arctique vit-elle chaque année ?",
+          "en": "How many summers does the Arctic tern get each year?"
+        },
+        "answers": [
+          {
+            "fr": "Un seul",
+            "en": "Just one"
+          },
+          {
+            "fr": "Aucun",
+            "en": "None"
+          },
+          {
+            "fr": "Deux",
+            "en": "Two"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "antarctique-desert",
+      "category": "terre",
+      "emoji": "🧊",
+      "title": {
+        "fr": "Le plus grand désert du monde est l'Antarctique",
+        "en": "The largest desert in the world is Antarctica"
+      },
+      "text": {
+        "fr": "Un désert n'est pas forcément chaud : c'est un endroit où il tombe très peu de pluie ou de neige. En Antarctique, il tombe si peu de neige chaque année que c'est un désert, et même le plus grand du monde. Le Sahara n'est que le plus grand désert chaud !",
+        "en": "A desert does not have to be hot: it is a place that gets very little rain or snow. Antarctica gets so little snow each year that it is a desert, and the largest one in the world. The Sahara is only the largest hot desert!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qu'est-ce qui fait d'un endroit un désert ?",
+          "en": "What makes a place a desert?"
+        },
+        "answers": [
+          {
+            "fr": "La chaleur",
+            "en": "The heat"
+          },
+          {
+            "fr": "Le sable",
+            "en": "The sand"
+          },
+          {
+            "fr": "Très peu de pluie ou de neige",
+            "en": "Very little rain or snow"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "jupiter-tempete",
+      "category": "espace",
+      "emoji": "🌀",
+      "title": {
+        "fr": "Jupiter a une tempête plus grande que la Terre",
+        "en": "Jupiter has a storm bigger than Earth"
+      },
+      "text": {
+        "fr": "La Grande Tache rouge de Jupiter est une immense tempête, encore un peu plus large que notre planète entière. Les astronomes l'observent depuis près de 200 ans. Cette tempête rétrécit doucement, mais elle tourne toujours !",
+        "en": "Jupiter's Great Red Spot is a giant storm, still a little wider than our whole planet. Astronomers have been watching it for nearly 200 years. The storm is slowly shrinking, but it is still spinning!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qu'est-ce que la Grande Tache rouge de Jupiter ?",
+          "en": "What is Jupiter's Great Red Spot?"
+        },
+        "answers": [
+          {
+            "fr": "Une mer",
+            "en": "A sea"
+          },
+          {
+            "fr": "Un volcan",
+            "en": "A volcano"
+          },
+          {
+            "fr": "Une tempête géante",
+            "en": "A giant storm"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "ecriture-argile",
+      "category": "histoire",
+      "emoji": "📜",
+      "title": {
+        "fr": "On a écrit sur de l'argile pendant des milliers d'années",
+        "en": "People wrote on clay for thousands of years"
+      },
+      "text": {
+        "fr": "Il y a plus de 5 000 ans, en Mésopotamie, on écrivait en enfonçant un roseau taillé dans de l'argile molle. Les signes ressemblaient à de petits clous ou à de petits coins, d'où le nom d'écriture cunéiforme. Beaucoup de ces tablettes servaient à faire des comptes, comme des sacs de grain ou des moutons.",
+        "en": "More than 5,000 years ago, in Mesopotamia, people wrote by pressing a cut reed into soft clay. The marks looked like little nails or wedges, which is why it is called cuneiform writing. Many of these tablets were used for keeping accounts, such as sacks of grain or sheep."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Sur quoi écrivait-on en Mésopotamie ?",
+          "en": "What did people in Mesopotamia write on?"
+        },
+        "answers": [
+          {
+            "fr": "De l'argile molle",
+            "en": "Soft clay"
+          },
+          {
+            "fr": "Du papier",
+            "en": "Paper"
+          },
+          {
+            "fr": "Des feuilles d'arbre",
+            "en": "Tree leaves"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "chat-coussinets",
+      "category": "animaux",
+      "emoji": "🐈",
+      "title": {
+        "fr": "Les chats transpirent par les pattes",
+        "en": "Cats sweat through their paws"
+      },
+      "text": {
+        "fr": "Le chat ne transpire presque pas par la peau de son corps. Ses glandes à sueur se trouvent surtout dans ses coussinets, les petits ronds sous ses pattes. Quand il a très chaud ou qu'il a peur, il peut laisser de petites traces humides en marchant !",
+        "en": "A cat hardly sweats through the skin of its body. Its sweat glands are mostly in its paw pads, the soft little cushions under its feet. When it is very hot or scared, it can leave small damp footprints as it walks!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Par où un chat transpire-t-il surtout ?",
+          "en": "Where does a cat mostly sweat?"
+        },
+        "answers": [
+          {
+            "fr": "Par les oreilles",
+            "en": "Through its ears"
+          },
+          {
+            "fr": "Par les coussinets de ses pattes",
+            "en": "Through its paw pads"
+          },
+          {
+            "fr": "Par la queue",
+            "en": "Through its tail"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "tonnerre-compter",
+      "category": "meteo",
+      "emoji": "🌩️",
+      "title": {
+        "fr": "On peut savoir à quelle distance est l'orage",
+        "en": "You can tell how far away a storm is"
+      },
+      "text": {
+        "fr": "La lumière de l'éclair arrive presque tout de suite, mais le bruit du tonnerre voyage plus lentement. Compte les secondes entre l'éclair et le tonnerre. Environ 3 secondes, c'est environ 1 kilomètre !",
+        "en": "The light from lightning arrives almost at once, but the sound of thunder travels more slowly. Count the seconds between the flash and the thunder. About 3 seconds means about 1 kilometre!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Tu comptes 6 secondes entre l'éclair et le tonnerre. L'orage est à environ…",
+          "en": "You count 6 seconds between the flash and the thunder. The storm is about…"
+        },
+        "answers": [
+          {
+            "fr": "2 kilomètres",
+            "en": "2 kilometres"
+          },
+          {
+            "fr": "6 kilomètres",
+            "en": "6 kilometres"
+          },
+          {
+            "fr": "100 mètres",
+            "en": "100 metres"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "baie-fundy",
+      "category": "ocean",
+      "emoji": "🌊",
+      "title": {
+        "fr": "Dans la baie de Fundy, la mer peut monter de 16 mètres",
+        "en": "In the Bay of Fundy, the sea can rise 16 metres"
+      },
+      "text": {
+        "fr": "Cette baie se trouve au Canada. Elle a les plus grandes marées du monde. Entre la marée basse et la marée haute, l'eau peut monter d'environ 16 mètres, la hauteur d'un immeuble de cinq étages !",
+        "en": "This bay is in Canada. It has the biggest tides in the world. Between low and high tide, the water can rise about 16 metres, the height of a five-storey building!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Dans quel pays se trouve la baie de Fundy ?",
+          "en": "Which country is the Bay of Fundy in?"
+        },
+        "answers": [
+          {
+            "fr": "Le Canada",
+            "en": "Canada"
+          },
+          {
+            "fr": "La France",
+            "en": "France"
+          },
+          {
+            "fr": "L'Inde",
+            "en": "India"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "pando-foret-unique",
+      "category": "plantes",
+      "emoji": "🌳",
+      "title": {
+        "fr": "Une forêt entière peut être un seul être vivant",
+        "en": "A whole forest can be a single living thing"
+      },
+      "text": {
+        "fr": "Dans l'Utah, aux États-Unis, il y a une forêt de trembles appelée Pando. Ses dizaines de milliers de troncs sont reliés par les mêmes racines. Ensemble, ils forment un seul être vivant, l'un des plus lourds de la planète !",
+        "en": "In Utah, in the United States, there is a forest of aspen trees called Pando. Its tens of thousands of trunks are joined by the same roots. Together, they make up one single living thing, one of the heaviest on the planet!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qu'est-ce qui relie tous les troncs de Pando ?",
+          "en": "What joins all of Pando's trunks together?"
+        },
+        "answers": [
+          {
+            "fr": "Des branches",
+            "en": "Branches"
+          },
+          {
+            "fr": "Les mêmes racines",
+            "en": "The same roots"
+          },
+          {
+            "fr": "Une rivière",
+            "en": "A river"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "empreintes-uniques",
+      "category": "corps",
+      "emoji": "☝️",
+      "title": {
+        "fr": "Personne n'a les mêmes empreintes que toi",
+        "en": "Nobody has the same fingerprints as you"
+      },
+      "text": {
+        "fr": "Les petites lignes au bout de tes doigts forment un dessin unique. Même de vrais jumeaux n'ont pas exactement les mêmes. Elles se forment avant la naissance et restent toute la vie !",
+        "en": "The little lines on your fingertips make a unique pattern. Even identical twins don't have exactly the same ones. They form before birth and stay for life!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Les vrais jumeaux ont-ils les mêmes empreintes digitales ?",
+          "en": "Do identical twins have the same fingerprints?"
+        },
+        "answers": [
+          {
+            "fr": "Oui, exactement",
+            "en": "Yes, exactly"
+          },
+          {
+            "fr": "Seulement sur le pouce",
+            "en": "Only on the thumb"
+          },
+          {
+            "fr": "Non, elles sont différentes",
+            "en": "No, they are different"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "draisienne-sans-pedales",
+      "category": "inventions",
+      "emoji": "🚲",
+      "title": {
+        "fr": "Le premier vélo n'avait pas de pédales",
+        "en": "The first bicycle had no pedals"
+      },
+      "text": {
+        "fr": "L'ancêtre du vélo, la draisienne, a été inventée en 1817 par l'Allemand Karl Drais. Cette machine n'avait pas de pédales ! On avançait en poussant le sol avec les pieds, comme sur une draisienne d'enfant aujourd'hui.",
+        "en": "The ancestor of the bicycle, the dandy horse, was invented in 1817 by the German Karl Drais. This machine had no pedals! You moved forward by pushing the ground with your feet, like on a child's balance bike today."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Comment avançait-on sur la draisienne ?",
+          "en": "How did you move forward on a dandy horse?"
+        },
+        "answers": [
+          {
+            "fr": "Avec un petit moteur",
+            "en": "With a small engine"
+          },
+          {
+            "fr": "En poussant le sol avec les pieds",
+            "en": "By pushing the ground with your feet"
+          },
+          {
+            "fr": "Avec des pédales",
+            "en": "With pedals"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "zebre-rayures",
+      "category": "animaux",
+      "emoji": "🦓",
+      "title": {
+        "fr": "Aucun zèbre n'a les mêmes rayures",
+        "en": "No two zebras have the same stripes"
+      },
+      "text": {
+        "fr": "Chaque zèbre a des rayures qui ne ressemblent à celles d'aucun autre. C'est un peu comme nos empreintes digitales. Les scientifiques s'en servent pour reconnaître chaque zèbre sur les photos !",
+        "en": "Every zebra has stripes that are different from every other zebra's. It's a bit like our fingerprints. Scientists use them to recognise each zebra in photos!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "À quoi ressemblent les rayures de deux zèbres différents ?",
+          "en": "How do two different zebras' stripes compare?"
+        },
+        "answers": [
+          {
+            "fr": "Elles sont exactement pareilles",
+            "en": "They are exactly the same"
+          },
+          {
+            "fr": "Elles sont pareilles dans une même famille",
+            "en": "They are the same within a family"
+          },
+          {
+            "fr": "Elles sont toujours différentes",
+            "en": "They are always different"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "olympus-mons",
+      "category": "espace",
+      "emoji": "🌋",
+      "title": {
+        "fr": "Le plus haut volcan connu du Système solaire est sur Mars",
+        "en": "The tallest known volcano in the Solar System is on Mars"
+      },
+      "text": {
+        "fr": "Le volcan Olympus Mons, sur Mars, mesure environ 22 kilomètres de haut. C'est à peu près deux fois et demie la hauteur de l'Everest. Sa base fait environ 600 kilomètres de large !",
+        "en": "The volcano Olympus Mons, on Mars, is about 22 kilometres high. That is roughly two and a half times the height of Everest. Its base is about 600 kilometres wide!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Sur quelle planète se trouve Olympus Mons ?",
+          "en": "On which planet is Olympus Mons?"
+        },
+        "answers": [
+          {
+            "fr": "Vénus",
+            "en": "Venus"
+          },
+          {
+            "fr": "Mercure",
+            "en": "Mercury"
+          },
+          {
+            "fr": "Mars",
+            "en": "Mars"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "flamant-rose-couleur",
+      "category": "animaux",
+      "emoji": "🦩",
+      "title": {
+        "fr": "Le flamant est rose grâce à ce qu'il mange",
+        "en": "Flamingos are pink because of what they eat"
+      },
+      "text": {
+        "fr": "Le flamant mange de petites algues et de minuscules crevettes pleines de pigments rouges et orange. Ce sont ces pigments qui colorent ses plumes en rose. D'ailleurs, les bébés flamants naissent gris ou blancs !",
+        "en": "Flamingos eat tiny algae and very small shrimp full of red and orange pigments. Those pigments turn their feathers pink. In fact, baby flamingos hatch grey or white!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "De quelle couleur sont les bébés flamants ?",
+          "en": "What colour are baby flamingos?"
+        },
+        "answers": [
+          {
+            "fr": "Gris ou blancs",
+            "en": "Grey or white"
+          },
+          {
+            "fr": "Rose vif",
+            "en": "Bright pink"
+          },
+          {
+            "fr": "Verts",
+            "en": "Green"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "sahara-vert",
+      "category": "terre",
+      "emoji": "🌿",
+      "title": {
+        "fr": "Le Sahara a déjà été vert",
+        "en": "The Sahara was once green"
+      },
+      "text": {
+        "fr": "Il y a environ 8 000 ans, le Sahara était couvert d'herbe, de lacs et de rivières. Des girafes, des éléphants et des hippopotames vivaient dans le Sahara. On le sait notamment grâce aux peintures laissées sur les rochers par les gens de l'époque !",
+        "en": "About 8,000 years ago, the Sahara was covered in grass, lakes and rivers. Giraffes, elephants and hippos lived in the Sahara. We know this partly thanks to paintings left on rocks by the people of that time!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quels animaux vivaient dans le Sahara quand il était vert ?",
+          "en": "Which animals lived in the Sahara when it was green?"
+        },
+        "answers": [
+          {
+            "fr": "Des ours polaires",
+            "en": "Polar bears"
+          },
+          {
+            "fr": "Des hippopotames",
+            "en": "Hippos"
+          },
+          {
+            "fr": "Des kangourous",
+            "en": "Kangaroos"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "ketchup-sauce-asie",
+      "category": "mots",
+      "emoji": "🍅",
+      "title": {
+        "fr": "Le mot « ketchup » vient d'Asie",
+        "en": "The word “ketchup” comes from Asia"
+      },
+      "text": {
+        "fr": "Le mot « ketchup » viendrait d'une langue du sud de la Chine. À l'origine, il désignait une sauce à base de poisson. La tomate n'est arrivée dans la recette que bien plus tard, au XIXe siècle !",
+        "en": "The word “ketchup” probably comes from a language of southern China. At first, it was the name of a fish sauce. Tomatoes only joined the recipe much later, in the 19th century!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Avec quoi était faite la sauce d'origine ?",
+          "en": "What was the original sauce made from?"
+        },
+        "answers": [
+          {
+            "fr": "Du poisson",
+            "en": "Fish"
+          },
+          {
+            "fr": "Des fraises",
+            "en": "Strawberries"
+          },
+          {
+            "fr": "Du chocolat",
+            "en": "Chocolate"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "gogol-enfant",
+      "category": "nombres",
+      "emoji": "🔢",
+      "title": {
+        "fr": "Un enfant de 9 ans a nommé un nombre géant",
+        "en": "A 9-year-old named a giant number"
+      },
+      "text": {
+        "fr": "Un gogol, c'est un 1 suivi de 100 zéros. Ce nom a été inventé par Milton Sirotta, le neveu de 9 ans d'un mathématicien américain. Son oncle, Edward Kasner, lui avait demandé comment appeler un nombre aussi énorme !",
+        "en": "A googol is a 1 followed by 100 zeros. The name was invented by Milton Sirotta, the 9-year-old nephew of an American mathematician. His uncle, Edward Kasner, had asked him what to call such a huge number!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de zéros y a-t-il dans un gogol ?",
+          "en": "How many zeros are there in a googol?"
+        },
+        "answers": [
+          {
+            "fr": "10",
+            "en": "10"
+          },
+          {
+            "fr": "1 000",
+            "en": "1,000"
+          },
+          {
+            "fr": "100",
+            "en": "100"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "vanille-orchidee",
+      "category": "cuisine",
+      "emoji": "🌸",
+      "title": {
+        "fr": "La vanille pousse sur une orchidée",
+        "en": "Vanilla grows on an orchid"
+      },
+      "text": {
+        "fr": "La gousse de vanille est le fruit d'une orchidée venue du Mexique. Sa fleur ne reste ouverte qu'environ une journée. Loin du Mexique, les cultivateurs pollinisent chaque fleur à la main !",
+        "en": "A vanilla pod is the fruit of an orchid that comes from Mexico. Its flower stays open for only about a day. Far from Mexico, growers pollinate each flower by hand!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Sur quelle plante pousse la vanille ?",
+          "en": "What plant does vanilla grow on?"
+        },
+        "answers": [
+          {
+            "fr": "Un cactus",
+            "en": "A cactus"
+          },
+          {
+            "fr": "Un palmier",
+            "en": "A palm tree"
+          },
+          {
+            "fr": "Une orchidée",
+            "en": "An orchid"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "venus-chaude",
+      "category": "espace",
+      "emoji": "🔥",
+      "title": {
+        "fr": "Vénus est plus chaude que Mercure",
+        "en": "Venus is hotter than Mercury"
+      },
+      "text": {
+        "fr": "Mercure est la planète la plus proche du Soleil, mais ce n'est pas la plus chaude. Vénus est entourée d'une atmosphère très épaisse qui garde la chaleur comme une couverture. À la surface de Vénus, il fait plus de 450 °C, assez pour faire fondre du plomb !",
+        "en": "Mercury is the planet closest to the Sun, but it is not the hottest. Venus is wrapped in a very thick atmosphere that traps heat like a blanket. The surface of Venus is over 450 °C, hot enough to melt lead!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quelle est la planète la plus chaude du Système solaire ?",
+          "en": "Which is the hottest planet in the Solar System?"
+        },
+        "answers": [
+          {
+            "fr": "Vénus",
+            "en": "Venus"
+          },
+          {
+            "fr": "Mercure",
+            "en": "Mercury"
+          },
+          {
+            "fr": "Mars",
+            "en": "Mars"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "vache-estomac",
+      "category": "animaux",
+      "emoji": "🐄",
+      "title": {
+        "fr": "L'estomac de la vache a quatre parties",
+        "en": "A cow's stomach has four parts"
+      },
+      "text": {
+        "fr": "La vache n'a pas quatre estomacs, mais un seul estomac divisé en quatre poches. L'herbe passe de l'une à l'autre pour être digérée petit à petit. Entre-temps, la vache la remâche longuement : on dit qu'elle rumine.",
+        "en": "A cow doesn't have four stomachs, but one stomach split into four chambers. The grass moves from one to the next to be digested bit by bit. Along the way, the cow chews it again for a long time: this is called chewing the cud."
+      },
+      "quiz": {
+        "question": {
+          "fr": "En combien de parties l'estomac d'une vache est-il divisé ?",
+          "en": "How many chambers does a cow's stomach have?"
+        },
+        "answers": [
+          {
+            "fr": "Deux",
+            "en": "Two"
+          },
+          {
+            "fr": "Quatre",
+            "en": "Four"
+          },
+          {
+            "fr": "Dix",
+            "en": "Ten"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "cornee-respire-air",
+      "category": "corps",
+      "emoji": "👁️",
+      "title": {
+        "fr": "Une partie de ton œil prend l'oxygène dans l'air",
+        "en": "Part of your eye takes its oxygen from the air"
+      },
+      "text": {
+        "fr": "La cornée est la partie transparente à l'avant de l'œil. Elle n'a pas de vaisseaux sanguins, sinon on verrait moins bien à travers. Elle reçoit donc une grande partie de son oxygène directement de l'air !",
+        "en": "The cornea is the clear part at the front of the eye. It has no blood vessels, otherwise we couldn't see through it as well. So it gets much of its oxygen straight from the air!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qu'est-ce qui manque à la cornée ?",
+          "en": "What does the cornea not have?"
+        },
+        "answers": [
+          {
+            "fr": "Des vaisseaux sanguins",
+            "en": "Blood vessels"
+          },
+          {
+            "fr": "De l'eau",
+            "en": "Water"
+          },
+          {
+            "fr": "Des cellules",
+            "en": "Cells"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "lunettes-sans-branches",
+      "category": "inventions",
+      "emoji": "👓",
+      "title": {
+        "fr": "Les premières lunettes n'avaient pas de branches",
+        "en": "The first glasses had no arms"
+      },
+      "text": {
+        "fr": "Les premières lunettes sont apparues en Italie vers la fin du XIIIe siècle, il y a plus de 700 ans. Elles n'avaient pas de branches pour tenir sur les oreilles. On les tenait devant les yeux ou on les posait en équilibre sur le nez.",
+        "en": "The first glasses appeared in Italy towards the end of the 13th century, more than 700 years ago. They had no arms to rest on the ears. People held them in front of their eyes or balanced them on their nose."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Dans quel pays sont apparues les premières lunettes ?",
+          "en": "In which country did the first glasses appear?"
+        },
+        "answers": [
+          {
+            "fr": "Au Japon",
+            "en": "Japan"
+          },
+          {
+            "fr": "Au Brésil",
+            "en": "Brazil"
+          },
+          {
+            "fr": "En Italie",
+            "en": "Italy"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "ocean-inexplore",
+      "category": "ocean",
+      "emoji": "🌍",
+      "title": {
+        "fr": "L'océan couvre environ 71 % de la Terre",
+        "en": "The ocean covers about 71% of the Earth"
+      },
+      "text": {
+        "fr": "Vue de l'espace, notre planète est surtout bleue. L'océan couvre environ 71 % de sa surface. La plus grande partie des fonds marins n'a encore jamais été observée de près !",
+        "en": "Seen from space, our planet is mostly blue. The ocean covers about 71% of its surface. Most of the seafloor has never been seen up close!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quelle part de la surface de la Terre l'océan couvre-t-il ?",
+          "en": "How much of the Earth's surface does the ocean cover?"
+        },
+        "answers": [
+          {
+            "fr": "Environ un quart",
+            "en": "About a quarter"
+          },
+          {
+            "fr": "Environ la moitié",
+            "en": "About half"
+          },
+          {
+            "fr": "Environ 70 %",
+            "en": "About 70%"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "mimosa-timide",
+      "category": "plantes",
+      "emoji": "🌿",
+      "title": {
+        "fr": "Une plante replie ses feuilles quand on la touche",
+        "en": "A plant folds its leaves when you touch it"
+      },
+      "text": {
+        "fr": "La sensitive, qu'on appelle aussi Mimosa pudica, réagit au moindre contact. Ses petites feuilles se referment en quelques secondes. Au bout d'un moment, elles se rouvrent tout doucement !",
+        "en": "The sensitive plant, also called Mimosa pudica, reacts to the slightest touch. Its tiny leaves fold up in a few seconds. After a while, they slowly open up again!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Que fait la sensitive quand on la touche ?",
+          "en": "What does the sensitive plant do when you touch it?"
+        },
+        "answers": [
+          {
+            "fr": "Elle change de couleur",
+            "en": "It changes colour"
+          },
+          {
+            "fr": "Elle fait un bruit",
+            "en": "It makes a sound"
+          },
+          {
+            "fr": "Elle replie ses feuilles",
+            "en": "It folds its leaves"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "arc-en-ciel-cercle",
+      "category": "meteo",
+      "emoji": "🌈",
+      "title": {
+        "fr": "Un arc-en-ciel est en fait un cercle",
+        "en": "A rainbow is really a circle"
+      },
+      "text": {
+        "fr": "Pour voir un arc-en-ciel, il faut avoir le Soleil dans le dos et de la pluie devant soi. Depuis le sol, on n'en voit qu'une partie, car le sol cache le reste. Depuis un avion, on peut parfois voir le cercle entier !",
+        "en": "To see a rainbow, the Sun has to be behind you and the rain in front of you. From the ground, you only see part of it, because the ground hides the rest. From a plane, you can sometimes see the whole circle!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Où doit être le Soleil pour voir un arc-en-ciel ?",
+          "en": "Where must the Sun be for you to see a rainbow?"
+        },
+        "answers": [
+          {
+            "fr": "Devant toi",
+            "en": "In front of you"
+          },
+          {
+            "fr": "Dans ton dos",
+            "en": "Behind you"
+          },
+          {
+            "fr": "Juste au-dessus de ta tête",
+            "en": "Right above your head"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "kangourou-bebe",
+      "category": "animaux",
+      "emoji": "🦘",
+      "title": {
+        "fr": "Un bébé kangourou naît tout petit",
+        "en": "A baby kangaroo is born tiny"
+      },
+      "text": {
+        "fr": "À la naissance, un bébé kangourou mesure à peu près 2 centimètres, la taille d'un haricot. Il pèse à peu près un gramme. Il grimpe tout seul jusqu'à la poche de sa maman, où il grandit pendant plusieurs mois.",
+        "en": "When it is born, a baby kangaroo is about 2 centimetres long, the size of a jelly bean. It weighs about a gram. It climbs by itself into its mother's pouch, where it grows for several months."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quelle taille fait un bébé kangourou à la naissance ?",
+          "en": "How big is a baby kangaroo when it is born?"
+        },
+        "answers": [
+          {
+            "fr": "La taille d'un chat",
+            "en": "The size of a cat"
+          },
+          {
+            "fr": "La taille d'une pomme",
+            "en": "The size of an apple"
+          },
+          {
+            "fr": "Environ 2 centimètres",
+            "en": "About 2 centimetres"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "pierre-de-rosette",
+      "category": "histoire",
+      "emoji": "🪨",
+      "title": {
+        "fr": "Une pierre a permis de lire les hiéroglyphes",
+        "en": "A stone helped people read hieroglyphs"
+      },
+      "text": {
+        "fr": "La pierre de Rosette porte le même texte écrit de trois façons : en hiéroglyphes, en démotique et en grec ancien. En s'aidant du grec, que l'on savait lire, Jean-François Champollion a réussi à déchiffrer les hiéroglyphes en 1822. Aujourd'hui, cette pierre est exposée au British Museum, à Londres.",
+        "en": "The Rosetta Stone carries the same text written in three ways: in hieroglyphs, in Demotic and in Ancient Greek. Using the Greek, which people could already read, Jean-François Champollion managed to decipher hieroglyphs in 1822. Today the stone is on display at the British Museum in London."
+      },
+      "quiz": {
+        "question": {
+          "fr": "De combien de façons le texte est-il écrit sur la pierre de Rosette ?",
+          "en": "In how many ways is the text written on the Rosetta Stone?"
+        },
+        "answers": [
+          {
+            "fr": "Deux",
+            "en": "Two"
+          },
+          {
+            "fr": "Cinq",
+            "en": "Five"
+          },
+          {
+            "fr": "Trois",
+            "en": "Three"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "iss-levers-soleil",
+      "category": "espace",
+      "emoji": "🛰️",
+      "title": {
+        "fr": "Les astronautes voient environ 16 levers de soleil par jour",
+        "en": "Astronauts see about 16 sunrises a day"
+      },
+      "text": {
+        "fr": "La Station spatiale internationale fait le tour de la Terre en environ 90 minutes. À bord, les astronautes voient donc le Soleil se lever environ 16 fois par jour. Pour dormir et travailler, ils suivent quand même un horaire de 24 heures !",
+        "en": "The International Space Station goes around Earth in about 90 minutes. So the astronauts on board see the Sun rise about 16 times a day. To sleep and work, they still follow a 24-hour schedule!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de temps met la Station spatiale pour faire le tour de la Terre ?",
+          "en": "How long does the Space Station take to go around Earth?"
+        },
+        "answers": [
+          {
+            "fr": "Environ 90 minutes",
+            "en": "About 90 minutes"
+          },
+          {
+            "fr": "Environ une journée",
+            "en": "About a day"
+          },
+          {
+            "fr": "Environ une semaine",
+            "en": "About a week"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "atacama-sec",
+      "category": "terre",
+      "emoji": "🏜️",
+      "title": {
+        "fr": "Il ne pleut presque jamais dans le désert d'Atacama",
+        "en": "It almost never rains in the Atacama Desert"
+      },
+      "text": {
+        "fr": "Le désert d'Atacama, au Chili, est l'un des endroits les plus secs de la planète. À certains endroits de l'Atacama, on n'a presque jamais mesuré de pluie. Son sol ressemble tellement à celui de Mars que la NASA y a testé des robots d'exploration !",
+        "en": "The Atacama Desert, in Chile, is one of the driest places on the planet. In some parts of the Atacama, almost no rain has ever been measured. Its ground looks so much like Mars that NASA has tested exploration robots there!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Pourquoi la NASA a-t-elle testé des robots dans l'Atacama ?",
+          "en": "Why has NASA tested robots in the Atacama?"
+        },
+        "answers": [
+          {
+            "fr": "Parce qu'il y fait très froid",
+            "en": "Because it is very cold there"
+          },
+          {
+            "fr": "Parce que son sol ressemble à celui de Mars",
+            "en": "Because its ground looks like Mars"
+          },
+          {
+            "fr": "Parce qu'il y a beaucoup de volcans",
+            "en": "Because there are lots of volcanoes"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "corbeau-visages",
+      "category": "animaux",
+      "emoji": "🪶",
+      "title": {
+        "fr": "Les corneilles se souviennent des visages",
+        "en": "Crows remember faces"
+      },
+      "text": {
+        "fr": "Des chercheurs américains ont montré que les corneilles reconnaissent les visages humains. Elles s'en souviennent pendant des années. Elles peuvent même apprendre aux autres corneilles à se méfier d'une personne !",
+        "en": "American researchers showed that crows can recognise human faces. They remember them for years. They can even teach other crows to watch out for a person!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de temps une corneille peut-elle se souvenir d'un visage ?",
+          "en": "How long can a crow remember a face?"
+        },
+        "answers": [
+          {
+            "fr": "Pendant des années",
+            "en": "For years"
+          },
+          {
+            "fr": "Quelques secondes",
+            "en": "A few seconds"
+          },
+          {
+            "fr": "Elle ne reconnaît pas les visages",
+            "en": "It can't recognise faces"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "reves-yeux-bougent",
+      "category": "corps",
+      "emoji": "😴",
+      "title": {
+        "fr": "Tes yeux bougent vite quand tu rêves",
+        "en": "Your eyes move fast when you dream"
+      },
+      "text": {
+        "fr": "Pendant la nuit, il y a des moments de sommeil qu'on appelle le sommeil paradoxal. C'est surtout là qu'on fait les rêves les plus vivants. Sous les paupières fermées, les yeux bougent alors très vite dans tous les sens !",
+        "en": "During the night, there are stretches of sleep called REM sleep. That's mostly when we have our most vivid dreams. Under the closed eyelids, the eyes then move very fast in every direction!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Que font les yeux pendant le sommeil paradoxal ?",
+          "en": "What do the eyes do during REM sleep?"
+        },
+        "answers": [
+          {
+            "fr": "Ils restent immobiles",
+            "en": "They stay still"
+          },
+          {
+            "fr": "Ils bougent très vite",
+            "en": "They move very fast"
+          },
+          {
+            "fr": "Ils s'ouvrent",
+            "en": "They open"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "braille-adolescent",
+      "category": "inventions",
+      "emoji": "👆",
+      "title": {
+        "fr": "Le braille a été inventé par un adolescent",
+        "en": "Braille was invented by a teenager"
+      },
+      "text": {
+        "fr": "Louis Braille a mis au point son écriture pour les personnes aveugles quand il avait environ 15 ans. Chaque lettre est faite de petits points en relief, six au maximum, que l'on lit du bout des doigts. Son système est aujourd'hui utilisé dans le monde entier.",
+        "en": "Louis Braille worked out his writing system for blind people when he was about 15 years old. Each letter is made of small raised dots, six at most, which are read with the fingertips. His system is now used all over the world."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de points au maximum forment une lettre en braille ?",
+          "en": "At most, how many dots make up a braille letter?"
+        },
+        "answers": [
+          {
+            "fr": "Trois",
+            "en": "Three"
+          },
+          {
+            "fr": "Six",
+            "en": "Six"
+          },
+          {
+            "fr": "Douze",
+            "en": "Twelve"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "flute-os-prehistoire",
+      "category": "musique",
+      "emoji": "🦴",
+      "title": {
+        "fr": "Les plus vieux instruments connus sont des flûtes",
+        "en": "The oldest known instruments are flutes"
+      },
+      "text": {
+        "fr": "Les plus anciens instruments de musique connus sont des flûtes. Elles ont été taillées dans des os d'oiseaux et dans de l'ivoire de mammouth. On les a trouvées dans des grottes en Allemagne, et elles ont environ 35 000 ans, peut-être même plus !",
+        "en": "The oldest known musical instruments are flutes. They were carved from bird bones and mammoth ivory. They were found in caves in Germany, and they are about 35,000 years old, maybe even more!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Dans quoi ces flûtes ont-elles été taillées ?",
+          "en": "What were these flutes carved from?"
+        },
+        "answers": [
+          {
+            "fr": "Du bambou",
+            "en": "Bamboo"
+          },
+          {
+            "fr": "Du bois de chêne",
+            "en": "Oak wood"
+          },
+          {
+            "fr": "Des os et de l'ivoire",
+            "en": "Bones and ivory"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "golf-alveoles",
+      "category": "sport",
+      "emoji": "⛳",
+      "title": {
+        "fr": "Les petits creux de la balle de golf l'aident à voler",
+        "en": "The dimples on a golf ball help it fly"
+      },
+      "text": {
+        "fr": "Une balle de golf porte en général entre 300 et 500 petits creux appelés alvéoles. Ils changent la façon dont l'air glisse autour de la balle. Grâce à eux, elle va bien plus loin qu'une balle toute lisse !",
+        "en": "A golf ball usually has between 300 and 500 little hollows called dimples. They change the way air flows around the ball. Thanks to them, it flies much further than a smooth ball!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "À quoi servent les alvéoles d'une balle de golf ?",
+          "en": "What are the dimples on a golf ball for?"
+        },
+        "answers": [
+          {
+            "fr": "À la décorer",
+            "en": "To decorate it"
+          },
+          {
+            "fr": "À l'aider à aller plus loin",
+            "en": "To help it fly further"
+          },
+          {
+            "fr": "À la rendre plus lourde",
+            "en": "To make it heavier"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "pyjama-pantalon",
+      "category": "mots",
+      "emoji": "🩳",
+      "title": {
+        "fr": "Le pyjama était d'abord un pantalon",
+        "en": "Pyjamas started out as trousers"
+      },
+      "text": {
+        "fr": "Le mot « pyjama » vient du persan et de l'hindi. Il veut dire à peu près « vêtement pour les jambes ». En Inde, c'était un pantalon large qu'on portait aussi le jour !",
+        "en": "The word “pyjamas” comes from Persian and Hindi. It means roughly “clothing for the legs”. In India, they were loose trousers that people also wore during the day!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Que veut dire à peu près le mot « pyjama » ?",
+          "en": "What does the word “pyjamas” roughly mean?"
+        },
+        "answers": [
+          {
+            "fr": "Vêtement de nuit",
+            "en": "Night clothes"
+          },
+          {
+            "fr": "Vêtement pour les jambes",
+            "en": "Clothing for the legs"
+          },
+          {
+            "fr": "Habit doux",
+            "en": "Soft outfit"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "fosse-mariannes",
+      "category": "ocean",
+      "emoji": "🏔️",
+      "title": {
+        "fr": "L'Everest tiendrait dans la fosse des Mariannes",
+        "en": "Mount Everest would fit in the Mariana Trench"
+      },
+      "text": {
+        "fr": "La fosse des Mariannes, dans l'océan Pacifique, est l'endroit le plus profond de la mer. Elle descend à presque 11 000 mètres. Si on y posait l'Everest, il resterait encore environ 2 kilomètres d'eau au-dessus de son sommet !",
+        "en": "The Mariana Trench, in the Pacific Ocean, is the deepest place in the sea. It goes down almost 11,000 metres. If you put Mount Everest in it, there would still be about 2 kilometres of water above its top!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Dans quel océan se trouve la fosse des Mariannes ?",
+          "en": "Which ocean is the Mariana Trench in?"
+        },
+        "answers": [
+          {
+            "fr": "L'océan Pacifique",
+            "en": "The Pacific Ocean"
+          },
+          {
+            "fr": "L'océan Atlantique",
+            "en": "The Atlantic Ocean"
+          },
+          {
+            "fr": "L'océan Arctique",
+            "en": "The Arctic Ocean"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "cernes-age-arbre",
+      "category": "plantes",
+      "emoji": "🪵",
+      "title": {
+        "fr": "On peut lire l'âge d'un arbre dans son tronc",
+        "en": "You can read a tree's age in its trunk"
+      },
+      "text": {
+        "fr": "Dans les pays où il y a des saisons, un arbre fabrique chaque année une nouvelle couche de bois autour de son tronc. Sur une souche coupée, ces couches dessinent des cercles qu'on appelle des cernes. En comptant les cernes, on peut estimer l'âge de l'arbre !",
+        "en": "In places with seasons, a tree makes a new layer of wood around its trunk every year. On a cut stump, these layers draw circles called growth rings. By counting the rings, you can work out roughly how old the tree is!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Que faut-il compter pour connaître l'âge d'un arbre ?",
+          "en": "What do you count to know a tree's age?"
+        },
+        "answers": [
+          {
+            "fr": "Ses cernes",
+            "en": "Its rings"
+          },
+          {
+            "fr": "Ses feuilles",
+            "en": "Its leaves"
+          },
+          {
+            "fr": "Ses branches",
+            "en": "Its branches"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "luciole-lumiere-froide",
+      "category": "animaux",
+      "emoji": "✨",
+      "title": {
+        "fr": "La luciole fait de la lumière qui ne chauffe pas",
+        "en": "Fireflies make light that isn't hot"
+      },
+      "text": {
+        "fr": "La luciole fabrique sa lumière grâce à une réaction chimique dans son ventre. Cette lumière ne dégage presque pas de chaleur, contrairement à une ampoule à l'ancienne. Et la luciole n'est pas une mouche : c'est un petit scarabée !",
+        "en": "A firefly makes its light through a chemical reaction in its belly. This light gives off almost no heat, unlike an old-style light bulb. And a firefly isn't a fly: it's a small beetle!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "À quelle famille d'insectes la luciole appartient-elle ?",
+          "en": "What kind of insect is a firefly?"
+        },
+        "answers": [
+          {
+            "fr": "Une mouche",
+            "en": "A fly"
+          },
+          {
+            "fr": "Un scarabée",
+            "en": "A beetle"
+          },
+          {
+            "fr": "Une abeille",
+            "en": "A bee"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "lune-meme-face",
+      "category": "espace",
+      "emoji": "🌕",
+      "title": {
+        "fr": "On voit toujours la même face de la Lune",
+        "en": "We always see the same side of the Moon"
+      },
+      "text": {
+        "fr": "La Lune met le même temps pour tourner sur elle-même que pour faire le tour de la Terre : environ 27 jours. C'est pour ça que, depuis la Terre, on voit toujours la même face de la Lune. L'autre face n'a été photographiée pour la première fois qu'en 1959, par une sonde spatiale !",
+        "en": "The Moon takes the same time to spin once as it does to go around Earth: about 27 days. That is why, from Earth, we always see the same side of the Moon. The other side was first photographed only in 1959, by a space probe!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Pourquoi voit-on toujours la même face de la Lune ?",
+          "en": "Why do we always see the same side of the Moon?"
+        },
+        "answers": [
+          {
+            "fr": "Parce qu'elle ne tourne pas du tout",
+            "en": "Because it does not spin at all"
+          },
+          {
+            "fr": "Parce qu'elle tourne sur elle-même au même rythme qu'autour de la Terre",
+            "en": "Because it spins at the same pace as it goes around Earth"
+          },
+          {
+            "fr": "Parce que l'autre face est toute noire",
+            "en": "Because the other side is completely black"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "flocon-six-branches",
+      "category": "meteo",
+      "emoji": "❄️",
+      "title": {
+        "fr": "Les flocons de neige ont six branches",
+        "en": "Snowflakes have six arms"
+      },
+      "text": {
+        "fr": "Quand la vapeur d'eau se change en glace dans un nuage, ses minuscules molécules s'assemblent en forme d'hexagone. C'est pour ça que les flocons ont six côtés ou six branches. Deux flocons peuvent être très différents, mais on retrouve presque toujours ce chiffre six !",
+        "en": "When water vapour turns into ice in a cloud, its tiny molecules fit together in the shape of a hexagon. That is why snowflakes have six sides or six arms. Two snowflakes can look very different, but you almost always find the number six!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de branches a un flocon de neige ?",
+          "en": "How many arms does a snowflake have?"
+        },
+        "answers": [
+          {
+            "fr": "Quatre",
+            "en": "Four"
+          },
+          {
+            "fr": "Cinq",
+            "en": "Five"
+          },
+          {
+            "fr": "Six",
+            "en": "Six"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "libellule-geante",
+      "category": "animaux",
+      "emoji": "🦕",
+      "title": {
+        "fr": "Un cousin géant des libellules vivait avant les dinosaures",
+        "en": "A giant dragonfly cousin lived before the dinosaurs"
+      },
+      "text": {
+        "fr": "Il y a environ 300 millions d'années, avant les dinosaures, vivait un cousin géant des libellules appelé Meganeura. Ses ailes ouvertes mesuraient environ 70 centimètres. On a trouvé ses fossiles en France, à Commentry, dans l'Allier !",
+        "en": "About 300 million years ago, before the dinosaurs, there lived a giant cousin of dragonflies called Meganeura. Its open wings measured about 70 centimetres across. Its fossils were found in France, at Commentry!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quelle était l'envergure des ailes de Meganeura ?",
+          "en": "How wide were Meganeura's wings?"
+        },
+        "answers": [
+          {
+            "fr": "Environ 7 centimètres",
+            "en": "About 7 centimetres"
+          },
+          {
+            "fr": "Environ 7 mètres",
+            "en": "About 7 metres"
+          },
+          {
+            "fr": "Environ 70 centimètres",
+            "en": "About 70 centimetres"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "pi-sans-fin",
+      "category": "nombres",
+      "emoji": "🥧",
+      "title": {
+        "fr": "Le nombre pi ne s'arrête jamais",
+        "en": "The number pi never ends"
+      },
+      "text": {
+        "fr": "Pi, c'est le nombre qu'on obtient en divisant le tour d'un cercle par sa largeur. Il commence par 3,14 mais ses chiffres continuent à l'infini, sans jamais se répéter en boucle. Des ordinateurs en ont déjà calculé plus de 100 000 milliards !",
+        "en": "Pi is the number you get by dividing the distance around a circle by its width. It starts with 3.14 but its digits go on forever, never settling into a repeating pattern. Computers have already worked out more than 100 trillion of them!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Par quels chiffres commence pi ?",
+          "en": "Which digits does pi start with?"
+        },
+        "answers": [
+          {
+            "fr": "2,71",
+            "en": "2.71"
+          },
+          {
+            "fr": "3,14",
+            "en": "3.14"
+          },
+          {
+            "fr": "1,61",
+            "en": "1.61"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "carottes-violettes",
+      "category": "cuisine",
+      "emoji": "🥕",
+      "title": {
+        "fr": "Les premières carottes n'étaient pas orange",
+        "en": "The first carrots weren't orange"
+      },
+      "text": {
+        "fr": "Les premières carottes cultivées étaient violettes ou jaunes. Les carottes orange sont devenues courantes bien plus tard en Europe, notamment aux Pays-Bas, il y a environ 400 ans. Aujourd'hui, on trouve encore des carottes violettes sur certains marchés !",
+        "en": "The first farmed carrots were purple or yellow. Orange carrots became common much later in Europe, especially in the Netherlands, about 400 years ago. Today you can still find purple carrots at some markets!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "De quelle couleur étaient les premières carottes cultivées ?",
+          "en": "What colour were the first farmed carrots?"
+        },
+        "answers": [
+          {
+            "fr": "Violettes ou jaunes",
+            "en": "Purple or yellow"
+          },
+          {
+            "fr": "Bleues",
+            "en": "Blue"
+          },
+          {
+            "fr": "Blanches et roses",
+            "en": "White and pink"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "cerveau-gourmand",
+      "category": "corps",
+      "emoji": "🧠",
+      "title": {
+        "fr": "Ton cerveau est un grand gourmand d'énergie",
+        "en": "Your brain is very hungry for energy"
+      },
+      "text": {
+        "fr": "Le cerveau pèse environ 2 % du poids du corps. Pourtant, il utilise à peu près 20 % de l'énergie que tu dépenses au repos. Penser, rêver et apprendre, ça demande beaucoup de carburant !",
+        "en": "The brain weighs about 2% of the body's weight. Yet it uses roughly 20% of the energy you burn at rest. Thinking, dreaming and learning take a lot of fuel!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quelle part de l'énergie du corps au repos le cerveau utilise-t-il environ ?",
+          "en": "Roughly what share of the body's resting energy does the brain use?"
+        },
+        "answers": [
+          {
+            "fr": "2 %",
+            "en": "2%"
+          },
+          {
+            "fr": "50 %",
+            "en": "50%"
+          },
+          {
+            "fr": "20 %",
+            "en": "20%"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "premiere-photo-niepce",
+      "category": "inventions",
+      "emoji": "📷",
+      "title": {
+        "fr": "La plus vieille photo a mis des heures à se faire",
+        "en": "The oldest photo took hours to take"
+      },
+      "text": {
+        "fr": "La plus ancienne photo prise avec un appareil qui nous soit parvenue date de 1826 ou 1827. Le Français Nicéphore Niépce y a capturé la vue depuis une fenêtre de sa maison. L'appareil a dû rester ouvert pendant de longues heures, peut-être même plusieurs jours, pour que l'image apparaisse !",
+        "en": "The oldest surviving photo taken with a camera dates from 1826 or 1827. The Frenchman Nicéphore Niépce captured the view from a window of his house. The camera had to stay open for many hours, perhaps even several days, for the picture to appear!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de temps a duré la prise de la plus vieille photo ?",
+          "en": "How long did it take to take the oldest photo?"
+        },
+        "answers": [
+          {
+            "fr": "Une seconde",
+            "en": "One second"
+          },
+          {
+            "fr": "Une minute",
+            "en": "One minute"
+          },
+          {
+            "fr": "Des heures, voire des jours",
+            "en": "Hours, maybe even days"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "chimborazo-sommet",
+      "category": "terre",
+      "emoji": "⛰️",
+      "title": {
+        "fr": "Le sommet le plus éloigné du centre de la Terre n'est pas l'Everest",
+        "en": "The peak farthest from Earth's centre is not Everest"
+      },
+      "text": {
+        "fr": "La Terre n'est pas parfaitement ronde : elle est un peu plus large au niveau de l'équateur. Le volcan Chimborazo, en Équateur, est posé sur ce renflement. Son sommet est donc le point le plus éloigné du centre de la Terre, encore plus que celui de l'Everest !",
+        "en": "Earth is not perfectly round: it is a little wider around the equator. The Chimborazo volcano, in Ecuador, sits on that bulge. So its summit is the point farthest from the centre of the Earth, even farther than the top of Everest!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quel sommet est le plus éloigné du centre de la Terre ?",
+          "en": "Which summit is farthest from the centre of the Earth?"
+        },
+        "answers": [
+          {
+            "fr": "L'Everest",
+            "en": "Everest"
+          },
+          {
+            "fr": "Le mont Blanc",
+            "en": "Mont Blanc"
+          },
+          {
+            "fr": "Le Chimborazo",
+            "en": "Chimborazo"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "panda-bambou",
+      "category": "animaux",
+      "emoji": "🐼",
+      "title": {
+        "fr": "Le panda mange presque toute la journée",
+        "en": "Pandas eat for most of the day"
+      },
+      "text": {
+        "fr": "Le panda géant mange presque uniquement du bambou. Comme le bambou ne nourrit pas beaucoup, il doit en manger énormément. Il peut passer plus de 10 heures par jour à manger !",
+        "en": "The giant panda eats almost nothing but bamboo. Because bamboo isn't very nourishing, it has to eat a huge amount. It can spend more than 10 hours a day eating!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien d'heures par jour un panda peut-il passer à manger ?",
+          "en": "How many hours a day can a panda spend eating?"
+        },
+        "answers": [
+          {
+            "fr": "Plus de 10 heures",
+            "en": "More than 10 hours"
+          },
+          {
+            "fr": "Une heure",
+            "en": "One hour"
+          },
+          {
+            "fr": "24 heures sans arrêt",
+            "en": "24 hours non-stop"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "neptune-annee",
+      "category": "espace",
+      "emoji": "🔵",
+      "title": {
+        "fr": "Une année sur Neptune dure environ 165 ans",
+        "en": "A year on Neptune lasts about 165 years"
+      },
+      "text": {
+        "fr": "Neptune est si loin du Soleil qu'elle met environ 165 années terrestres pour en faire le tour. Les astronomes ont découvert Neptune en 1846. Depuis sa découverte, Neptune n'a terminé son premier tour complet qu'en 2011 !",
+        "en": "Neptune is so far from the Sun that it takes about 165 Earth years to go around it. Astronomers discovered Neptune in 1846. Since its discovery, Neptune only finished its first full trip around the Sun in 2011!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "En quelle année Neptune a-t-elle fini son premier tour depuis sa découverte ?",
+          "en": "In which year did Neptune finish its first trip since its discovery?"
+        },
+        "answers": [
+          {
+            "fr": "1846",
+            "en": "1846"
+          },
+          {
+            "fr": "1969",
+            "en": "1969"
+          },
+          {
+            "fr": "2011",
+            "en": "2011"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "baleine-a-bosse-chant",
+      "category": "ocean",
+      "emoji": "🐳",
+      "title": {
+        "fr": "Les baleines à bosse chantent des chansons",
+        "en": "Humpback whales sing songs"
+      },
+      "text": {
+        "fr": "Les mâles chantent des mélodies faites de sons graves et aigus. Une chanson peut durer environ 20 minutes et être répétée pendant des heures. Les baleines d'une même région chantent la même chanson, qui change petit à petit au fil des années !",
+        "en": "The males sing tunes made of low and high sounds. A song can last about 20 minutes and be repeated for hours. Whales from the same area sing the same song, which slowly changes over the years!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de temps peut durer une chanson de baleine à bosse ?",
+          "en": "How long can a humpback whale song last?"
+        },
+        "answers": [
+          {
+            "fr": "Environ 20 secondes",
+            "en": "About 20 seconds"
+          },
+          {
+            "fr": "Environ 20 minutes",
+            "en": "About 20 minutes"
+          },
+          {
+            "fr": "Environ 20 jours",
+            "en": "About 20 days"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "pin-millenaire",
+      "category": "plantes",
+      "emoji": "🌲",
+      "title": {
+        "fr": "Un arbre vivant a plus de 4 800 ans",
+        "en": "A living tree is more than 4,800 years old"
+      },
+      "text": {
+        "fr": "C'est un pin Bristlecone qui pousse dans les montagnes de Californie, aux États-Unis. Il a été surnommé Mathusalem. Il poussait déjà quand les premières pyramides d'Égypte ont été construites !",
+        "en": "It is a bristlecone pine growing in the mountains of California, in the United States. It has been nicknamed Methuselah. It was already growing when the first pyramids of Egypt were built!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quel âge a environ le pin surnommé Mathusalem ?",
+          "en": "Roughly how old is the pine nicknamed Methuselah?"
+        },
+        "answers": [
+          {
+            "fr": "Environ 480 ans",
+            "en": "About 480 years"
+          },
+          {
+            "fr": "Plus de 4 800 ans",
+            "en": "More than 4,800 years"
+          },
+          {
+            "fr": "Plus de 48 000 ans",
+            "en": "More than 48,000 years"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "premieres-pieces-lydie",
+      "category": "histoire",
+      "emoji": "🪙",
+      "title": {
+        "fr": "Les premières pièces de monnaie ont plus de 2 500 ans",
+        "en": "The first coins are more than 2,500 years old"
+      },
+      "text": {
+        "fr": "Les plus anciennes pièces de monnaie connues ont été fabriquées en Lydie, dans l'actuelle Turquie, il y a plus de 2 500 ans. Elles étaient faites d'électrum, un mélange naturel d'or et d'argent. Avant elles, on échangeait souvent des objets ou des marchandises.",
+        "en": "The oldest known coins were made in Lydia, in what is now Turkey, more than 2,500 years ago. They were made of electrum, a natural mix of gold and silver. Before coins, people often swapped objects or goods."
+      },
+      "quiz": {
+        "question": {
+          "fr": "De quoi étaient faites les premières pièces ?",
+          "en": "What were the first coins made of?"
+        },
+        "answers": [
+          {
+            "fr": "De cuivre et de fer",
+            "en": "Copper and iron"
+          },
+          {
+            "fr": "D'un mélange d'or et d'argent",
+            "en": "A mix of gold and silver"
+          },
+          {
+            "fr": "De pierre polie",
+            "en": "Polished stone"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "chauve-souris-mains",
+      "category": "animaux",
+      "emoji": "🦇",
+      "title": {
+        "fr": "La chauve-souris vole avec ses mains",
+        "en": "Bats fly with their hands"
+      },
+      "text": {
+        "fr": "La chauve-souris est le seul mammifère capable de vraiment voler. Ses ailes sont en fait des mains aux doigts très longs, reliés par une fine peau. Son nom savant, chiroptère, veut d'ailleurs dire « main-aile » en grec !",
+        "en": "The bat is the only mammal that can truly fly. Its wings are actually hands with very long fingers joined by thin skin. Its scientific name, Chiroptera, even means \"hand-wing\" in Greek!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "De quoi sont faites les ailes d'une chauve-souris ?",
+          "en": "What are a bat's wings made from?"
+        },
+        "answers": [
+          {
+            "fr": "De plumes",
+            "en": "Feathers"
+          },
+          {
+            "fr": "De mains aux longs doigts",
+            "en": "Hands with long fingers"
+          },
+          {
+            "fr": "D'écailles",
+            "en": "Scales"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "radar-palindrome",
+      "category": "mots",
+      "emoji": "📡",
+      "title": {
+        "fr": "« Radar » se lit dans les deux sens",
+        "en": "“Radar” reads the same both ways"
+      },
+      "text": {
+        "fr": "Un mot qui se lit pareil de gauche à droite et de droite à gauche s'appelle un palindrome. « Radar » en est un, tout comme « kayak ». En plus, « radar » est fait des premières lettres d'une expression anglaise : radio detection and ranging !",
+        "en": "A word that reads the same from left to right and from right to left is called a palindrome. “Radar” is one, and so is “kayak”. On top of that, “radar” is made from the first letters of an English phrase: radio detection and ranging!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Comment appelle-t-on un mot qui se lit pareil dans les deux sens ?",
+          "en": "What do we call a word that reads the same both ways?"
+        },
+        "answers": [
+          {
+            "fr": "Un synonyme",
+            "en": "A synonym"
+          },
+          {
+            "fr": "Un antonyme",
+            "en": "An antonym"
+          },
+          {
+            "fr": "Un palindrome",
+            "en": "A palindrome"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "oreille-equilibre",
+      "category": "corps",
+      "emoji": "🤸",
+      "title": {
+        "fr": "Tes oreilles t'aident à garder l'équilibre",
+        "en": "Your ears help you keep your balance"
+      },
+      "text": {
+        "fr": "Au fond de chaque oreille, de petits tubes remplis de liquide sentent les mouvements de ta tête. Ils préviennent ton cerveau quand tu tournes ou que tu penches. C'est pour ça qu'on a la tête qui tourne après avoir fait plein de tours sur soi-même !",
+        "en": "Deep inside each ear, little fluid-filled tubes sense the movements of your head. They tell your brain when you turn or tilt. That's why you feel dizzy after spinning round and round!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quelle partie du corps aide à garder l'équilibre ?",
+          "en": "Which part of the body helps you keep your balance?"
+        },
+        "answers": [
+          {
+            "fr": "L'intérieur de l'oreille",
+            "en": "The inner ear"
+          },
+          {
+            "fr": "Les genoux",
+            "en": "The knees"
+          },
+          {
+            "fr": "Le nez",
+            "en": "The nose"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "micro-ondes-chocolat",
+      "category": "inventions",
+      "emoji": "🍫",
+      "title": {
+        "fr": "Le micro-ondes est né d'une friandise fondue",
+        "en": "The microwave oven began with a melted candy bar"
+      },
+      "text": {
+        "fr": "Dans les années 1940, l'ingénieur américain Percy Spencer travaillait près d'un appareil qui produisait des ondes pour les radars. Il a remarqué qu'une friandise en barre avait fondu dans sa poche. Percy Spencer a ensuite essayé avec des grains de maïs, qui se sont transformés en pop-corn !",
+        "en": "In the 1940s, the American engineer Percy Spencer was working near a device that produced waves for radar. He noticed that a candy bar had melted in his pocket. Spencer then tried it with corn kernels, which turned into popcorn!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qu'est-ce qui a fondu dans la poche de Percy Spencer ?",
+          "en": "What melted in Percy Spencer's pocket?"
+        },
+        "answers": [
+          {
+            "fr": "Une friandise en barre",
+            "en": "A candy bar"
+          },
+          {
+            "fr": "Une glace",
+            "en": "An ice cream"
+          },
+          {
+            "fr": "Une bougie",
+            "en": "A candle"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "neige-transparente",
+      "category": "meteo",
+      "emoji": "🌨️",
+      "title": {
+        "fr": "La neige est faite de glace transparente",
+        "en": "Snow is made of clear ice"
+      },
+      "text": {
+        "fr": "Chaque flocon est fait de petits cristaux de glace transparents. La lumière rebondit dans tous les sens sur leurs nombreuses faces. C'est ce mélange de toutes les couleurs de la lumière qui fait paraître la neige blanche !",
+        "en": "Each snowflake is made of small, clear ice crystals. Light bounces off their many faces in every direction. This mix of all the colours of light is what makes snow look white!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "De quelle couleur est vraiment un cristal de glace ?",
+          "en": "What colour is an ice crystal really?"
+        },
+        "answers": [
+          {
+            "fr": "Transparent",
+            "en": "Clear"
+          },
+          {
+            "fr": "Blanc",
+            "en": "White"
+          },
+          {
+            "fr": "Bleu",
+            "en": "Blue"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "ours-polaire-peau",
+      "category": "animaux",
+      "emoji": "🐻‍❄️",
+      "title": {
+        "fr": "L'ours polaire a la peau noire",
+        "en": "Polar bears have black skin"
+      },
+      "text": {
+        "fr": "Sous sa fourrure, l'ours polaire a la peau noire. Ses poils, eux, ne sont pas blancs : ils sont transparents. Ils paraissent blancs parce qu'ils renvoient la lumière, un peu comme la neige !",
+        "en": "Under its fur, a polar bear has black skin. Its hairs aren't white: they are see-through. They look white because they scatter the light, a bit like snow!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "De quelle couleur est la peau d'un ours polaire ?",
+          "en": "What colour is a polar bear's skin?"
+        },
+        "answers": [
+          {
+            "fr": "Blanche",
+            "en": "White"
+          },
+          {
+            "fr": "Rose",
+            "en": "Pink"
+          },
+          {
+            "fr": "Noire",
+            "en": "Black"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "uranus-couchee",
+      "category": "espace",
+      "emoji": "💫",
+      "title": {
+        "fr": "Uranus tourne couchée sur le côté",
+        "en": "Uranus spins on its side"
+      },
+      "text": {
+        "fr": "La plupart des planètes tournent comme des toupies presque droites. Uranus est penchée d'environ 98 degrés, comme une balle qui roulerait autour du Soleil. Les pôles d'Uranus pointent tour à tour vers le Soleil pendant son long voyage.",
+        "en": "Most planets spin like tops that stand almost upright. Uranus is tilted by about 98 degrees, like a ball rolling around the Sun. The poles of Uranus take turns pointing at the Sun during its long journey."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Comment tourne Uranus ?",
+          "en": "How does Uranus spin?"
+        },
+        "answers": [
+          {
+            "fr": "Couchée sur le côté",
+            "en": "Lying on its side"
+          },
+          {
+            "fr": "Toute droite",
+            "en": "Perfectly upright"
+          },
+          {
+            "fr": "Elle ne tourne pas",
+            "en": "It does not spin"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "volcans-sous-mer",
+      "category": "terre",
+      "emoji": "🌊",
+      "title": {
+        "fr": "La plupart des volcans sont sous la mer",
+        "en": "Most volcanoes are under the sea"
+      },
+      "text": {
+        "fr": "On imagine souvent les volcans sur la terre ferme, mais la plupart sont cachés au fond des océans. Les scientifiques estiment qu'environ les trois quarts de l'activité volcanique de la Terre se passent sous l'eau. Certaines îles, comme celles d'Hawaï, sont des volcans qui ont grandi jusqu'à sortir de la mer !",
+        "en": "We often picture volcanoes on dry land, but most of them are hidden at the bottom of the oceans. Scientists think that about three quarters of Earth's volcanic activity happens underwater. Some islands, like those of Hawaii, are volcanoes that grew until they rose out of the sea!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Où se trouvent la plupart des volcans ?",
+          "en": "Where are most volcanoes?"
+        },
+        "answers": [
+          {
+            "fr": "Sous la mer",
+            "en": "Under the sea"
+          },
+          {
+            "fr": "Dans les déserts",
+            "en": "In deserts"
+          },
+          {
+            "fr": "Près des pôles",
+            "en": "Near the poles"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "ocean-oxygene",
+      "category": "ocean",
+      "emoji": "🫧",
+      "title": {
+        "fr": "L'océan fabrique environ la moitié de notre oxygène",
+        "en": "The ocean makes about half of our oxygen"
+      },
+      "text": {
+        "fr": "L'océan est rempli de minuscules algues et d'autres êtres vivants si petits qu'on ne les voit pas à l'œil nu. Comme les plantes, ils fabriquent de l'oxygène grâce à la lumière du Soleil. Les scientifiques estiment qu'environ la moitié de l'oxygène de la Terre vient de l'océan !",
+        "en": "The ocean is full of tiny algae and other living things so small you cannot see them with the naked eye. Like plants, they make oxygen using sunlight. Scientists estimate that about half of the Earth's oxygen comes from the ocean!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qui fabrique l'oxygène dans l'océan ?",
+          "en": "What makes oxygen in the ocean?"
+        },
+        "answers": [
+          {
+            "fr": "De minuscules algues",
+            "en": "Tiny algae"
+          },
+          {
+            "fr": "Les poissons",
+            "en": "Fish"
+          },
+          {
+            "fr": "Le sable",
+            "en": "Sand"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "coco-de-mer-graine-geante",
+      "category": "plantes",
+      "emoji": "🥥",
+      "title": {
+        "fr": "La plus grosse graine du monde peut peser plus de 15 kilos",
+        "en": "The world's biggest seed can weigh more than 15 kilos"
+      },
+      "text": {
+        "fr": "Elle vient d'un palmier appelé le cocotier de mer, qui pousse aux Seychelles. Sa graine est la plus grosse et la plus lourde de tout le règne végétal. Il faut plusieurs années pour qu'elle mûrisse sur l'arbre !",
+        "en": "It comes from a palm tree called the coco de mer, which grows in the Seychelles. Its seed is the biggest and heaviest in the whole plant kingdom. It takes several years to ripen on the tree!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Où pousse le cocotier de mer ?",
+          "en": "Where does the coco de mer grow?"
+        },
+        "answers": [
+          {
+            "fr": "Au Groenland",
+            "en": "In Greenland"
+          },
+          {
+            "fr": "En Suisse",
+            "en": "In Switzerland"
+          },
+          {
+            "fr": "Aux Seychelles",
+            "en": "In the Seychelles"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "chameau-bosse",
+      "category": "animaux",
+      "emoji": "🐫",
+      "title": {
+        "fr": "La bosse du chameau ne contient pas d'eau",
+        "en": "A camel's hump doesn't hold water"
+      },
+      "text": {
+        "fr": "La bosse du chameau est une réserve de graisse, pas un réservoir d'eau. Il s'en sert comme d'un garde-manger quand la nourriture manque. Quand il a très soif, il peut boire plus de 100 litres d'eau d'un seul coup !",
+        "en": "A camel's hump is a store of fat, not a water tank. It uses it like a pantry when food is scarce. When it is very thirsty, it can drink more than 100 litres of water in one go!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Que contient la bosse d'un chameau ?",
+          "en": "What is inside a camel's hump?"
+        },
+        "answers": [
+          {
+            "fr": "De l'eau",
+            "en": "Water"
+          },
+          {
+            "fr": "De la graisse",
+            "en": "Fat"
+          },
+          {
+            "fr": "De l'air",
+            "en": "Air"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "baillement-contagieux",
+      "category": "corps",
+      "emoji": "🥱",
+      "title": {
+        "fr": "Le bâillement est contagieux",
+        "en": "Yawning is catching"
+      },
+      "text": {
+        "fr": "Voir quelqu'un bâiller donne souvent envie de bâiller aussi. Ça arrive même parfois juste en lisant ou en entendant parler de bâillements. Les chimpanzés aussi se transmettent leurs bâillements !",
+        "en": "Seeing someone yawn often makes you want to yawn too. Sometimes it even happens just from reading or hearing about yawning. Chimpanzees pass on their yawns to each other too!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quel animal se transmet aussi ses bâillements ?",
+          "en": "Which animal also passes on its yawns?"
+        },
+        "answers": [
+          {
+            "fr": "Le poisson rouge",
+            "en": "The goldfish"
+          },
+          {
+            "fr": "Le chimpanzé",
+            "en": "The chimpanzee"
+          },
+          {
+            "fr": "L'escargot",
+            "en": "The snail"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "scratch-bardane",
+      "category": "inventions",
+      "emoji": "🌿",
+      "title": {
+        "fr": "Le scratch a été inspiré par une plante",
+        "en": "Hook-and-loop fasteners were inspired by a plant"
+      },
+      "text": {
+        "fr": "Dans les années 1940, l'ingénieur suisse George de Mestral est rentré de promenade avec son chien couvert de petites boules de bardane. Au microscope, il a vu qu'elles étaient couvertes de minuscules crochets qui s'accrochaient aux poils. Cela lui a donné l'idée du scratch, une fermeture faite de crochets et de petites boucles.",
+        "en": "In the 1940s, the Swiss engineer George de Mestral came back from a walk with his dog covered in burdock burrs. Under a microscope, he saw they were covered in tiny hooks that caught on the fur. This gave him the idea for the hook-and-loop fastener, made of hooks and tiny loops."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qu'est-ce qui a inspiré le scratch ?",
+          "en": "What inspired the hook-and-loop fastener?"
+        },
+        "answers": [
+          {
+            "fr": "Les ailes d'un papillon",
+            "en": "A butterfly's wings"
+          },
+          {
+            "fr": "Les crochets d'une plante",
+            "en": "A plant's tiny hooks"
+          },
+          {
+            "fr": "Les écailles d'un poisson",
+            "en": "A fish's scales"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "diapason-440",
+      "category": "musique",
+      "emoji": "🎵",
+      "title": {
+        "fr": "La note la vibre 440 fois par seconde",
+        "en": "The note A vibrates 440 times a second"
+      },
+      "text": {
+        "fr": "Pour s'accorder, beaucoup de musiciens utilisent un petit outil appelé diapason. Il donne la note la, qui vibre 440 fois par seconde. Grâce à cette référence commune, des musiciens du monde entier peuvent jouer bien accordés ensemble !",
+        "en": "To tune up, many musicians use a small tool called a tuning fork. It gives the note A, which vibrates 440 times a second. Thanks to this shared reference, musicians from all over the world can play in tune together!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de fois par seconde vibre le la du diapason ?",
+          "en": "How many times a second does the tuning fork's A vibrate?"
+        },
+        "answers": [
+          {
+            "fr": "44 fois",
+            "en": "44 times"
+          },
+          {
+            "fr": "440 fois",
+            "en": "440 times"
+          },
+          {
+            "fr": "4 400 fois",
+            "en": "4,400 times"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "echecs-parties-infinies",
+      "category": "sport",
+      "emoji": "♟️",
+      "title": {
+        "fr": "Les parties d'échecs possibles sont innombrables",
+        "en": "There are countless possible chess games"
+      },
+      "text": {
+        "fr": "Une partie d'échecs commence avec 32 pièces sur 64 cases. Pourtant, le nombre de parties possibles est gigantesque. D'après les calculs, il y en aurait plus que d'atomes dans tout l'Univers observable !",
+        "en": "A chess game starts with 32 pieces on 64 squares. Yet the number of possible games is enormous. According to calculations, there are more of them than atoms in the whole observable Universe!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de pièces y a-t-il au début d'une partie d'échecs ?",
+          "en": "How many pieces are there at the start of a chess game?"
+        },
+        "answers": [
+          {
+            "fr": "16",
+            "en": "16"
+          },
+          {
+            "fr": "32",
+            "en": "32"
+          },
+          {
+            "fr": "64",
+            "en": "64"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "eclipse-hasard",
+      "category": "espace",
+      "emoji": "🌑",
+      "title": {
+        "fr": "Les éclipses de Soleil sont un joli hasard",
+        "en": "Solar eclipses are a lucky coincidence"
+      },
+      "text": {
+        "fr": "Le Soleil est environ 400 fois plus large que la Lune. Mais le Soleil est aussi environ 400 fois plus loin de nous que la Lune. Vus depuis la Terre, ils ont donc presque la même taille, et la Lune peut cacher tout le Soleil pendant une éclipse !",
+        "en": "The Sun is about 400 times wider than the Moon. But the Sun is also about 400 times farther from us than the Moon. Seen from Earth, they look almost the same size, so the Moon can hide the whole Sun during an eclipse!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de fois le Soleil est-il plus large que la Lune ?",
+          "en": "How many times wider than the Moon is the Sun?"
+        },
+        "answers": [
+          {
+            "fr": "Environ 4 fois",
+            "en": "About 4 times"
+          },
+          {
+            "fr": "Environ 40 fois",
+            "en": "About 40 times"
+          },
+          {
+            "fr": "Environ 400 fois",
+            "en": "About 400 times"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "hippocampe-papa",
+      "category": "animaux",
+      "emoji": "🐠",
+      "title": {
+        "fr": "Chez l'hippocampe, c'est le papa qui porte les bébés",
+        "en": "In seahorses, the dad carries the babies"
+      },
+      "text": {
+        "fr": "La maman dépose ses œufs dans une poche sur le ventre du papa. Le papa les garde à l'abri jusqu'à la naissance. Ensuite, des dizaines, souvent des centaines de minuscules hippocampes sortent de sa poche !",
+        "en": "The mum places her eggs in a pouch on the dad's belly. The dad keeps them safe until they hatch. Then dozens, often hundreds, of tiny seahorses swim out of his pouch!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Chez l'hippocampe, qui porte les œufs jusqu'à la naissance ?",
+          "en": "In seahorses, who carries the eggs until they hatch?"
+        },
+        "answers": [
+          {
+            "fr": "Le papa",
+            "en": "The dad"
+          },
+          {
+            "fr": "La maman",
+            "en": "The mum"
+          },
+          {
+            "fr": "Personne, ils flottent",
+            "en": "Nobody, they float"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "anniversaires-23",
+      "category": "nombres",
+      "emoji": "🎂",
+      "title": {
+        "fr": "À 23, il y a une chance sur deux pour un anniversaire commun",
+        "en": "With 23 people, it's 50-50 two share a birthday"
+      },
+      "text": {
+        "fr": "Dans un groupe de 23 personnes, il y a un peu plus d'une chance sur deux que deux d'entre elles aient le même jour d'anniversaire. Ça paraît peu, mais le nombre de paires possibles grimpe très vite. Avec 70 personnes, c'est presque certain !",
+        "en": "In a group of 23 people, there is slightly more than a 50% chance that two of them share the same birthday. That sounds like few people, but the number of possible pairs grows very fast. With 70 people, it's almost certain!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "À partir de combien de personnes a-t-on une chance sur deux ?",
+          "en": "From how many people is there a 50% chance?"
+        },
+        "answers": [
+          {
+            "fr": "23",
+            "en": "23"
+          },
+          {
+            "fr": "100",
+            "en": "100"
+          },
+          {
+            "fr": "365",
+            "en": "365"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "piment-oiseaux",
+      "category": "cuisine",
+      "emoji": "🌶️",
+      "title": {
+        "fr": "Les oiseaux ne sentent pas le piquant du piment",
+        "en": "Birds can't feel the heat of chillies"
+      },
+      "text": {
+        "fr": "Le piquant du piment vient d'une substance appelée capsaïcine. La plupart des mammifères la sentent très fort, mais pas les oiseaux. Les oiseaux mangent donc les piments sans souci et sèment leurs graines plus loin !",
+        "en": "The heat of a chilli comes from a substance called capsaicin. Most mammals feel it strongly, but birds don't. So birds eat chillies happily and spread their seeds further away!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qui peut manger des piments sans sentir le piquant ?",
+          "en": "Who can eat chillies without feeling the heat?"
+        },
+        "answers": [
+          {
+            "fr": "Les chats",
+            "en": "Cats"
+          },
+          {
+            "fr": "Les oiseaux",
+            "en": "Birds"
+          },
+          {
+            "fr": "Les souris",
+            "en": "Mice"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "pantheon-coupole",
+      "category": "histoire",
+      "emoji": "🏛️",
+      "title": {
+        "fr": "Une coupole romaine bat encore un record",
+        "en": "A Roman dome still holds a record"
+      },
+      "text": {
+        "fr": "Le Panthéon de Rome a été construit il y a environ 1 900 ans. Sa coupole est encore aujourd'hui la plus grande du monde en béton non armé. Au sommet, un grand trou rond laisse entrer la lumière du ciel.",
+        "en": "The Pantheon in Rome was built about 1,900 years ago. Its dome is still the largest in the world made of unreinforced concrete. At the top, a big round opening lets in light from the sky."
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qu'y a-t-il au sommet de la coupole du Panthéon ?",
+          "en": "What is at the top of the Pantheon's dome?"
+        },
+        "answers": [
+          {
+            "fr": "Une statue en or",
+            "en": "A golden statue"
+          },
+          {
+            "fr": "Un grand trou rond",
+            "en": "A big round opening"
+          },
+          {
+            "fr": "Une cloche",
+            "en": "A bell"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "langues-7000",
+      "category": "mots",
+      "emoji": "🗣️",
+      "title": {
+        "fr": "On parle plus de 7 000 langues sur Terre",
+        "en": "More than 7,000 languages are spoken on Earth"
+      },
+      "text": {
+        "fr": "Les spécialistes comptent plus de 7 000 langues vivantes dans le monde. Rien qu'en Papouasie-Nouvelle-Guinée, on en parle plus de 800. C'est le pays qui a le plus de langues !",
+        "en": "Experts count more than 7,000 living languages in the world. In Papua New Guinea alone, more than 800 are spoken. It is the country with the most languages!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quel pays a le plus de langues ?",
+          "en": "Which country has the most languages?"
+        },
+        "answers": [
+          {
+            "fr": "La Papouasie-Nouvelle-Guinée",
+            "en": "Papua New Guinea"
+          },
+          {
+            "fr": "La France",
+            "en": "France"
+          },
+          {
+            "fr": "Le Canada",
+            "en": "Canada"
+          }
+        ],
+        "correct": 0
+      }
+    },
+    {
+      "id": "brouillard-nuage",
+      "category": "meteo",
+      "emoji": "🌫️",
+      "title": {
+        "fr": "Le brouillard est un nuage posé sur le sol",
+        "en": "Fog is a cloud on the ground"
+      },
+      "text": {
+        "fr": "Le brouillard est fait des mêmes minuscules gouttelettes d'eau qu'un nuage. La seule différence, c'est qu'il se forme tout près du sol. Quand tu marches dans le brouillard, tu marches donc dans un nuage !",
+        "en": "Fog is made of the same tiny water droplets as a cloud. The only difference is that it forms right next to the ground. So when you walk through fog, you are walking through a cloud!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Le brouillard, c'est en fait…",
+          "en": "Fog is really…"
+        },
+        "answers": [
+          {
+            "fr": "De la fumée",
+            "en": "Smoke"
+          },
+          {
+            "fr": "Un nuage près du sol",
+            "en": "A cloud near the ground"
+          },
+          {
+            "fr": "De la neige fondue",
+            "en": "Melted snow"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "saumon-retour",
+      "category": "animaux",
+      "emoji": "🐟",
+      "title": {
+        "fr": "Le saumon revient dans la rivière où il est né",
+        "en": "Salmon return to the river where they were born"
+      },
+      "text": {
+        "fr": "Le saumon naît dans une rivière, puis part vivre en mer, souvent pendant plusieurs années. Quand il est adulte, il remonte jusqu'à sa rivière d'origine pour se reproduire. Une fois près de la côte, il la retrouve surtout grâce à son odorat !",
+        "en": "Salmon are born in a river, then go to live in the sea, often for several years. As adults, they swim back up to their home river to breed. Once near the coast, they find it mostly by their sense of smell!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quel sens aide surtout le saumon à retrouver sa rivière ?",
+          "en": "Which sense mostly helps salmon find their river?"
+        },
+        "answers": [
+          {
+            "fr": "La vue",
+            "en": "Sight"
+          },
+          {
+            "fr": "L'odorat",
+            "en": "Smell"
+          },
+          {
+            "fr": "Le goût",
+            "en": "Taste"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "terre-vitesse",
+      "category": "terre",
+      "emoji": "🌍",
+      "title": {
+        "fr": "À l'équateur, tu fonces à plus de 1 600 km/h",
+        "en": "At the equator, you are zooming along at over 1,600 km/h"
+      },
+      "text": {
+        "fr": "La Terre fait un tour complet sur elle-même chaque jour. À l'équateur, le sol avance ainsi à environ 1 670 km/h. On ne sent rien, car tout ce qui nous entoure, même l'air, bouge avec nous !",
+        "en": "Earth spins all the way round once a day. At the equator, that means the ground moves at about 1,670 km/h. We feel nothing, because everything around us, even the air, moves along with us!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "À quelle vitesse le sol avance-t-il à l'équateur ?",
+          "en": "How fast does the ground move at the equator?"
+        },
+        "answers": [
+          {
+            "fr": "Environ 16 km/h",
+            "en": "About 16 km/h"
+          },
+          {
+            "fr": "Environ 167 000 km/h",
+            "en": "About 167,000 km/h"
+          },
+          {
+            "fr": "Environ 1 670 km/h",
+            "en": "About 1,670 km/h"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "meduse-sans-cerveau",
+      "category": "ocean",
+      "emoji": "🪼",
+      "title": {
+        "fr": "La méduse n'a ni cerveau ni cœur",
+        "en": "Jellyfish have no brain and no heart"
+      },
+      "text": {
+        "fr": "Une méduse n'a pas de cerveau, pas de cœur et pas d'os. Elle est faite d'environ 95 % d'eau. Elle avance quand même en serrant et en relâchant son corps en forme de cloche !",
+        "en": "A jellyfish has no brain, no heart and no bones. It is about 95% water. It still moves along by squeezing and relaxing its bell-shaped body!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Qu'est-ce qui manque à une méduse ?",
+          "en": "What does a jellyfish not have?"
+        },
+        "answers": [
+          {
+            "fr": "Un corps",
+            "en": "A body"
+          },
+          {
+            "fr": "Un cerveau",
+            "en": "A brain"
+          },
+          {
+            "fr": "De l'eau",
+            "en": "Water"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "dionee-compte-jusqua-deux",
+      "category": "plantes",
+      "emoji": "🪴",
+      "title": {
+        "fr": "La dionée sait compter jusqu'à deux",
+        "en": "The Venus flytrap can count to two"
+      },
+      "text": {
+        "fr": "La dionée est une plante carnivore dont les feuilles ressemblent à une petite bouche. Ses feuilles portent de minuscules poils sensibles. Elle ne se referme que si on touche ces poils deux fois en peu de temps, pour ne pas se fermer pour une simple goutte de pluie !",
+        "en": "The Venus flytrap is a meat-eating plant whose leaves look like a little mouth. Its leaves have tiny sensitive hairs. It only snaps shut if those hairs are touched twice in a short time, so it doesn't close for a mere raindrop!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Combien de fois faut-il toucher les poils de la dionée pour qu'elle se ferme ?",
+          "en": "How many times must the flytrap's hairs be touched for it to close?"
+        },
+        "answers": [
+          {
+            "fr": "Une fois",
+            "en": "Once"
+          },
+          {
+            "fr": "Deux fois",
+            "en": "Twice"
+          },
+          {
+            "fr": "Dix fois",
+            "en": "Ten times"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "email-plus-dur",
+      "category": "corps",
+      "emoji": "🦷",
+      "title": {
+        "fr": "La matière la plus dure de ton corps est sur tes dents",
+        "en": "The hardest material in your body is on your teeth"
+      },
+      "text": {
+        "fr": "L'émail recouvre la partie visible de chaque dent. C'est la matière la plus dure de tout le corps, plus dure que les os. Mais il ne repousse pas, alors on le protège en se brossant les dents !",
+        "en": "Enamel covers the visible part of each tooth. It is the hardest material in the whole body, harder than bone. But it doesn't grow back, so we protect it by brushing our teeth!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quelle est la matière la plus dure du corps ?",
+          "en": "What is the hardest material in the body?"
+        },
+        "answers": [
+          {
+            "fr": "L'os de la cuisse",
+            "en": "The thigh bone"
+          },
+          {
+            "fr": "L'ongle",
+            "en": "Fingernail"
+          },
+          {
+            "fr": "L'émail des dents",
+            "en": "Tooth enamel"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "fax-avant-telephone",
+      "category": "inventions",
+      "emoji": "📠",
+      "title": {
+        "fr": "Le fax a été inventé avant le téléphone",
+        "en": "The fax machine was invented before the telephone"
+      },
+      "text": {
+        "fr": "Le premier télécopieur, ou fax, a été breveté en 1843 par l'Écossais Alexander Bain. Le téléphone, lui, n'a été breveté qu'en 1876. Le fax avait donc plus de 30 ans d'avance sur le téléphone !",
+        "en": "The first fax machine was patented in 1843 by the Scotsman Alexander Bain. The telephone was only patented in 1876. So the fax was more than 30 years ahead of the telephone!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Lequel a été inventé en premier ?",
+          "en": "Which was invented first?"
+        },
+        "answers": [
+          {
+            "fr": "Le téléphone",
+            "en": "The telephone"
+          },
+          {
+            "fr": "Les deux la même année",
+            "en": "Both in the same year"
+          },
+          {
+            "fr": "Le fax",
+            "en": "The fax machine"
+          }
+        ],
+        "correct": 2
+      }
+    },
+    {
+      "id": "mars-couchers-bleus",
+      "category": "espace",
+      "emoji": "🌇",
+      "title": {
+        "fr": "Sur Mars, les couchers de soleil sont bleus",
+        "en": "On Mars, sunsets are blue"
+      },
+      "text": {
+        "fr": "Pendant la journée, le ciel de Mars a une couleur orangée. Quand le Soleil se couche, le ciel devient bleu tout autour de lui, car la fine poussière de Mars laisse mieux passer la lumière bleue dans cette direction. Des robots posés sur Mars ont photographié ces couchers de soleil bleus !",
+        "en": "During the day, the sky on Mars has an orange colour. When the Sun sets, the sky turns blue all around it, because the fine Martian dust lets blue light through better in that direction. Robots on Mars have photographed these blue sunsets!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "De quelle couleur sont les couchers de soleil sur Mars ?",
+          "en": "What colour are sunsets on Mars?"
+        },
+        "answers": [
+          {
+            "fr": "Rouges",
+            "en": "Red"
+          },
+          {
+            "fr": "Bleus",
+            "en": "Blue"
+          },
+          {
+            "fr": "Verts",
+            "en": "Green"
+          }
+        ],
+        "correct": 1
+      }
+    },
+    {
+      "id": "dauphin-demi-sommeil",
+      "category": "animaux",
+      "emoji": "🐬",
+      "title": {
+        "fr": "Le dauphin dort avec la moitié du cerveau",
+        "en": "Dolphins sleep with half their brain"
+      },
+      "text": {
+        "fr": "Quand un dauphin dort, une moitié de son cerveau se repose pendant que l'autre reste éveillée. Il garde souvent un œil ouvert. Comme ça, il peut remonter respirer à la surface et rester attentif !",
+        "en": "When a dolphin sleeps, one half of its brain rests while the other stays awake. It often keeps one eye open. That way, it can go up to breathe at the surface and stay alert!"
+      },
+      "quiz": {
+        "question": {
+          "fr": "Quand un dauphin dort, quelle part de son cerveau se repose ?",
+          "en": "When a dolphin sleeps, how much of its brain rests?"
+        },
+        "answers": [
+          {
+            "fr": "Tout le cerveau",
+            "en": "All of it"
+          },
+          {
+            "fr": "Rien du tout",
+            "en": "None of it"
+          },
+          {
+            "fr": "La moitié",
+            "en": "Half of it"
+          }
+        ],
+        "correct": 2
       }
     }
   ],

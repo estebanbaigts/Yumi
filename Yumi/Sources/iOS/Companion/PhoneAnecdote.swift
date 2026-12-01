@@ -121,7 +121,7 @@ struct PhoneAnecdoteView: View {
         } else {
             await yumi(loc("Pas tout à fait… Écoute ça."))
         }
-        for sentence in Self.sentences(game.text(anecdote.text)) { await yumi(sentence) }
+        for sentence in Anecdote.sentences(game.text(anecdote.text)) { await yumi(sentence) }
         add(.fact(emoji: anecdote.emoji, title: game.text(anecdote.title), text: nil))
         offer([
             PhoneChoice(text: loc("Trop fort !")) { await finish(anecdote, reply: loc("Hein que c'est fou ?")) },
@@ -171,23 +171,6 @@ struct PhoneAnecdoteView: View {
         withAnimation(.spring(duration: 0.25)) { choices = [] }
         add(.mine(choice.text))
         Task { await choice.then() }
-    }
-
-    /// The story, one sentence per bubble (after « . », « ! », « ? » or « … »).
-    static func sentences(_ text: String) -> [String] {
-        var sentences: [String] = []
-        var current = ""
-        for character in text {
-            current.append(character)
-            if ".!?…".contains(character) {
-                let sentence = current.trimmingCharacters(in: .whitespaces)
-                if !sentence.isEmpty { sentences.append(sentence) }
-                current = ""
-            }
-        }
-        let rest = current.trimmingCharacters(in: .whitespaces)
-        if !rest.isEmpty { sentences.append(rest) }
-        return sentences
     }
 }
 

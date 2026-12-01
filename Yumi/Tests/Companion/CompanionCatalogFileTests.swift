@@ -16,6 +16,31 @@ import Testing
         for level in 2...Evolution.teenLevel { #expect(!catalog.rewards(at: level).isEmpty, "level \(level)") }
     }
 
+    @Test func thereAreManyAnecdotesWithFairQuizzes() throws {
+        let catalog = try Catalog.load(from: Data(contentsOf: Self.url))
+        let anecdotes = catalog.anecdotes
+        #expect(anecdotes.count >= 120)
+        #expect(Set(anecdotes.map(\.id)).count == anecdotes.count)
+        for anecdote in anecdotes {
+            #expect(anecdote.quiz.answers.count == 3, "\(anecdote.id)")
+            #expect(anecdote.quiz.answers.indices.contains(anecdote.quiz.correct), "\(anecdote.id)")
+            // Yumi tells it in several bubbles, in both languages
+            #expect(Anecdote.sentences(anecdote.text.fr).count >= 2, "\(anecdote.id) fr")
+            #expect(Anecdote.sentences(anecdote.text.en).count >= 2, "\(anecdote.id) en")
+        }
+        // The right answer is not always in the same place
+        #expect(Set(anecdotes.map(\.quiz.correct)).count == 3)
+        // Two days in a row never bring the same kind of fact
+        for (first, second) in zip(anecdotes, anecdotes.dropFirst()) {
+            #expect(first.category != second.category, "\(first.id), \(second.id)")
+        }
+    }
+
+    @Test func aNumberStaysInOneBubble() {
+        #expect(Anecdote.sentences("It moves 3.8 cm a year. That is slow!") == ["It moves 3.8 cm a year.", "That is slow!"])
+        #expect(Anecdote.sentences("Vraiment… Oui") == ["Vraiment…", "Oui"])
+    }
+
     @Test func thereAreManyHugsToUnlock() throws {
         let catalog = try Catalog.load(from: Data(contentsOf: Self.url))
         #expect(catalog.hugs.count >= 20)

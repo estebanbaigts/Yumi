@@ -98,6 +98,26 @@ struct Anecdote: Codable, Identifiable, Hashable, Sendable {
     var title: LocalizedText
     var text: LocalizedText
     var quiz: Quiz
+
+    /// The story, one sentence per bubble: a cut after « . », « ! », « ? » or « … » followed by a
+    /// space or the end, so « 3.8 » or « 42.195 » stay whole.
+    static func sentences(_ text: String) -> [String] {
+        var sentences: [String] = []
+        var current = ""
+        let characters = Array(text)
+        for (index, character) in characters.enumerated() {
+            current.append(character)
+            let next = characters.indices.contains(index + 1) ? characters[index + 1] : nil
+            if ".!?…".contains(character), next.map({ $0.isWhitespace }) ?? true {
+                let sentence = current.trimmingCharacters(in: .whitespaces)
+                if !sentence.isEmpty { sentences.append(sentence) }
+                current = ""
+            }
+        }
+        let rest = current.trimmingCharacters(in: .whitespaces)
+        if !rest.isEmpty { sentences.append(rest) }
+        return sentences
+    }
 }
 
 /// What a level gives.
