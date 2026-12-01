@@ -51,7 +51,11 @@ final class PhoneCompanion {
     func setActive(_ active: Bool) {
         clock?.cancel()
         clock = nil
-        guard active else { return }
+        guard active else {
+            // Going to the background: the widgets take over with what he is now
+            if store != nil { PhoneWidgetPublisher.publish(self, force: true) }
+            return
+        }
         refresh()
         clock = Task { [weak self] in
             while !Task.isCancelled {
@@ -426,6 +430,8 @@ final class PhoneCompanion {
         character?.engine.setGrowth(Self.growth(state.evolution.stage))
         character?.engine.setOutfit(outfit)
         character?.setLines(lines, quiet: quiet)
+        // Filming: a Yumi of the moment, never shown on the widgets
+        if store != nil { PhoneWidgetPublisher.publish(self) }
     }
 
     private func rewardLine(_ reward: Reward) -> String? {

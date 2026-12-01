@@ -22604,6 +22604,106 @@
           }
         }
       }
+    },
+    "Comment va Yumi : son humeur, ses besoins, son niveau.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How Yumi is doing: mood, needs and level."
+          }
+        }
+      }
+    },
+    "Je dors…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleeping…"
+          }
+        }
+      }
+    },
+    "L'anecdote que Yumi a choisie pour toi aujourd'hui.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The fun fact Yumi picked for you today."
+          }
+        }
+      }
+    },
+    "Le quiz d'hier t'attend": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday's quiz is waiting"
+          }
+        }
+      }
+    },
+    "Nouvelle !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New!"
+          }
+        }
+      }
+    },
+    "Ouvre l'app pour retrouver Yumi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open the app to see Yumi"
+          }
+        }
+      }
+    },
+    "Tout va bien !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All good!"
+          }
+        }
+      }
+    },
+    "Un bain, vite !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bath time, quick!"
+          }
+        }
+      }
+    },
+    "Une nouvelle anecdote t'attend": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new fun fact is waiting"
+          }
+        }
+      }
+    },
+    "%lld jours de suite": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld days in a row"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

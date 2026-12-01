@@ -158,7 +158,6 @@ targets:
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: NO
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSSupportsLiveActivities: YES
         NSCameraUsageDescription: "Si tu l'allumes, mes yeux suivent ton visage. Rien n'est enregistré, et la caméra s'arrête dès que je ne suis plus à l'écran."
         NSMotionUsageDescription: "Mes yeux suivent l'inclinaison de ton iPhone."
     settings:
@@ -181,8 +180,6 @@ targets:
           CODE_SIGNING_ALLOWED: YES
           CODE_SIGNING_REQUIRED: YES
 
-  # The Live Activity of a Mac request (Lock Screen, Dynamic Island). Its buttons run
-  # LinkAnswerIntent in the app's process.
   # Yumi's notifications held down: the real, animated Yumi (a notification's expanded view
   # runs like an app). The same shared code as the iPhone app, without its screens.
   YumiPhoneNotify:
@@ -237,6 +234,9 @@ targets:
       - path: Sources/App/App/SoundEngine.swift
       - path: Sources/App/Link
       - path: Sources/iOSShared
+        excludes:
+          # The widgets' snapshot: the notifications have no use of it
+          - YumiCompanionSnapshot.swift
       - path: Sources/App/Localization/Localizable.xcstrings
     entitlements:
       path: Resources/YumiPhoneNotify.entitlements
@@ -281,10 +281,9 @@ targets:
     sources:
       - path: Sources/iOSWidgets
       - path: Sources/iOSShared
-      - path: Sources/App/Contracts/YumiLink.swift
-      - path: Sources/App/Contracts/IslandClock.swift
-      - path: Sources/App/Link
-      - path: Sources/App/Core/StudioMode.swift
+      # The needs, to project them over the hours the widgets show
+      - path: Sources/App/Companion/CompanionNeeds.swift
+      - path: Sources/App/Core/AppLanguage.swift
       - path: Sources/App/Localization/Localizable.xcstrings
     entitlements:
       path: Resources/YumiPhoneWidgets.entitlements
@@ -296,7 +295,6 @@ targets:
         CFBundleDisplayName: Yumi
         CFBundleShortVersionString: "0.1.0"
         CFBundleVersion: "2"
-        YumiCloudKitContainer: iCloud.app.yumi
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
@@ -461,6 +459,7 @@ targets:
     sources:
       - path: Tests
       - path: Sources/App/Companion
+      - path: Sources/iOSShared/YumiCompanionSnapshot.swift
       - path: Sources/App/Island/IslandStateMachine.swift
       - path: Sources/App/Island/IslandLayout.swift
       - path: Sources/App/Core
