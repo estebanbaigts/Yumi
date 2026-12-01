@@ -18,6 +18,8 @@ final class PhoneCompanion {
     @ObservationIgnored private var random = SystemRandomNumberGenerator()
     @ObservationIgnored private weak var character: PhoneCharacter?
     @ObservationIgnored private var clock: Task<Void, Never>?
+    /// What he said of the last dish gone wrong, for the kitchen to show it too.
+    @ObservationIgnored private var failedLine = ""
 
     init(studio: Bool, character: PhoneCharacter) {
         self.character = character
@@ -88,6 +90,128 @@ final class PhoneCompanion {
         act { $0.care(care, now: Date(), catalog: catalog, random: &random) }
     }
     func buy(_ food: Food) { act { $0.buy(food: food) } }
+
+    // MARK: - Kitchen
+
+    /// Two or three dishes in the pot: a new recipe, a dish he already knows how to make, or a
+    /// dish gone wrong. The ingredients are used up in every case (`Companion.cook`).
+    @discardableResult
+    func cook(_ ingredients: [Food]) -> PhoneCooked {
+        let events = act { $0.cook(ingredients.map(\.id), now: Date(), catalog: catalog, random: &random) }
+        for event in events {
+            switch event {
+            case .recipeFound(let id):
+                if let recipe = catalog.recipes.first(where: { $0.id == id }), let dish = catalog.food(recipe.result) {
+                    return .discovered(recipe, dish)
+                }
+            case .cooked(let id):
+                if let dish = catalog.food(id) { return .known(dish) }
+            case .cookingFailed: return .failed(failedLine)
+            case .refused(let refusal): return .refused(refusal)
+            default: break
+            }
+        }
+        return .refused(.unknown)
+    }
+
+    /// The recipe whose result is `food`, once found.
+    func foundRecipe(making food: Food) -> Recipe? {
+        catalog.recipes.first { $0.result == food.id && state.recipes.contains($0.id) }
+    }
+
+    /// What he says of a dish gone wrong.
+    private static var failedLines: [String] {
+        [loc("Ça, c'est un yaourt raté. Ou un fromage débutant."),
+         loc("Je crois que la marmite a fait un câlin trop fort à tout ça."),
+         loc("Hmm… On va dire que c'est de l'art moderne."),
+         loc("Ça fait des bulles. Ce n'est pas censé faire des bulles."),
+         loc("Une nouvelle couleur vient d'être inventée. Pas une nouvelle recette.")]
+    }
+
+    // MARK: - Wardrobe
+
+    /// What he wears, piece by piece, as the character draws it.
+    var outfit: YumiOutfit {
+        Self.outfit(of: state.inventory.outfit.values.compactMap(catalog.item))
+    }
+
+    /// The outfit made of `items`, one per slot (the last one wins).
+    static func outfit(of items: [WardrobeItem]) -> YumiOutfit {
+        var outfit = YumiOutfit.none
+        for item in items {
+            switch item.slot {
+            case .head: if let costume = YumiCostume(rawValue: item.look), costume.onHead { outfit.head = costume }
+            case .face: if let costume = YumiCostume(rawValue: item.look), costume == .glasses || costume == .mustache { outfit.face = costume }
+            case .neck: if let neck = YumiNeckwear(rawValue: item.look) { outfit.neck = neck }
+            case .rim: if let rim = rim(item.look) { outfit.rim = rim }
+            case .body: break
+            }
+        }
+        return outfit
+    }
+
+    /// A rim look, « 3FE0FF-7B5CFF-FF4DD2 »: its three colours.
+    static func rim(_ look: String) -> [UInt32]? {
+        let stops = look.split(separator: "-").compactMap { UInt32($0, radix: 16) }
+        return stops.count == 3 ? stops : nil
+    }
+
+    func owns(_ item: WardrobeItem) -> Bool { state.inventory.items.contains(item.id) }
+    func wears(_ item: WardrobeItem) -> Bool { state.inventory.worn(item.slot) == item.id }
+
+    /// Puts a piece on, and he says what he thinks of it.
+    func wear(_ item: WardrobeItem) {
+        let events = act { $0.wear(item) }
+        guard events.isEmpty, !state.asleep else { return }
+        let (pose, emote, line): (YumiPose, BotEmote, String) = switch item.slot {
+        case .rim: (.celebrate, .proud, [loc("Regarde comme je brille !"), loc("Cette lueur, c'est tout moi.")].randomElement() ?? "")
+        case .head: (.jump, .happy, [loc("Ça me va bien, non ?"), loc("Je ne l'enlève plus jamais.")].randomElement() ?? "")
+        case .face: (.boing, .wink, [loc("Alors, j'ai l'air de quoi ?"), loc("Très chic. Je sais.")].randomElement() ?? "")
+        case .neck: (.pop, .love, [loc("Tout doux autour du cou."), loc("Prêt pour le défilé !")].randomElement() ?? "")
+        case .body: (.stretch, .proud, loc("Une tenue rien que pour moi !"))
+        }
+        character?.react(pose: pose, emote: emote, mood: .happy, sound: "pop", line: line)
+    }
+
+    func takeOff(_ slot: OutfitSlot) {
+        act { $0.takeOff(slot); return [] }
+        if !state.asleep { character?.react(pose: .pop, sound: "blip", line: loc("Hop, enlevé.")) }
+    }
+
+    /// Everything off at once.
+    func takeOffAll() {
+        guard !state.inventory.outfit.isEmpty else { return }
+        act { companion in
+            OutfitSlot.allCases.forEach { companion.takeOff($0) }
+            return []
+        }
+        if !state.asleep { character?.react(pose: .shake, emote: .wink, sound: "blip", line: loc("Retour au naturel !")) }
+    }
+
+    /// Buys a piece and puts it on at once. False when it could not be bought.
+    @discardableResult
+    func buy(_ item: WardrobeItem) -> Bool {
+        act { $0.buy(item: item) }
+        guard owns(item) else { return false }
+        wear(item)
+        return true
+    }
+
+    /// A piece too dear for now: he says how many coins are missing.
+    func missing(_ coins: Int) {
+        let line = coins == 1 ? loc("Il manque encore une pièce. On joue pour la gagner ?")
+                              : loc("Il manque encore \(coins) pièces. On joue pour en gagner ?")
+        character?.react(emote: .surprised, line: line)
+    }
+
+    /// A piece that cannot be had yet: he says how it comes.
+    func explain(_ item: WardrobeItem) {
+        if item.price == nil {
+            character?.say(loc("Cette pièce ne s'achète pas : on la gagne en montant de niveau."))
+        } else {
+            character?.say(loc("Cette pièce arrive au niveau \(item.level). J'ai hâte !"))
+        }
+    }
 
     func toggleSleep() {
         if state.asleep {
@@ -176,10 +300,12 @@ final class PhoneCompanion {
 
     func endEvolution() { evolving = nil }
 
-    private func act(_ action: (inout Companion) -> [CompanionEvent]) {
+    @discardableResult
+    private func act(_ action: (inout Companion) -> [CompanionEvent]) -> [CompanionEvent] {
         let events = action(&state)
         handle(events, quiet: true)
         save()
+        return events
     }
 
     private func save() {
@@ -264,6 +390,18 @@ final class PhoneCompanion {
                 if days > 1 { big = loc("\(days) jours d'affilée !") }
             case .wokeUp:
                 character?.react(pose: .stretch, emote: .yawn, sound: "yawn", line: loc("Bien dormi !"))
+            case .recipeFound(let id):
+                let dish = catalog.recipes.first { $0.id == id }.flatMap { catalog.food($0.result) }
+                let name = dish.map { "\($0.emoji) \(text($0.name))" } ?? ""
+                big = (big.map { $0 + " " } ?? "") + loc("Nouvelle recette : \(name) !")
+                character?.react(pose: .celebrate, emote: .proud, mood: .happy, sound: "proud",
+                                 line: loc("Nouvelle recette ! Je suis un génie. Toi aussi, un peu."))
+            case .cooked(let id):
+                let name = catalog.food(id).map { text($0.name) } ?? ""
+                character?.react(pose: .jump, emote: .happy, mood: .happy, sound: "pop", line: loc("Et voilà : \(name) ! Cette recette, je la connais par cœur."))
+            case .cookingFailed:
+                failedLine = Self.failedLines.randomElement() ?? ""
+                character?.react(pose: .shake, emote: .surprised, mood: .surprised, sound: "annoyed", line: failedLine)
             case .refused(let refusal): refused(refusal)
             }
         }
@@ -271,6 +409,7 @@ final class PhoneCompanion {
         if let big { show(big, major: true) } else if !parts.isEmpty { show(parts.joined(separator: " · "), major: false) }
         character?.reflect(asleep: state.asleep, mood: restingMood)
         character?.engine.setGrowth(Self.growth(state.evolution.stage))
+        character?.engine.setOutfit(outfit)
         character?.setLines(lines, quiet: quiet)
     }
 
@@ -334,6 +473,17 @@ struct PhoneEvolving: Equatable, Identifiable {
     var from: Stage
     var to: Stage
     var id: Int
+}
+
+/// What came out of the pot.
+enum PhoneCooked: Equatable {
+    /// A recipe found for the first time, and the dish it makes.
+    case discovered(Recipe, Food)
+    /// A dish he already knew how to make.
+    case known(Food)
+    /// Nothing good, with his line about it.
+    case failed(String)
+    case refused(Refusal)
 }
 
 struct PhoneToast: Equatable {

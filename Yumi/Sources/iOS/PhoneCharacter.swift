@@ -12,6 +12,8 @@ final class PhoneCharacter {
     private(set) var remark: String = ""
     /// Seen by the screens: a bubble pops each time it changes.
     private(set) var remarkID = 0
+    /// His last reaction, for the little Yumis of the other tabs to play it too.
+    private(set) var reaction: PhoneReaction?
 
     /// False while the opening draws him: the screens hold him still, so that one engine is never
     /// run by two pictures at once.
@@ -77,6 +79,7 @@ final class PhoneCharacter {
         engine.setHabit(nil)
         if let pose { engine.play(pose) }
         if let emote { engine.triggerEmote(emote) }
+        reaction = PhoneReaction(pose: pose, emote: emote, mood: mood, id: (reaction?.id ?? 0) + 1)
         if let sound { SoundEngine.shared.play(sound) }
         if let line { say(line) }
         guard let mood else { return }
@@ -159,4 +162,12 @@ final class PhoneCharacter {
         default: .book
         }
     }
+}
+
+/// A reaction of his, played again by a little Yumi of another screen (`PhoneMiniYumi.mirror`).
+struct PhoneReaction: Equatable {
+    var pose: YumiPose?
+    var emote: BotEmote?
+    var mood: YumiMood?
+    var id: Int
 }

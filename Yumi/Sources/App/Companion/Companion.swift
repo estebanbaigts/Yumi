@@ -24,6 +24,12 @@ enum CompanionEvent: Equatable, Sendable {
     case newCraving(Craving)
     case streak(Int)
     case wokeUp
+    /// A recipe made for the first time (its id).
+    case recipeFound(String)
+    /// A known recipe made again (the dish made).
+    case cooked(String)
+    /// The ingredients made nothing: they are lost all the same.
+    case cookingFailed
     case refused(Refusal)
 }
 
@@ -57,6 +63,8 @@ enum Rewards {
     static let lovedFoodXP = 15, foodXP = 5
     static let hugXP = 5, careXP = 5
     static let cravingXP = 20
+    /// A recipe found for the first time, and the gourmand points it brings.
+    static let recipeXP = 20, recipeGourmand = 3
     /// A game: from `gameXP` to `gameXP + gameBonusXP` with the score.
     static let gameXP = 10, gameBonusXP = 15
 }
@@ -89,6 +97,8 @@ struct Companion: Codable, Equatable, Sendable {
     var quizID: String?
     var quizReadOn: Date?
     var quizzesPassed = 0
+    /// The recipes found in the kitchen (recipe ids, in the order found).
+    var recipes: [String] = []
 
     init(now: Date, catalog: Catalog) {
         lastUpdate = now
@@ -265,9 +275,32 @@ struct Companion: Codable, Equatable, Sendable {
         return [.coins(Rewards.quizCoins)] + gain(xp: Rewards.quizXP, catalog: catalog)
     }
 
+    // MARK: - Kitchen
+
+    /// Two or three portions put in the pot (a dish may be given twice). They are used up whatever
+    /// happens; when they make a recipe, a portion of its dish comes out, and the first time the
+    /// recipe joins the book.
+    mutating func cook(_ ingredients: [String], now: Date, catalog: Catalog,
+                       random: inout some RandomNumberGenerator) -> [CompanionEvent] {
+        if asleep { return [.refused(.asleep)] }
+        guard (2...3).contains(ingredients.count) else { return [.refused(.unknown)] }
+        let needed = Dictionary(ingredients.map { ($0, 1) }, uniquingKeysWith: +)
+        // Every portion must be there before anything is used
+        for (id, count) in needed where (inventory.foods[id] ?? 0) < count { return [.refused(.outOfStock)] }
+        for (id, count) in needed { inventory.foods[id, default: 0] -= count }
+        guard let recipe = catalog.recipe(for: ingredients) else { return [.cookingFailed] }
+        inventory.foods[recipe.result, default: 0] += 1
+        guard !recipes.contains(recipe.id) else { return [.cooked(recipe.result)] }
+        recipes.append(recipe.id)
+        evolution.points.gourmand += Rewards.recipeGourmand
+        return [.recipeFound(recipe.id)] + gain(xp: Rewards.recipeXP, catalog: catalog)
+    }
+
     // MARK: - Shop and wardrobe
 
     mutating func buy(food: Food) -> [CompanionEvent] {
+        // A dish of the kitchen is only made, never bought
+        guard food.sold else { return [.refused(.unknown)] }
         if food.level > progress.level { return [.refused(.locked(level: food.level))] }
         guard inventory.coins >= food.price else { return [.refused(.notEnoughCoins)] }
         inventory.coins -= food.price
@@ -320,6 +353,32 @@ struct Companion: Codable, Equatable, Sendable {
         // Hugs and games open with the level itself
         case .hug, .game: break
         }
+    }
+}
+
+// Read by hand so that a Yumi saved by an earlier version, without the keys added since (the
+// recipes), still opens.
+extension Companion {
+    init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        version = try c.decode(Int.self, forKey: .version)
+        needs = try c.decode(Needs.self, forKey: .needs)
+        progress = try c.decode(Progress.self, forKey: .progress)
+        streak = try c.decode(Streak.self, forKey: .streak)
+        evolution = try c.decode(Evolution.self, forKey: .evolution)
+        inventory = try c.decode(Inventory.self, forKey: .inventory)
+        tastes = try c.decode([String: Taste].self, forKey: .tastes)
+        craving = try c.decodeIfPresent(Craving.self, forKey: .craving)
+        nextCravingAt = try c.decodeIfPresent(Date.self, forKey: .nextCravingAt)
+        asleep = try c.decode(Bool.self, forKey: .asleep)
+        lastUpdate = try c.decode(Date.self, forKey: .lastUpdate)
+        anecdoteDay = try c.decodeIfPresent(Date.self, forKey: .anecdoteDay)
+        anecdoteID = try c.decodeIfPresent(String.self, forKey: .anecdoteID)
+        readAnecdotes = try c.decode([String].self, forKey: .readAnecdotes)
+        quizID = try c.decodeIfPresent(String.self, forKey: .quizID)
+        quizReadOn = try c.decodeIfPresent(Date.self, forKey: .quizReadOn)
+        quizzesPassed = try c.decode(Int.self, forKey: .quizzesPassed)
+        recipes = try c.decodeIfPresent([String].self, forKey: .recipes) ?? []
     }
 }
 

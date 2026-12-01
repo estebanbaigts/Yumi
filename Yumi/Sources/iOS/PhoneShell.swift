@@ -29,10 +29,8 @@ enum PhoneTab: String, CaseIterable, Identifiable, Hashable {
     /// What the tab will hold, said by Yumi until it is built.
     var soon: String {
         switch self {
-        case .yumi: ""
-        case .placard: loc("Bientôt, mon placard : plein de plats à goûter, et tu découvriras ce que j'adore.")
+        case .yumi, .placard, .garderobe: ""
         case .jeux: loc("Bientôt, des jeux rien que pour nous deux.")
-        case .garderobe: loc("Bientôt, ma garde-robe : chapeaux, lunettes, écharpes… J'ai hâte.")
         case .carnet: loc("Bientôt, mon carnet : mes niveaux, mes évolutions et tout ce que je t'ai appris.")
         }
     }
@@ -65,6 +63,8 @@ struct PhoneRootView: View {
     @ViewBuilder private func screen(_ tab: PhoneTab) -> some View {
         switch tab {
         case .yumi: PhoneHomeView(phone: phone)
+        case .placard: PhonePlacardView(phone: phone)
+        case .garderobe: PhoneWardrobeView(phone: phone)
         case .carnet: PhoneJournalView(phone: phone)
         default: PhoneSoonTab(tab: tab)
         }

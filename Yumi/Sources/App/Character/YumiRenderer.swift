@@ -60,6 +60,9 @@ struct YumiFrame {
     /// What he wears, chosen in the settings (Contracts/IslandLookTypes.swift).
     var costume: YumiCostume = .none
 
+    /// A whole outfit (the iPhone companion). Unless `.none`, it is worn instead of `costume`.
+    var outfit: YumiOutfit = .none
+
     /// How grown-up he looks (the iPhone companion). `.child` is his usual look.
     var growth: YumiGrowth = .child
 
@@ -100,6 +103,21 @@ extension YumiGrowth {
 }
 
 extension YumiFrame {
+    /// What he wears on the head in this picture: the outfit's, or else the costume's.
+    var headWorn: YumiCostume {
+        let worn = outfit == .none ? costume : (outfit.head ?? .none)
+        return worn.onHead ? worn : .none
+    }
+
+    /// What he wears on the face, in drawing order: the face part of what is on the head (the
+    /// cat's whiskers, the pirate's patch), then the glasses or the mustache.
+    var faceWorn: [YumiCostume] {
+        guard outfit != .none else { return costume.onFace ? [costume] : [] }
+        var worn: [YumiCostume] = []
+        for c in [outfit.head, outfit.face].compactMap({ $0 }) where c.onFace && !worn.contains(c) { worn.append(c) }
+        return worn
+    }
+
     /// Applies the shape of `growth` to the soft body's values. BotEngine calls it once per
     /// picture, before the stored light is looked up, so the light is drawn for the same shape.
     mutating func grow() {
@@ -333,6 +351,12 @@ enum YumiRenderer {
         }
 
         drawTops(f, in: pose)
+        if let neck = f.outfit.neck {
+            // Round his neck, low on the body: it hugs his outline as it squashes and leans
+            YumiCostumes.drawNeck(neck, .init(time: f.time, lean: f.lean, accent: f.rim[0].color),
+                                  body: bodyPath(h: f.h, w: f.w, lean: f.lean), h: f.h, yaw: f.yaw,
+                                  drop: f.faceShift.y * 0.5, in: pose)
+        }
         drawProps(f, in: pose)
 
         if let moment = f.scene {
@@ -518,11 +542,12 @@ enum YumiRenderer {
         var tops = context
         tops.translateBy(x: f.lean, y: 68 - 68 * f.h)
 
-        if f.costume.onHead {
-            YumiCostumes.drawHead(f.costume, .init(time: f.time, lean: f.lean, accent: f.rim[0].color), in: tops)
+        let head = f.headWorn
+        if head != .none {
+            YumiCostumes.drawHead(head, .init(time: f.time, lean: f.lean, accent: f.rim[0].color), in: tops)
         }
         if f.growth != .child {
-            YumiCostumes.drawGrowthHead(f.growth, wearing: f.costume, .init(time: f.time, lean: f.lean, accent: f.rim[0].color),
+            YumiCostumes.drawGrowthHead(f.growth, wearing: head, .init(time: f.time, lean: f.lean, accent: f.rim[0].color),
                                         rim: across(CGRect(x: 8, y: -40, width: 84, height: 108), f.rim), in: tops)
         }
 
@@ -577,12 +602,13 @@ enum YumiRenderer {
     private static func drawProps(_ f: YumiFrame, in context: GraphicsContext) {
         var props = faceSpace(f, context)
 
-        if f.costume.onFace {
-            YumiCostumes.drawFace(f.costume, .init(time: f.time, lean: f.lean, accent: f.rim[0].color),
+        let face = f.faceWorn
+        for costume in face {
+            YumiCostumes.drawFace(costume, .init(time: f.time, lean: f.lean, accent: f.rim[0].color),
                                   yaw: f.yaw, pitch: f.pitch, eyesScale: f.eyesScale, in: props)
         }
         if f.growth.hasGlasses || f.growth.hasHeadband {
-            YumiCostumes.drawGrowthFace(f.growth, wearing: f.costume, .init(time: f.time, lean: f.lean, accent: f.rim[0].color),
+            YumiCostumes.drawGrowthFace(f.growth, glassesWorn: face.contains(.glasses), .init(time: f.time, lean: f.lean, accent: f.rim[0].color),
                                         yaw: f.yaw, pitch: f.pitch, eyesScale: f.eyesScale, width: f.w, in: props)
         }
 

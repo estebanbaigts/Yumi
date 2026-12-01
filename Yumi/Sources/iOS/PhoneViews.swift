@@ -68,26 +68,46 @@ extension View {
 }
 
 /// A Yumi of his own for a sheet: no greeting, no sound, only the state he shows. `growth`: how
-/// grown-up he looks (the Carnet draws each stage with one); nil keeps his usual look. `paused`
-/// holds him still (a stage not reached yet).
+/// grown-up he looks (the Carnet draws each stage with one); nil keeps his usual look. `outfit`:
+/// what he wears (the wardrobe). `paused` holds him still (a stage not reached yet, a tile of the
+/// wardrobe). `mirror`: the shared Yumi whose reactions he plays too (the Placard, the wardrobe).
 struct PhoneMiniYumi: View {
     var state: BotState
     var mood: YumiMood? = nil
     var growth: YumiGrowth? = nil
+    var outfit: YumiOutfit? = nil
     var paused = false
+    var mirror: PhoneCharacter? = nil
     @State private var engine = BotEngine()
 
     var body: some View {
         YumiStage(engine: engine, paused: paused, followsPointer: false)
             .onAppear {
-                // The companion wears no costume of the Mac (the wardrobe comes later)
+                // No costume of the Mac: the companion's pieces come through the outfit
                 engine.setLook(accent: .current(), costume: .none)
                 if let growth { engine.setGrowth(growth) }
+                if let outfit { engine.setOutfit(outfit) }
                 engine.setState(state, force: true)
                 if let mood { engine.setMood(mood) }
             }
             .onChange(of: growth) { _, growth in
                 if let growth { engine.setGrowth(growth) }
+            }
+            .onChange(of: outfit) { _, outfit in
+                engine.setOutfit(outfit ?? .none)
+            }
+            .onChange(of: state) { _, state in engine.setState(state) }
+            .onChange(of: mood) { _, mood in engine.setMood(mood) }
+            .onChange(of: mirror?.reaction) { _, reaction in
+                guard let reaction, !paused else { return }
+                if let pose = reaction.pose { engine.play(pose) }
+                if let emote = reaction.emote { engine.triggerEmote(emote) }
+                guard let face = reaction.mood else { return }
+                engine.setMood(face)
+                Task { @MainActor [engine, mood] in
+                    try? await Task.sleep(for: .seconds(2.5))
+                    engine.setMood(mood)
+                }
             }
             .accessibilityHidden(true)
     }

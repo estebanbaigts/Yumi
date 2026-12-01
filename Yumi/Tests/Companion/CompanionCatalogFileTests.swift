@@ -23,4 +23,44 @@ import Testing
             #expect(catalog.foods.contains { $0.flavor == flavor && $0.level == 1 && $0.taste != .dislikes }, "\(flavor)")
         }
     }
+
+    @Test func everyRecipeCanBeMadeFromTheShop() throws {
+        let catalog = try Catalog.load(from: Data(contentsOf: Self.url))
+        #expect(catalog.recipes.count >= 10)
+        for recipe in catalog.recipes {
+            for id in recipe.ingredients {
+                let food = try #require(catalog.food(id), "\(recipe.id): \(id)")
+                #expect(food.sold && food.level <= 10, "\(recipe.id): \(id)")
+            }
+            #expect(catalog.recipe(for: recipe.ingredients.reversed())?.id == recipe.id)
+        }
+        // Every dish of the kitchen comes from a recipe
+        for food in catalog.foods where !food.sold {
+            #expect(catalog.recipes.contains { $0.result == food.id }, "\(food.id)")
+        }
+    }
+
+    @Test func everyLookIsOneTheCharacterDraws() throws {
+        let catalog = try Catalog.load(from: Data(contentsOf: Self.url))
+        for item in catalog.wardrobe {
+            switch item.slot {
+            case .head: #expect(YumiCostume(rawValue: item.look)?.onHead == true, "\(item.id)")
+            case .face: #expect([.glasses, .mustache].contains(YumiCostume(rawValue: item.look)), "\(item.id)")
+            case .neck: #expect(YumiNeckwear(rawValue: item.look) != nil, "\(item.id)")
+            case .rim: #expect(Catalog.rimColors(item.look) != nil, "\(item.id)")
+            case .body: Issue.record("\(item.id): nothing is worn on the body yet")
+            }
+        }
+    }
+
+    @Test func aNewPlayerCanDressHim() throws {
+        let catalog = try Catalog.load(from: Data(contentsOf: Self.url))
+        let buyable = catalog.wardrobe.filter { $0.level == 1 && ($0.price ?? .max) <= catalog.starter.coins }
+        #expect(buyable.count >= 3)
+        // A piece that cannot be bought must be given by a level
+        for item in catalog.wardrobe where item.price == nil {
+            #expect(catalog.rewards.contains { $0.kind == .item && $0.id == item.id }, "\(item.id)")
+        }
+        #expect(catalog.starter.coins == 100)
+    }
 }

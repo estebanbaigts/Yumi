@@ -19804,6 +19804,816 @@
           }
         }
       }
+    },
+    "🧺 Provisions": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🧺 Pantry"
+          }
+        }
+      }
+    },
+    "🍳 Cuisine": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "🍳 Kitchen"
+          }
+        }
+      }
+    },
+    "%lld / %lld plats goûtés": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld / %lld dishes tasted"
+          }
+        }
+      }
+    },
+    "Ventre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belly"
+          }
+        }
+      }
+    },
+    "Fruits": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fruit"
+          }
+        }
+      }
+    },
+    "Sucré": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sweet"
+          }
+        }
+      }
+    },
+    "Salé": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Savoury"
+          }
+        }
+      }
+    },
+    "Plats du monde": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "World dishes"
+          }
+        }
+      }
+    },
+    "Boissons": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drinks"
+          }
+        }
+      }
+    },
+    "Bizarre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weird"
+          }
+        }
+      }
+    },
+    "Recettes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recipes"
+          }
+        }
+      }
+    },
+    "Aucune recette à inventer pour l'instant.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No recipes to invent for now."
+          }
+        }
+      }
+    },
+    "Ce rayon est vide pour l'instant.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This aisle is empty for now."
+          }
+        }
+      }
+    },
+    "Plus rien": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None left"
+          }
+        }
+      }
+    },
+    "Recette secrète": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Secret recipe"
+          }
+        }
+      }
+    },
+    "À inventer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To invent"
+          }
+        }
+      }
+    },
+    "Cuisine": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitchen"
+          }
+        }
+      }
+    },
+    "Acheter pour %lld pièces": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy for %lld coins"
+          }
+        }
+      }
+    },
+    "Ingrédients · touche pour ajouter": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingredients · tap to add"
+          }
+        }
+      }
+    },
+    "La marmite": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The pot"
+          }
+        }
+      }
+    },
+    "2 ou 3 ingrédients": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 or 3 ingredients"
+          }
+        }
+      }
+    },
+    "Place libre": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty spot"
+          }
+        }
+      }
+    },
+    "Vider": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty"
+          }
+        }
+      }
+    },
+    "Il dort…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "He's asleep…"
+          }
+        }
+      }
+    },
+    "Cuisiner": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cook"
+          }
+        }
+      }
+    },
+    "Le placard est vide. Passe aux provisions !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cupboard is empty. Go to the pantry!"
+          }
+        }
+      }
+    },
+    "Nouvelle recette ! · %lld / %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New recipe! · %lld / %lld"
+          }
+        }
+      }
+    },
+    "Recette connue": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Known recipe"
+          }
+        }
+      }
+    },
+    "Une portion de plus dans le placard.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One more portion in the cupboard."
+          }
+        }
+      }
+    },
+    "Plat raté…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kitchen flop…"
+          }
+        }
+      }
+    },
+    "Une drôle de bouillie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A strange mush"
+          }
+        }
+      }
+    },
+    "Marmite en pause": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pot on hold"
+          }
+        }
+      }
+    },
+    "Il dort. On cuisinera à son réveil.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "He's asleep. We'll cook when he wakes up."
+          }
+        }
+      }
+    },
+    "Il manque quelque chose.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something is missing."
+          }
+        }
+      }
+    },
+    "Carnet de recettes": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recipe book"
+          }
+        }
+      }
+    },
+    "Pas encore de recettes à découvrir.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No recipes to discover yet."
+          }
+        }
+      }
+    },
+    "??? · %lld ingrédients": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "??? · %lld ingredients"
+          }
+        }
+      }
+    },
+    "Acheter cette pièce ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy this piece?"
+          }
+        }
+      }
+    },
+    "Acheter · 🪙 %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy · 🪙 %lld"
+          }
+        }
+      }
+    },
+    "%@, pour %lld pièces. Il t'en restera %lld.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, for %lld coins. You'll have %lld left."
+          }
+        }
+      }
+    },
+    "Habille-moi ! Je suis prêt pour un défilé.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dress me up! I'm ready for a fashion show."
+          }
+        }
+      }
+    },
+    "dans ta collection": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in your collection"
+          }
+        }
+      }
+    },
+    "Tout enlever": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take it all off"
+          }
+        }
+      }
+    },
+    "Rien ici pour l'instant. Ça arrive !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing here yet. It's coming!"
+          }
+        }
+      }
+    },
+    "Touche une pièce pour l'enfiler, encore une fois pour l'enlever.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a piece to put it on, once more to take it off."
+          }
+        }
+      }
+    },
+    "Contours": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glows"
+          }
+        }
+      }
+    },
+    "Tête": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Head"
+          }
+        }
+      }
+    },
+    "Visage": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Face"
+          }
+        }
+      }
+    },
+    "Cou": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neck"
+          }
+        }
+      }
+    },
+    "Corps": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Body"
+          }
+        }
+      }
+    },
+    "Porté ✓": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worn ✓"
+          }
+        }
+      }
+    },
+    "À toi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yours"
+          }
+        }
+      }
+    },
+    "Récompense": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reward"
+          }
+        }
+      }
+    },
+    "Commun": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Common"
+          }
+        }
+      }
+    },
+    "Rare": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rare"
+          }
+        }
+      }
+    },
+    "Épique": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Epic"
+          }
+        }
+      }
+    },
+    "Légendaire": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legendary"
+          }
+        }
+      }
+    },
+    "Ça, c'est un yaourt raté. Ou un fromage débutant.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That's a failed yoghurt. Or a beginner cheese."
+          }
+        }
+      }
+    },
+    "Je crois que la marmite a fait un câlin trop fort à tout ça.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I think the pot hugged all that a bit too hard."
+          }
+        }
+      }
+    },
+    "Hmm… On va dire que c'est de l'art moderne.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hmm… Let's call it modern art."
+          }
+        }
+      }
+    },
+    "Ça fait des bulles. Ce n'est pas censé faire des bulles.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's bubbling. It's not supposed to bubble."
+          }
+        }
+      }
+    },
+    "Une nouvelle couleur vient d'être inventée. Pas une nouvelle recette.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A new colour has just been invented. Not a new recipe."
+          }
+        }
+      }
+    },
+    "Regarde comme je brille !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look how I shine!"
+          }
+        }
+      }
+    },
+    "Cette lueur, c'est tout moi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This glow is so me."
+          }
+        }
+      }
+    },
+    "Ça me va bien, non ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suits me, right?"
+          }
+        }
+      }
+    },
+    "Je ne l'enlève plus jamais.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'm never taking it off."
+          }
+        }
+      }
+    },
+    "Alors, j'ai l'air de quoi ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So, how do I look?"
+          }
+        }
+      }
+    },
+    "Très chic. Je sais.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Very chic. I know."
+          }
+        }
+      }
+    },
+    "Tout doux autour du cou.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So soft around my neck."
+          }
+        }
+      }
+    },
+    "Prêt pour le défilé !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready for the catwalk!"
+          }
+        }
+      }
+    },
+    "Une tenue rien que pour moi !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An outfit just for me!"
+          }
+        }
+      }
+    },
+    "Hop, enlevé.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off it comes."
+          }
+        }
+      }
+    },
+    "Retour au naturel !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to basics!"
+          }
+        }
+      }
+    },
+    "Il manque encore %lld pièces. On joue pour en gagner ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We're still %lld coins short. Shall we play to earn some?"
+          }
+        }
+      }
+    },
+    "Nouvelle recette : %@ !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New recipe: %@!"
+          }
+        }
+      }
+    },
+    "Nouvelle recette ! Je suis un génie. Toi aussi, un peu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New recipe! I'm a genius. You too, a little."
+          }
+        }
+      }
+    },
+    "Et voilà : %@ ! Cette recette, je la connais par cœur.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Here you go: %@! I know this recipe by heart."
+          }
+        }
+      }
+    },
+    "Cette pièce ne s'achète pas : on la gagne en montant de niveau.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can't buy this piece: you earn it by levelling up."
+          }
+        }
+      }
+    },
+    "Cette pièce arrive au niveau %lld. J'ai hâte !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This piece comes at level %lld. I can't wait!"
+          }
+        }
+      }
+    },
+    "Il manque encore une pièce. On joue pour la gagner ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "We're still one coin short. Shall we play to earn it?"
+          }
+        }
+      }
+    },
+    "Touche pour fermer": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to close"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

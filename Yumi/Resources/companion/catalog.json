@@ -76,6 +76,109 @@
       "level": 4
     },
     {
+      "id": "poire",
+      "name": {
+        "fr": "Poire",
+        "en": "Pear"
+      },
+      "emoji": "🍐",
+      "flavor": "fruit",
+      "taste": "likes",
+      "feeds": 15,
+      "price": 5
+    },
+    {
+      "id": "orange",
+      "name": {
+        "fr": "Orange",
+        "en": "Orange"
+      },
+      "emoji": "🍊",
+      "flavor": "fruit",
+      "taste": "likes",
+      "feeds": 14,
+      "price": 6,
+      "level": 2
+    },
+    {
+      "id": "raisin",
+      "name": {
+        "fr": "Raisin",
+        "en": "Grapes"
+      },
+      "emoji": "🍇",
+      "flavor": "fruit",
+      "taste": "loves",
+      "feeds": 12,
+      "price": 7,
+      "level": 3
+    },
+    {
+      "id": "kiwi",
+      "name": {
+        "fr": "Kiwi",
+        "en": "Kiwi"
+      },
+      "emoji": "🥝",
+      "flavor": "fruit",
+      "taste": "dislikes",
+      "feeds": 10,
+      "price": 5,
+      "level": 3
+    },
+    {
+      "id": "peche",
+      "name": {
+        "fr": "Pêche",
+        "en": "Peach"
+      },
+      "emoji": "🍑",
+      "flavor": "fruit",
+      "taste": "likes",
+      "feeds": 14,
+      "price": 7,
+      "level": 4
+    },
+    {
+      "id": "cerises",
+      "name": {
+        "fr": "Cerises",
+        "en": "Cherries"
+      },
+      "emoji": "🍒",
+      "flavor": "fruit",
+      "taste": "loves",
+      "feeds": 10,
+      "price": 9,
+      "level": 6
+    },
+    {
+      "id": "ananas",
+      "name": {
+        "fr": "Ananas",
+        "en": "Pineapple"
+      },
+      "emoji": "🍍",
+      "flavor": "fruit",
+      "taste": "likes",
+      "feeds": 18,
+      "price": 10,
+      "level": 7
+    },
+    {
+      "id": "mangue",
+      "name": {
+        "fr": "Mangue",
+        "en": "Mango"
+      },
+      "emoji": "🥭",
+      "flavor": "fruit",
+      "taste": "loves",
+      "feeds": 16,
+      "price": 11,
+      "level": 9
+    },
+    {
       "id": "cookie",
       "name": {
         "fr": "Cookie",
@@ -150,6 +253,57 @@
       "feeds": 22,
       "price": 9,
       "level": 7
+    },
+    {
+      "id": "chocolat",
+      "name": {
+        "fr": "Chocolat",
+        "en": "Chocolate"
+      },
+      "emoji": "🍫",
+      "flavor": "sweet",
+      "taste": "loves",
+      "feeds": 12,
+      "price": 7
+    },
+    {
+      "id": "sucette",
+      "name": {
+        "fr": "Sucette",
+        "en": "Lollipop"
+      },
+      "emoji": "🍭",
+      "flavor": "sweet",
+      "taste": "likes",
+      "feeds": 5,
+      "price": 4,
+      "level": 2
+    },
+    {
+      "id": "miel",
+      "name": {
+        "fr": "Miel",
+        "en": "Honey"
+      },
+      "emoji": "🍯",
+      "flavor": "sweet",
+      "taste": "likes",
+      "feeds": 10,
+      "price": 6,
+      "level": 3
+    },
+    {
+      "id": "croissant",
+      "name": {
+        "fr": "Croissant",
+        "en": "Croissant"
+      },
+      "emoji": "🥐",
+      "flavor": "sweet",
+      "taste": "loves",
+      "feeds": 18,
+      "price": 7,
+      "level": 3
     },
     {
       "id": "pain",
@@ -228,6 +382,83 @@
       "level": 3
     },
     {
+      "id": "tomate",
+      "name": {
+        "fr": "Tomate",
+        "en": "Tomato"
+      },
+      "emoji": "🍅",
+      "flavor": "savory",
+      "taste": "likes",
+      "feeds": 10,
+      "price": 4
+    },
+    {
+      "id": "riz",
+      "name": {
+        "fr": "Riz",
+        "en": "Rice"
+      },
+      "emoji": "🍚",
+      "flavor": "savory",
+      "taste": "likes",
+      "feeds": 22,
+      "price": 5,
+      "level": 2
+    },
+    {
+      "id": "pomme-de-terre",
+      "name": {
+        "fr": "Pomme de terre",
+        "en": "Potato"
+      },
+      "emoji": "🥔",
+      "flavor": "savory",
+      "taste": "likes",
+      "feeds": 20,
+      "price": 4,
+      "level": 2
+    },
+    {
+      "id": "mais",
+      "name": {
+        "fr": "Maïs",
+        "en": "Corn"
+      },
+      "emoji": "🌽",
+      "flavor": "savory",
+      "taste": "likes",
+      "feeds": 16,
+      "price": 5,
+      "level": 3
+    },
+    {
+      "id": "poulet",
+      "name": {
+        "fr": "Pilon de poulet",
+        "en": "Chicken drumstick"
+      },
+      "emoji": "🍗",
+      "flavor": "savory",
+      "taste": "loves",
+      "feeds": 26,
+      "price": 10,
+      "level": 4
+    },
+    {
+      "id": "avocat",
+      "name": {
+        "fr": "Avocat",
+        "en": "Avocado"
+      },
+      "emoji": "🥑",
+      "flavor": "savory",
+      "taste": "likes",
+      "feeds": 18,
+      "price": 8,
+      "level": 6
+    },
+    {
       "id": "sushi",
       "name": {
         "fr": "Sushi",
@@ -279,6 +510,45 @@
       "level": 11
     },
     {
+      "id": "burrito",
+      "name": {
+        "fr": "Burrito",
+        "en": "Burrito"
+      },
+      "emoji": "🌯",
+      "flavor": "world",
+      "taste": "likes",
+      "feeds": 30,
+      "price": 13,
+      "level": 10
+    },
+    {
+      "id": "raviolis",
+      "name": {
+        "fr": "Raviolis vapeur",
+        "en": "Dumplings"
+      },
+      "emoji": "🥟",
+      "flavor": "world",
+      "taste": "loves",
+      "feeds": 26,
+      "price": 13,
+      "level": 12
+    },
+    {
+      "id": "curry",
+      "name": {
+        "fr": "Curry",
+        "en": "Curry"
+      },
+      "emoji": "🍛",
+      "flavor": "world",
+      "taste": "likes",
+      "feeds": 32,
+      "price": 15,
+      "level": 13
+    },
+    {
       "id": "lait",
       "name": {
         "fr": "Lait",
@@ -317,6 +587,32 @@
       "level": 4
     },
     {
+      "id": "the",
+      "name": {
+        "fr": "Thé",
+        "en": "Tea"
+      },
+      "emoji": "🍵",
+      "flavor": "drink",
+      "taste": "likes",
+      "feeds": 6,
+      "price": 4,
+      "level": 6
+    },
+    {
+      "id": "bubble-tea",
+      "name": {
+        "fr": "Bubble tea",
+        "en": "Bubble tea"
+      },
+      "emoji": "🧋",
+      "flavor": "drink",
+      "taste": "loves",
+      "feeds": 12,
+      "price": 9,
+      "level": 8
+    },
+    {
       "id": "piment",
       "name": {
         "fr": "Piment",
@@ -341,6 +637,162 @@
       "feeds": 10,
       "price": 6,
       "level": 12
+    },
+    {
+      "id": "ail",
+      "name": {
+        "fr": "Ail",
+        "en": "Garlic"
+      },
+      "emoji": "🧄",
+      "flavor": "weird",
+      "taste": "dislikes",
+      "feeds": 4,
+      "price": 3,
+      "level": 8
+    },
+    {
+      "id": "olive",
+      "name": {
+        "fr": "Olive",
+        "en": "Olive"
+      },
+      "emoji": "🫒",
+      "flavor": "weird",
+      "taste": "likes",
+      "feeds": 6,
+      "price": 5,
+      "level": 9
+    },
+    {
+      "id": "smoothie",
+      "name": {
+        "fr": "Smoothie",
+        "en": "Smoothie"
+      },
+      "emoji": "🥤",
+      "flavor": "drink",
+      "taste": "loves",
+      "feeds": 24,
+      "price": 18,
+      "sold": false
+    },
+    {
+      "id": "banana-split",
+      "name": {
+        "fr": "Banana split",
+        "en": "Banana split"
+      },
+      "emoji": "🍨",
+      "flavor": "sweet",
+      "taste": "loves",
+      "feeds": 30,
+      "price": 28,
+      "sold": false
+    },
+    {
+      "id": "soupe",
+      "name": {
+        "fr": "Soupe de légumes",
+        "en": "Vegetable soup"
+      },
+      "emoji": "🍲",
+      "flavor": "savory",
+      "taste": "likes",
+      "feeds": 34,
+      "price": 14,
+      "sold": false
+    },
+    {
+      "id": "flan",
+      "name": {
+        "fr": "Flan",
+        "en": "Custard flan"
+      },
+      "emoji": "🍮",
+      "flavor": "sweet",
+      "taste": "loves",
+      "feeds": 22,
+      "price": 12,
+      "sold": false
+    },
+    {
+      "id": "fraisier",
+      "name": {
+        "fr": "Fraisier",
+        "en": "Strawberry cake"
+      },
+      "emoji": "🎂",
+      "flavor": "sweet",
+      "taste": "loves",
+      "feeds": 40,
+      "price": 30,
+      "sold": false
+    },
+    {
+      "id": "pop-corn",
+      "name": {
+        "fr": "Pop-corn",
+        "en": "Popcorn"
+      },
+      "emoji": "🍿",
+      "flavor": "savory",
+      "taste": "loves",
+      "feeds": 14,
+      "price": 10,
+      "sold": false
+    },
+    {
+      "id": "burger",
+      "name": {
+        "fr": "Burger",
+        "en": "Burger"
+      },
+      "emoji": "🍔",
+      "flavor": "world",
+      "taste": "loves",
+      "feeds": 36,
+      "price": 22,
+      "sold": false
+    },
+    {
+      "id": "sandwich",
+      "name": {
+        "fr": "Sandwich",
+        "en": "Sandwich"
+      },
+      "emoji": "🥪",
+      "flavor": "savory",
+      "taste": "likes",
+      "feeds": 30,
+      "price": 14,
+      "sold": false
+    },
+    {
+      "id": "tarte-aux-pommes",
+      "name": {
+        "fr": "Tarte aux pommes",
+        "en": "Apple pie"
+      },
+      "emoji": "🥧",
+      "flavor": "sweet",
+      "taste": "loves",
+      "feeds": 32,
+      "price": 20,
+      "sold": false
+    },
+    {
+      "id": "bento",
+      "name": {
+        "fr": "Bento",
+        "en": "Bento box"
+      },
+      "emoji": "🍱",
+      "flavor": "world",
+      "taste": "loves",
+      "feeds": 38,
+      "price": 24,
+      "sold": false
     }
   ],
   "wardrobe": [
@@ -351,6 +803,7 @@
         "en": "Beanie"
       },
       "slot": "head",
+      "look": "beanie",
       "rarity": "common",
       "price": 60
     },
@@ -361,6 +814,7 @@
         "en": "Bow"
       },
       "slot": "head",
+      "look": "bow",
       "rarity": "common",
       "price": 50
     },
@@ -371,6 +825,7 @@
         "en": "Round glasses"
       },
       "slot": "face",
+      "look": "glasses",
       "rarity": "common",
       "price": 70
     },
@@ -381,6 +836,7 @@
         "en": "Fake moustache"
       },
       "slot": "face",
+      "look": "mustache",
       "rarity": "rare",
       "level": 14
     },
@@ -391,6 +847,7 @@
         "en": "Scarf"
       },
       "slot": "neck",
+      "look": "scarf",
       "rarity": "common",
       "price": 80,
       "level": 3
@@ -402,6 +859,7 @@
         "en": "Crown"
       },
       "slot": "head",
+      "look": "crown",
       "rarity": "legendary",
       "level": 20
     },
@@ -412,6 +870,7 @@
         "en": "Wizard hat"
       },
       "slot": "head",
+      "look": "witch",
       "rarity": "epic",
       "price": 250,
       "level": 10
@@ -423,9 +882,267 @@
         "en": "Mint rim"
       },
       "slot": "rim",
+      "look": "3FFFC2-1FD1A0-B8FFE8",
       "rarity": "rare",
       "price": 150,
       "level": 5
+    },
+    {
+      "id": "chapeau-fete",
+      "name": {
+        "fr": "Chapeau de fête",
+        "en": "Party hat"
+      },
+      "slot": "head",
+      "look": "party",
+      "rarity": "common",
+      "price": 35
+    },
+    {
+      "id": "couronne-fleurs",
+      "name": {
+        "fr": "Couronne de fleurs",
+        "en": "Flower crown"
+      },
+      "slot": "head",
+      "look": "flower",
+      "rarity": "common",
+      "price": 40
+    },
+    {
+      "id": "oreilles-chat",
+      "name": {
+        "fr": "Oreilles de chat",
+        "en": "Cat ears"
+      },
+      "slot": "head",
+      "look": "cat",
+      "rarity": "common",
+      "price": 90,
+      "level": 2
+    },
+    {
+      "id": "antennes",
+      "name": {
+        "fr": "Antennes",
+        "en": "Antennae"
+      },
+      "slot": "head",
+      "look": "antennae",
+      "rarity": "rare",
+      "price": 120,
+      "level": 6
+    },
+    {
+      "id": "chapeau-pirate",
+      "name": {
+        "fr": "Chapeau de pirate",
+        "en": "Pirate hat"
+      },
+      "slot": "head",
+      "look": "pirate",
+      "rarity": "rare",
+      "price": 180,
+      "level": 8
+    },
+    {
+      "id": "aureole",
+      "name": {
+        "fr": "Auréole",
+        "en": "Halo"
+      },
+      "slot": "head",
+      "look": "halo",
+      "rarity": "epic",
+      "price": 300,
+      "level": 15
+    },
+    {
+      "id": "corne-licorne",
+      "name": {
+        "fr": "Corne de licorne",
+        "en": "Unicorn horn"
+      },
+      "slot": "head",
+      "look": "unicorn",
+      "rarity": "legendary",
+      "level": 27
+    },
+    {
+      "id": "bandana",
+      "name": {
+        "fr": "Bandana",
+        "en": "Bandana"
+      },
+      "slot": "neck",
+      "look": "bandana",
+      "rarity": "common",
+      "price": 45
+    },
+    {
+      "id": "noeud-papillon",
+      "name": {
+        "fr": "Nœud papillon",
+        "en": "Bow tie"
+      },
+      "slot": "neck",
+      "look": "bowtie",
+      "rarity": "rare",
+      "price": 110,
+      "level": 4
+    },
+    {
+      "id": "collier-perles",
+      "name": {
+        "fr": "Collier de perles",
+        "en": "Pearl necklace"
+      },
+      "slot": "neck",
+      "look": "necklace",
+      "rarity": "rare",
+      "price": 160,
+      "level": 7
+    },
+    {
+      "id": "contour-bonbon",
+      "name": {
+        "fr": "Contour bonbon",
+        "en": "Candy rim"
+      },
+      "slot": "rim",
+      "look": "FFB3DE-B3E5FF-FFF0B3",
+      "rarity": "common",
+      "price": 70
+    },
+    {
+      "id": "contour-citron",
+      "name": {
+        "fr": "Contour citron",
+        "en": "Lemon rim"
+      },
+      "slot": "rim",
+      "look": "FFF35C-FFD23F-FFFBB0",
+      "rarity": "common",
+      "price": 80
+    },
+    {
+      "id": "contour-framboise",
+      "name": {
+        "fr": "Contour framboise",
+        "en": "Raspberry rim"
+      },
+      "slot": "rim",
+      "look": "FF4D8D-E0115F-FFA3C4",
+      "rarity": "common",
+      "price": 90,
+      "level": 2
+    },
+    {
+      "id": "contour-coucher-soleil",
+      "name": {
+        "fr": "Contour coucher de soleil",
+        "en": "Sunset rim"
+      },
+      "slot": "rim",
+      "look": "FFB347-FF5E62-FF2E93",
+      "rarity": "rare",
+      "price": 150,
+      "level": 3
+    },
+    {
+      "id": "contour-ocean",
+      "name": {
+        "fr": "Contour océan",
+        "en": "Ocean rim"
+      },
+      "slot": "rim",
+      "look": "00C6FF-0072FF-3FE0FF",
+      "rarity": "rare",
+      "price": 150,
+      "level": 4
+    },
+    {
+      "id": "contour-foret",
+      "name": {
+        "fr": "Contour forêt",
+        "en": "Forest rim"
+      },
+      "slot": "rim",
+      "look": "4CAF50-1B7F3A-A8E063",
+      "rarity": "rare",
+      "price": 140,
+      "level": 6
+    },
+    {
+      "id": "contour-givre",
+      "name": {
+        "fr": "Contour givré",
+        "en": "Frost rim"
+      },
+      "slot": "rim",
+      "look": "BFEFFF-7FD3FF-FFFFFF",
+      "rarity": "rare",
+      "price": 160,
+      "level": 8
+    },
+    {
+      "id": "contour-cosmique",
+      "name": {
+        "fr": "Contour cosmique",
+        "en": "Cosmic rim"
+      },
+      "slot": "rim",
+      "look": "7B5CFF-3FE0FF-FF4DD2",
+      "rarity": "epic",
+      "price": 280,
+      "level": 9
+    },
+    {
+      "id": "contour-aurore",
+      "name": {
+        "fr": "Contour aurore",
+        "en": "Aurora rim"
+      },
+      "slot": "rim",
+      "look": "7CFFCB-4ADEDE-B388FF",
+      "rarity": "epic",
+      "price": 260,
+      "level": 11
+    },
+    {
+      "id": "contour-lave",
+      "name": {
+        "fr": "Contour lave",
+        "en": "Lava rim"
+      },
+      "slot": "rim",
+      "look": "FF6A00-FF2A00-FFC300",
+      "rarity": "epic",
+      "price": 300,
+      "level": 13
+    },
+    {
+      "id": "contour-dore",
+      "name": {
+        "fr": "Contour doré",
+        "en": "Golden rim"
+      },
+      "slot": "rim",
+      "look": "FFD700-FFB000-FFF3B0",
+      "rarity": "legendary",
+      "price": 500,
+      "level": 16
+    },
+    {
+      "id": "contour-arc-en-ciel",
+      "name": {
+        "fr": "Contour arc-en-ciel",
+        "en": "Rainbow rim"
+      },
+      "slot": "rim",
+      "look": "FF4D4D-4DFF88-4D9BFF",
+      "rarity": "legendary",
+      "level": 30
     }
   ],
   "hugs": [
@@ -833,6 +1550,106 @@
       "level": 25,
       "kind": "coins",
       "amount": 300
+    },
+    {
+      "level": 27,
+      "kind": "item",
+      "id": "corne-licorne"
+    },
+    {
+      "level": 30,
+      "kind": "item",
+      "id": "contour-arc-en-ciel"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "smoothie",
+      "ingredients": [
+        "fraise",
+        "banane",
+        "lait"
+      ],
+      "result": "smoothie"
+    },
+    {
+      "id": "banana-split",
+      "ingredients": [
+        "banane",
+        "glace",
+        "chocolat"
+      ],
+      "result": "banana-split"
+    },
+    {
+      "id": "soupe",
+      "ingredients": [
+        "carotte",
+        "brocoli",
+        "pomme-de-terre"
+      ],
+      "result": "soupe"
+    },
+    {
+      "id": "flan",
+      "ingredients": [
+        "oeuf",
+        "lait"
+      ],
+      "result": "flan"
+    },
+    {
+      "id": "fraisier",
+      "ingredients": [
+        "gateau",
+        "fraise",
+        "fraise"
+      ],
+      "result": "fraisier"
+    },
+    {
+      "id": "pop-corn",
+      "ingredients": [
+        "mais",
+        "mais"
+      ],
+      "result": "pop-corn"
+    },
+    {
+      "id": "burger",
+      "ingredients": [
+        "pain",
+        "poulet",
+        "tomate"
+      ],
+      "result": "burger"
+    },
+    {
+      "id": "sandwich",
+      "ingredients": [
+        "pain",
+        "fromage",
+        "tomate"
+      ],
+      "result": "sandwich"
+    },
+    {
+      "id": "tarte-aux-pommes",
+      "ingredients": [
+        "pomme",
+        "croissant",
+        "miel"
+      ],
+      "result": "tarte-aux-pommes"
+    },
+    {
+      "id": "bento",
+      "ingredients": [
+        "riz",
+        "poulet",
+        "carotte"
+      ],
+      "result": "bento"
     }
   ],
   "starter": {

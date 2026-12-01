@@ -19,8 +19,8 @@ private func text(_ fr: String, _ en: String) -> LocalizedText { LocalizedText(f
 private let fraise = Food(id: "fraise", name: text("Fraise", "Strawberry"), emoji: "🍓", flavor: .fruit, taste: .loves, feeds: 15, price: 8)
 private let gateau = Food(id: "gateau", name: text("Gâteau", "Cake"), emoji: "🍰", flavor: .sweet, taste: .likes, feeds: 25, price: 20)
 private let brocoli = Food(id: "brocoli", name: text("Brocoli", "Broccoli"), emoji: "🥦", flavor: .savory, taste: .dislikes, feeds: 20, price: 5)
-private let bonnet = WardrobeItem(id: "bonnet", name: text("Bonnet", "Beanie"), slot: .head, rarity: .common, price: 60)
-private let couronne = WardrobeItem(id: "couronne", name: text("Couronne", "Crown"), slot: .head, rarity: .legendary, price: nil, level: 30)
+private let bonnet = WardrobeItem(id: "bonnet", name: text("Bonnet", "Beanie"), slot: .head, look: "beanie", rarity: .common, price: 60)
+private let couronne = WardrobeItem(id: "couronne", name: text("Couronne", "Crown"), slot: .head, look: "crown", rarity: .legendary, price: nil, level: 30)
 
 private let pieuvre = Anecdote(
     id: "pieuvre", category: "animaux", emoji: "🐙",
@@ -399,5 +399,193 @@ private func fresh(_ now: Date = at(1, 9)) -> Companion { Companion(now: now, ca
         _ = yumi.advance(to: at(1, 8), calendar: paris, random: &random)
         #expect(yumi.needs == before)
         #expect(yumi.lastUpdate == at(1, 12))
+    }
+}
+
+// MARK: - Kitchen (step 6)
+
+private let lait = Food(id: "lait", name: text("Lait", "Milk"), emoji: "🥛", flavor: .drink, taste: .likes, feeds: 8, price: 3)
+private let smoothie = Food(id: "smoothie", name: text("Smoothie", "Smoothie"), emoji: "🥤", flavor: .drink, taste: .loves,
+                            feeds: 20, price: 15, sold: false)
+private let fraisier = Food(id: "fraisier", name: text("Fraisier", "Strawberry cake"), emoji: "🎂", flavor: .sweet, taste: .loves,
+                            feeds: 40, price: 40, sold: false)
+private let echarpe = WardrobeItem(id: "echarpe", name: text("Écharpe", "Scarf"), slot: .neck, look: "scarf", rarity: .common, price: 80)
+private let menthe = WardrobeItem(id: "contour-menthe", name: text("Contour menthe", "Mint rim"), slot: .rim,
+                                  look: "3FFFC2-1FD1A0-B8FFE8", rarity: .rare, price: 150)
+
+private let kitchen: Catalog = {
+    var kitchen = catalog
+    kitchen.foods += [lait, smoothie, fraisier]
+    kitchen.wardrobe += [echarpe, menthe]
+    kitchen.recipes = [Recipe(id: "smoothie", ingredients: ["fraise", "lait"], result: "smoothie"),
+                       Recipe(id: "fraisier", ingredients: ["fraise", "fraise", "gateau"], result: "fraisier")]
+    return kitchen
+}()
+
+/// A new Yumi (3 strawberries, 1 broccoli) with a milk and a cake more.
+private func cook() -> Companion {
+    var yumi = Companion(now: at(1, 9), catalog: kitchen)
+    yumi.inventory.foods["lait"] = 1
+    yumi.inventory.foods["gateau"] = 1
+    return yumi
+}
+
+@Suite struct CompanionKitchenTests {
+    @Test func theKitchenCatalogIsClean() {
+        #expect(kitchen.problems() == [])
+    }
+
+    @Test func aRecipeMatchesWhateverTheOrderButNotTheCount() {
+        #expect(kitchen.recipe(for: ["lait", "fraise"])?.id == "smoothie")
+        #expect(kitchen.recipe(for: ["fraise", "lait"])?.id == "smoothie")
+        #expect(kitchen.recipe(for: ["fraise", "gateau", "fraise"])?.id == "fraisier")
+        #expect(kitchen.recipe(for: ["fraise", "gateau"]) == nil)
+        #expect(kitchen.recipe(for: ["fraise", "lait", "lait"]) == nil)
+    }
+
+    @Test func aRecipeFoundTheFirstTimeJoinsTheBook() {
+        var yumi = cook()
+        var random = SeededGenerator(seed: 1)
+        let events = yumi.cook(["lait", "fraise"], now: at(1, 10), catalog: kitchen, random: &random)
+        #expect(events == [.recipeFound("smoothie"), .xp(20)])
+        #expect(Rewards.recipeXP == 20)
+        #expect(yumi.recipes == ["smoothie"])
+        #expect(yumi.inventory.foods["fraise"] == 2)
+        #expect(yumi.inventory.foods["lait"] == 0)
+        #expect(yumi.inventory.foods["smoothie"] == 1)
+        #expect(yumi.progress.xp == 20)
+        #expect(yumi.evolution.points.gourmand == 3)
+    }
+
+    @Test func aKnownRecipeOnlyMakesTheDish() {
+        var yumi = cook()
+        var random = SeededGenerator(seed: 1)
+        _ = yumi.cook(["fraise", "lait"], now: at(1, 10), catalog: kitchen, random: &random)
+        yumi.inventory.foods["lait"] = 1
+        let events = yumi.cook(["fraise", "lait"], now: at(1, 11), catalog: kitchen, random: &random)
+        #expect(events == [.cooked("smoothie")])
+        #expect(yumi.inventory.foods["smoothie"] == 2)
+        #expect(yumi.inventory.foods["fraise"] == 1)
+        #expect(yumi.recipes == ["smoothie"])
+        #expect(yumi.progress.xp == 20)
+        #expect(yumi.evolution.points.gourmand == 3)
+    }
+
+    @Test func aDishCanBeNeededTwice() {
+        var yumi = cook()
+        var random = SeededGenerator(seed: 1)
+        let events = yumi.cook(["fraise", "gateau", "fraise"], now: at(1, 10), catalog: kitchen, random: &random)
+        #expect(events == [.recipeFound("fraisier"), .xp(20)])
+        #expect(yumi.inventory.foods["fraise"] == 1)
+        #expect(yumi.inventory.foods["gateau"] == 0)
+        #expect(yumi.inventory.foods["fraisier"] == 1)
+    }
+
+    @Test func missingPortionsUseNothing() {
+        var yumi = cook()
+        var random = SeededGenerator(seed: 1)
+        // One broccoli only, two needed
+        #expect(yumi.cook(["brocoli", "brocoli"], now: at(1, 10), catalog: kitchen, random: &random) == [.refused(.outOfStock)])
+        #expect(yumi.cook(["fraise", "pizza"], now: at(1, 10), catalog: kitchen, random: &random) == [.refused(.outOfStock)])
+        #expect(yumi.inventory.foods["brocoli"] == 1)
+        #expect(yumi.inventory.foods["fraise"] == 3)
+    }
+
+    @Test func aFailedDishLosesTheIngredients() {
+        var yumi = cook()
+        var random = SeededGenerator(seed: 1)
+        #expect(yumi.cook(["fraise", "brocoli"], now: at(1, 10), catalog: kitchen, random: &random) == [.cookingFailed])
+        #expect(yumi.inventory.foods["fraise"] == 2)
+        #expect(yumi.inventory.foods["brocoli"] == 0)
+        #expect(yumi.recipes == [])
+        #expect(yumi.progress.xp == 0)
+    }
+
+    @Test func thePotTakesTwoOrThreeIngredientsAndAnAwakeCook() {
+        var yumi = cook()
+        var random = SeededGenerator(seed: 1)
+        #expect(yumi.cook(["fraise"], now: at(1, 10), catalog: kitchen, random: &random) == [.refused(.unknown)])
+        #expect(yumi.cook(["fraise", "fraise", "lait", "gateau"], now: at(1, 10), catalog: kitchen, random: &random) == [.refused(.unknown)])
+        _ = yumi.goToSleep()
+        #expect(yumi.cook(["fraise", "lait"], now: at(1, 10), catalog: kitchen, random: &random) == [.refused(.asleep)])
+        #expect(yumi.inventory.foods["fraise"] == 3)
+        #expect(yumi.inventory.foods["lait"] == 1)
+    }
+
+    @Test func aDishOfTheKitchenIsNotSold() {
+        var yumi = cook()
+        #expect(yumi.buy(food: smoothie) == [.refused(.unknown)])
+        #expect(yumi.inventory.coins == 100)
+        #expect(yumi.buy(food: lait) == [.coins(-3)])
+    }
+
+    @Test func kitchenAndLookMistakesAreCaught() {
+        var broken = kitchen
+        broken.recipes += [Recipe(id: "seul", ingredients: ["fraise"], result: "smoothie"),
+                           Recipe(id: "mystere", ingredients: ["fraise", "licorne"], result: "lait"),
+                           Recipe(id: "fantome", ingredients: ["lait", "brocoli"], result: "fantome"),
+                           Recipe(id: "double", ingredients: ["lait", "fraise"], result: "fraisier")]
+        broken.wardrobe += [WardrobeItem(id: "vide", name: text("Vide", "Empty"), slot: .head, look: "", rarity: .common, price: 1),
+                            WardrobeItem(id: "gris", name: text("Gris", "Grey"), slot: .rim, look: "AAAAAA-BBBBBB", rarity: .common, price: 1),
+                            WardrobeItem(id: "vert", name: text("Vert", "Green"), slot: .rim, look: "00FF00-00FF0G-00AA00",
+                                         rarity: .common, price: 1)]
+        let problems = broken.problems()
+        #expect(problems.contains("recipe seul: needs 2 or 3 ingredients"))
+        #expect(problems.contains("recipe mystere: unknown ingredient licorne"))
+        #expect(problems.contains("recipe mystere: lait is sold, it should only be cooked"))
+        #expect(problems.contains("recipe fantome: unknown result fantome"))
+        #expect(problems.contains("recipe double: same ingredients as another recipe"))
+        #expect(problems.contains("item vide: look  is not a name"))
+        #expect(problems.contains("item gris: look AAAAAA-BBBBBB is not three hex colours"))
+        #expect(problems.contains("item vert: look 00FF00-00FF0G-00AA00 is not three hex colours"))
+        #expect(problems.count == 8)
+    }
+
+    @Test func rimColoursAreRead() {
+        #expect(Catalog.rimColors("3FE0FF-7B5CFF-FF4DD2") == [0x3FE0FF, 0x7B5CFF, 0xFF4DD2])
+        #expect(Catalog.rimColors("3FE0FF") == nil)
+    }
+
+    @Test func theKitchenReadsFromJSONWithItsDefaults() throws {
+        let json = """
+        {"foods":[{"id":"pomme","name":{"fr":"Pomme","en":"Apple"},"emoji":"🍎","flavor":"fruit","taste":"likes","feeds":12,"price":6},
+                  {"id":"compote","name":{"fr":"Compote","en":"Apple sauce"},"emoji":"🥣","flavor":"sweet","taste":"loves",
+                   "feeds":20,"price":12,"sold":false}],
+         "wardrobe":[{"id":"bonnet","name":{"fr":"Bonnet","en":"Beanie"},"slot":"head","look":"beanie","rarity":"common","price":10}],
+         "hugs":[],"games":[],"anecdotes":[],"rewards":[],
+         "starter":{"coins":50,"foods":{},"items":[]},
+         "recipes":[{"id":"compote","ingredients":["pomme","pomme"],"result":"compote"}]}
+        """
+        let read = try Catalog.load(from: Data(json.utf8))
+        #expect(read.food("pomme")?.sold == true)
+        #expect(read.food("compote")?.sold == false)
+        #expect(read.item("bonnet")?.look == "beanie")
+        #expect(read.recipe(for: ["pomme", "pomme"])?.result == "compote")
+        #expect(read.problems() == [])
+
+        let withoutRecipes = """
+        {"foods":[],"wardrobe":[],"hugs":[],"games":[],"anecdotes":[],"rewards":[],"starter":{"coins":0,"foods":{},"items":[]}}
+        """
+        #expect(try Catalog.load(from: Data(withoutRecipes.utf8)).recipes == [])
+    }
+
+    @Test func aYumiSavedBeforeTheKitchenStillOpens() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("yumi-companion-\(UUID().uuidString)")
+        let url = dir.appendingPathComponent("yumi.json")
+        let store = CompanionStore(url: url)
+        var yumi = cook()
+        var random = SeededGenerator(seed: 1)
+        _ = yumi.cook(["fraise", "lait"], now: at(1, 10), catalog: kitchen, random: &random)
+        try store.save(yumi)
+        #expect(try store.load()?.recipes == ["smoothie"])
+
+        // The file as the step 5 app wrote it: no recipes key
+        var object = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        #expect(object.removeValue(forKey: "recipes") != nil)
+        try JSONSerialization.data(withJSONObject: object).write(to: url)
+        let old = try #require(try store.load())
+        #expect(old.recipes == [])
+        #expect(old.inventory.foods["smoothie"] == 1)
+        #expect(old.lastUpdate == yumi.lastUpdate)
     }
 }
