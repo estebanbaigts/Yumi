@@ -7,7 +7,7 @@ struct PhoneHomeView: View {
     let phone: Phone
     @State private var drawer: PhoneDrawer?
     @State private var settings = false
-    @State private var reading: Anecdote?
+    @State private var talking = false
 
     private var game: PhoneCompanion { phone.companion }
     private var state: Companion { game.state }
@@ -37,9 +37,8 @@ struct PhoneHomeView: View {
                 .presentationBackground(PhoneTheme.ink)
         }
         .sheet(isPresented: $settings) { PhoneSettingsView(phone: phone) }
-        .sheet(item: $reading) { anecdote in
-            PhoneAnecdoteSheet(anecdote: anecdote, game: game)
-                .presentationDetents([.medium, .large])
+        .sheet(isPresented: $talking) {
+            PhoneAnecdoteView(game: game)
                 .presentationBackground(PhoneTheme.ink)
         }
     }
@@ -109,19 +108,23 @@ struct PhoneHomeView: View {
 
     // MARK: Bottom
 
+    /// Yesterday's quiz first when one waits, then today's anecdote.
     @ViewBuilder private var anecdoteCard: some View {
-        if let anecdote = state.anecdoteID.flatMap(game.catalog.anecdote) ?? game.catalog.anecdotes.first(where: { !state.readAnecdotes.contains($0.id) }) {
-            Button { reading = game.anecdoteOfTheDay() ?? anecdote } label: {
+        let quiz = game.pendingQuiz()
+        let today = state.anecdoteID.flatMap(game.catalog.anecdote) ?? game.catalog.anecdotes.first { !state.readAnecdotes.contains($0.id) }
+        if let shown = quiz ?? today {
+            Button { talking = true } label: {
                 HStack(spacing: u(10)) {
-                    Text(anecdote.emoji).font(.system(size: u(22)))
+                    Text(quiz == nil ? shown.emoji : "❓").font(.system(size: u(22)))
                         .frame(width: u(38), height: u(38))
                         .background(PhoneTheme.amber.opacity(0.18), in: RoundedRectangle(cornerRadius: u(10), style: .continuous))
                     VStack(alignment: .leading, spacing: u(2)) {
-                        Text(loc("Anecdote du jour")).phoneEyebrow(PhoneTheme.amber)
-                        Text(game.text(anecdote.title)).font(.system(size: u(13), weight: .semibold)).lineLimit(1)
+                        Text(quiz == nil ? loc("Anecdote du jour") : loc("Le quiz d'hier")).phoneEyebrow(PhoneTheme.amber)
+                        Text(quiz == nil ? game.text(shown.title) : game.text(shown.quiz.question))
+                            .font(.system(size: u(13), weight: .semibold)).lineLimit(1)
                     }
                     Spacer()
-                    Text(game.hasRead(anecdote) ? loc("Lue ✓") : loc("+\(Rewards.anecdoteXP) XP"))
+                    Text(badge(quiz: quiz, today: shown))
                         .font(.system(size: u(11), weight: .bold))
                         .padding(.horizontal, u(8)).frame(height: u(24))
                         .background(.white.opacity(0.1), in: Capsule())
@@ -130,6 +133,11 @@ struct PhoneHomeView: View {
             }
             .buttonStyle(.plain)
         }
+    }
+
+    private func badge(quiz: Anecdote?, today: Anecdote) -> String {
+        if quiz != nil { return loc("+\(Rewards.quizXP) XP") }
+        return game.hasRead(today) ? loc("Lue ✓") : loc("+\(Rewards.anecdoteXP) XP")
     }
 
     private var actions: some View {

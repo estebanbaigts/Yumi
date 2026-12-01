@@ -18954,6 +18954,316 @@
           }
         }
       }
+    },
+    "Avant l'anecdote du jour : le quiz d'hier !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before today's fun fact: yesterday's quiz!"
+          }
+        }
+      }
+    },
+    "Bravo, tu as bien retenu !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Well done, you remembered!"
+          }
+        }
+      }
+    },
+    "Eh non… C'était : %@.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nope… It was: %@."
+          }
+        }
+      }
+    },
+    "Pas grave, tu t'en souviendras maintenant.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Never mind, you'll remember it now."
+          }
+        }
+      }
+    },
+    "À l'anecdote d'aujourd'hui !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On to today's fun fact!"
+          }
+        }
+      }
+    },
+    "Tu as lu toutes mes anecdotes ! J'en prépare de nouvelles, promis.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've read all my fun facts! I'm preparing new ones, I promise."
+          }
+        }
+      }
+    },
+    "Tu l'as déjà lue aujourd'hui. Reviens demain pour la suivante !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've already read it today. Come back tomorrow for the next one!"
+          }
+        }
+      }
+    },
+    "Coucou ! J'ai une anecdote pour toi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hi! I've got a fun fact for you."
+          }
+        }
+      }
+    },
+    "Devine d'abord : %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guess first: %@"
+          }
+        }
+      }
+    },
+    "Exactement ! Bien joué.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exactly! Well done."
+          }
+        }
+      }
+    },
+    "Pas tout à fait… Écoute ça.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not quite… Listen to this."
+          }
+        }
+      }
+    },
+    "Trop fort !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So cool!"
+          }
+        }
+      }
+    },
+    "Hein que c'est fou ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crazy, right?"
+          }
+        }
+      }
+    },
+    "Je le savais déjà": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I already knew that"
+          }
+        }
+      }
+    },
+    "Pfff, tu sais tout, toi. Demain, je te colle.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pfff, you know everything. Tomorrow I'll stump you."
+          }
+        }
+      }
+    },
+    "Encore une !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another one!"
+          }
+        }
+      }
+    },
+    "Une par jour, c'est la règle ! Ça te laisse le temps de la raconter.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One a day, that's the rule! It gives you time to tell it to someone."
+          }
+        }
+      }
+    },
+    "Je te pose la question demain. Retiens bien !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I'll ask you about it tomorrow. Remember it well!"
+          }
+        }
+      }
+    },
+    "Je peux te prévenir chaque matin quand la nouvelle est prête ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can I let you know every morning when the new one is ready?"
+          }
+        }
+      }
+    },
+    "Oui, préviens-moi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes, let me know"
+          }
+        }
+      }
+    },
+    "Super, à demain matin !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Great, see you tomorrow morning!"
+          }
+        }
+      }
+    },
+    "D'accord. Tu pourras changer d'avis dans les réglages.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK. You can change your mind in the settings."
+          }
+        }
+      }
+    },
+    "Non merci": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No thanks"
+          }
+        }
+      }
+    },
+    "Pas de souci. Je t'attends ici.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No problem. I'll be waiting here."
+          }
+        }
+      }
+    },
+    "Le savais-tu ?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Did you know?"
+          }
+        }
+      }
+    },
+    "+%lld XP · +%lld pièces": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld XP · +%lld coins"
+          }
+        }
+      }
+    },
+    "Yumi écrit…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yumi is typing…"
+          }
+        }
+      }
+    },
+    "Tu as bien retenu !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You remembered!"
+          }
+        }
+      }
+    },
+    "Le quiz d'hier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yesterday's quiz"
+          }
+        }
+      }
+    },
+    "Ton anecdote du jour t'attend ! Viens voir ce que j'ai trouvé.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your fun fact of the day is waiting! Come and see what I found."
+          }
+        }
+      }
+    },
+    "Rappel de l'anecdote, chaque matin à 9 h": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fun fact reminder, every morning at 9"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

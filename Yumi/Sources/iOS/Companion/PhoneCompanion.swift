@@ -107,6 +107,19 @@ final class PhoneCompanion {
 
     func hasRead(_ anecdote: Anecdote) -> Bool { state.readAnecdotes.contains(anecdote.id) }
 
+    /// Yesterday's quiz, when one is waiting.
+    func pendingQuiz() -> Anecdote? { state.pendingQuiz(now: Date(), catalog: catalog) }
+
+    /// The answer to the quiz waiting. True when it is right.
+    func answerQuiz(_ choice: Int) -> Bool {
+        let right = pendingQuiz().map { $0.quiz.correct == choice } ?? false
+        act { $0.answerQuiz(choice, now: Date(), catalog: catalog) }
+        if right {
+            character?.react(pose: .celebrate, emote: .proud, mood: .happy, sound: "proud", line: loc("Tu as bien retenu !"))
+        }
+        return right
+    }
+
     private func act(_ action: (inout Companion) -> [CompanionEvent]) {
         let events = action(&state)
         handle(events, quiet: true)

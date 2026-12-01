@@ -83,12 +83,19 @@ struct PhoneSoonTab: View {
 struct PhoneSettingsView: View {
     @Bindable var phone: Phone
     @Environment(\.dismiss) private var dismiss
+    @State private var morning = PhoneMorningReminder.isOn == true
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
                     Toggle(loc("Sons"), isOn: $phone.soundOn)
+                    Toggle(loc("Rappel de l'anecdote, chaque matin à 9 h"), isOn: Binding(
+                        get: { morning },
+                        set: { on in
+                            morning = on
+                            if on { Task { morning = await PhoneMorningReminder.turnOn() } } else { PhoneMorningReminder.decline() }
+                        }))
                 }
                 Section {
                     Toggle(loc("Mes yeux suivent ton iPhone"), isOn: $phone.watchesOn)

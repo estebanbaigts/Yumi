@@ -73,6 +73,8 @@ final class Phone {
         companion = PhoneCompanion(studio: StudioMode.isOn, character: character)
         // The opening says hello (PhoneSplash): the screens do not greet a second time
         character.greetedAtLaunch()
+        // Planned again at each launch, in the language of the moment
+        PhoneMorningReminder.plan()
         #if DEBUG
         // `-YumiTab jeux` opens a tab at launch, to check it
         if let raw = UserDefaults.standard.string(forKey: "YumiTab"), let tab = PhoneTab(rawValue: raw) { self.tab = tab }

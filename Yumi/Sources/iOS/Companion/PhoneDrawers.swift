@@ -217,37 +217,3 @@ private struct PhoneCareDrawer: View {
         }
     }
 }
-
-// MARK: - Anecdote
-
-/// Today's anecdote, read in one go for now (step 4 turns it into a conversation).
-struct PhoneAnecdoteSheet: View {
-    let anecdote: Anecdote
-    let game: PhoneCompanion
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: u(12)) {
-                Text(anecdote.emoji).font(.system(size: u(40)))
-                Text(loc("Anecdote du jour")).phoneEyebrow(PhoneTheme.amber)
-                Text(game.text(anecdote.title)).font(.system(size: u(20), weight: .bold))
-                Text(game.text(anecdote.text)).font(.body).foregroundStyle(PhoneTheme.soft)
-                Text(loc("Je te pose une question dessus demain. Retiens bien !"))
-                    .font(.callout.weight(.semibold))
-                Button {
-                    game.read(anecdote)
-                    dismiss()
-                } label: {
-                    Text(game.hasRead(anecdote) ? loc("Déjà lue ✓") : loc("J'ai lu ! (+\(Rewards.anecdoteXP) XP)"))
-                        .font(.headline).foregroundStyle(.black)
-                        .frame(maxWidth: .infinity).frame(height: u(44))
-                        .background(PhoneTheme.amber, in: Capsule())
-                }
-                .buttonStyle(PhonePressStyle())
-                .disabled(game.hasRead(anecdote))
-            }
-            .padding(u(18))
-        }
-    }
-}
