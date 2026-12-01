@@ -1,0 +1,1050 @@
+<section class="shot" id="s-accueil">
+  <h2>1 · Accueil</h2>
+  <div class="phone"><div class="scr"><div class="island"></div>
+    <div class="status"><span>8:42</span><span>●●● ▮</span></div>
+    <div class="body">
+      <div class="hdr">
+        <span class="name">Yumi</span>
+        <span class="pills">
+          <button class="pill" id="accueil-coins" aria-label="Pièces">🪙 <span id="accueil-coinsn">1 240</span></button>
+          <button class="pill" id="accueil-streak" aria-label="Série de jours">🔥 12 jours</button>
+        </span>
+      </div>
+      <button class="lv" id="accueil-lv" aria-label="Niveau, évolution et récompenses">
+        <span class="lvb"><small>Niv.</small><b id="accueil-lvn">14</b></span>
+        <span class="lvm">
+          <span class="lvt"><b id="accueil-stg">Enfant</b><span id="accueil-xpt">340 / 500 XP</span></span>
+          <span class="bar"><span class="xpb" id="accueil-xpb" style="width:68%"></span></span>
+          <span class="lvs" id="accueil-lvs">Ado au niv. 25 · Gourmand 62 %</span>
+        </span>
+        <span class="chev" aria-hidden="true">›</span>
+      </button>
+      <div class="needs" id="accueil-needs"></div>
+      <div class="stage" id="accueil-stage">
+        <div class="sky" aria-hidden="true"><i>✦</i><i>·</i><i>✧</i><i>✦</i><i>·</i><i class="moon">🌙</i><i class="veil">🌟</i></div>
+        <div class="say" id="accueil-say" aria-live="polite"><span id="accueil-sayt">J'ai envie de sucré…</span><span class="tag" id="accueil-tag">+20 XP si tu trouves</span></div>
+        <div class="yhost" id="accueil-yumi" role="button" aria-label="Toucher Yumi"></div>
+        <div class="deco" id="accueil-deco">
+          <button class="meuble m-plante" data-m="plante" aria-label="Gérard, sa plante">🪴</button>
+          <button class="meuble m-lampe" data-m="lampe" aria-label="Lampe champignon" hidden>🍄</button>
+          <button class="meuble m-radio" data-m="radio" aria-label="Sa radio">📻</button>
+        </div>
+        <div class="spots" id="accueil-spots" hidden></div>
+        <div class="rainzone" id="accueil-rain"></div>
+        <div class="fx" id="accueil-fx"></div>
+      </div>
+      <button class="anec" id="accueil-anec">
+        <span class="em">🐙</span>
+        <span class="at"><small id="accueil-anl">Anecdote du jour</small><b>La pieuvre a trois cœurs</b></span>
+        <span class="xp" id="accueil-anx">+40 XP</span>
+      </button>
+      <div class="acts" id="accueil-acts">
+        <button class="act" data-a="manger"><span class="ic">🍽️</span><span class="al">Manger</span></button>
+        <button class="act" data-a="calin"><span class="ic">🤗</span><span class="al">Câlin</span></button>
+        <button class="act" data-a="jouer"><span class="ic">🎲</span><span class="al">Jouer</span></button>
+        <button class="act" data-a="soins"><span class="ic">🧴</span><span class="al">Soins</span></button>
+        <button class="act" data-a="dodo"><span class="ic">🌙</span><span class="al">Dodo</span></button>
+      </div>
+    </div>
+    <nav class="tabbar" data-tab="Yumi"></nav>
+
+    <div class="scrim" id="accueil-scrim"></div>
+    <div class="sheet" id="accueil-sheet" role="dialog" aria-modal="true" aria-labelledby="accueil-sh-t" aria-hidden="true">
+      <div class="grab"></div>
+      <div class="shh">
+        <button class="bk" id="accueil-back" aria-label="Retour" hidden>‹</button>
+        <div class="tt"><h3 id="accueil-sh-t"></h3><small id="accueil-sh-s"></small></div>
+        <button class="x" id="accueil-x" aria-label="Fermer">✕</button>
+      </div>
+      <div class="shb" id="accueil-shb">
+        <div class="pane" data-p="manger" hidden>
+          <div class="chips" id="accueil-chips"></div>
+          <p class="crave" id="accueil-crave">💭 Son envie du moment : quelque chose de sucré.</p>
+          <div class="grid3" id="accueil-foods"></div>
+          <p class="fine" id="accueil-footm"></p>
+        </div>
+        <div class="pane" data-p="calin" hidden>
+          <div class="grid3" id="accueil-hugs"></div>
+          <p class="fine">Chaque câlin rapporte +5 XP et lui remonte le moral. Les 17 autres arrivent en montant de niveau.</p>
+        </div>
+        <div class="pane" data-p="jouer" hidden>
+          <div class="cards" id="accueil-games"></div>
+          <p class="fine">Jouer le fatigue et lui creuse l'appétit : Sommeil −8, Faim −6, mais Humeur +12.</p>
+          <button class="card more" id="accueil-tojeux"><span class="em">🕹️</span><span class="gt"><b>Voir les 15 jeux</b><small id="accueil-gcount">6 débloqués · dans l'onglet Jeux</small></span><span class="chev" aria-hidden="true">›</span></button>
+        </div>
+        <div class="pane" data-p="pfc" hidden>
+          <div class="duel"><div class="slot" id="accueil-pfcslot"></div>
+            <div class="dr">
+              <div class="score"><span>Toi <b id="accueil-pme">0</b></span><span>–</span><span><b id="accueil-pyu">0</b> Yumi</span></div>
+              <div class="yh"><small>Yumi joue</small><span id="accueil-pyh">?</span></div>
+            </div>
+          </div>
+          <p class="msg2" id="accueil-pmsg"></p>
+          <div class="hands" id="accueil-hands">
+            <button class="hand" data-h="0"><span>✊</span>Pierre</button>
+            <button class="hand" data-h="1"><span>✋</span>Feuille</button>
+            <button class="hand" data-h="2"><span>✌️</span>Ciseaux</button>
+          </div>
+          <div class="pend" id="accueil-pend" hidden><button class="btn pri" id="accueil-pagain">Rejouer</button><button class="btn ghost" id="accueil-pstop">Terminer</button></div>
+        </div>
+        <div class="pane" data-p="quiz" hidden>
+          <div class="duel"><div class="slot" id="accueil-quizslot"></div><p class="qq" id="accueil-qq"></p></div>
+          <div class="opts" id="accueil-qopts"></div>
+          <p class="msg2" id="accueil-qmsg"></p>
+          <div class="pend" id="accueil-qend" hidden><button class="btn pri" id="accueil-qnext">Question suivante</button><button class="btn ghost" id="accueil-qstop">Terminer</button></div>
+        </div>
+        <div class="pane" data-p="soins" hidden>
+          <div class="grid3" id="accueil-care"></div>
+          <p class="fine">Une Propreté basse fait baisser la Santé petit à petit. Chaque soin rapporte +5 XP.</p>
+        </div>
+        <div class="pane" data-p="dodo" hidden>
+          <div class="cards" id="accueil-dodos"></div>
+          <p class="fine">Seulement trois façons de l'endormir, mais il a sa préférée. Pendant qu'il dort, sa Faim baisse un peu.</p>
+        </div>
+        <div class="pane" data-p="niveau" hidden><div id="accueil-lvbody"></div></div>
+        <div class="pane" data-p="anecdote" hidden>
+          <div class="ahd"><span class="em">🐙</span><span><b>La pieuvre a trois cœurs</b><small>Animaux · 1 min de lecture</small></span></div>
+          <p class="atx">Deux de ses cœurs envoient le sang vers les branchies, le troisième vers le reste du corps.</p>
+          <p class="atx">Et son sang est bleu : il transporte l'oxygène grâce au cuivre, là où le nôtre utilise le fer.</p>
+          <div class="ysay"><span class="ava" id="accueil-ava"></span><span class="yb">Trois cœurs ! Moi, j'en ai un seul, mais il est énorme.</span></div>
+          <button class="btn pri wide" id="accueil-learn">J'ai appris un truc · +40 XP</button>
+          <p class="fine">Demain, une question dessus : +30 XP si tu t'en souviens.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toasts" id="accueil-toasts" aria-live="polite"></div>
+
+    <div class="up" id="accueil-up" role="dialog" aria-modal="true" aria-labelledby="accueil-upn" hidden>
+      <div class="upk">Niveau</div>
+      <div class="upn" id="accueil-upn">15</div>
+      <div class="upy" id="accueil-upy"></div>
+      <div class="uprew"><span class="em" id="accueil-upe">🧶</span><span><small id="accueil-upt">Nouvelle tenue</small><b id="accueil-upr">Bonnet à pompon</b><span id="accueil-upnote"></span></span></div>
+      <p class="upnext" id="accueil-upnext"></p>
+      <div class="btns"><button class="btn pri" id="accueil-upok">Le mettre</button><button class="btn ghost" id="accueil-uplater">Plus tard</button></div>
+      <div class="upfx" id="accueil-upfx"></div>
+    </div>
+  </div></div>
+  <p class="cap">L'accueil, c'est la boucle de soin : cinq besoins qui jouent les uns sur les autres, une envie à deviner, et derrière chaque bouton une foule de choix (18 plats, 15 câlins, 6 soins, 3 dodos, 4 jeux) qui font réagir Yumi à chaque fois différemment. Tout rapporte de l'XP, et chaque niveau donne une récompense.</p>
+  <style>
+    #s-accueil [hidden] { display: none !important }
+    #s-accueil .body { padding: 0 14px 10px; gap: 8px }
+    #s-accueil .body > :not(.stage) { flex-shrink: 0 }
+    #s-accueil button { transition: transform .15s ease }
+    #s-accueil button:active:not(:disabled) { transform: scale(.96) }
+    #s-accueil .bar { display: block }
+    #s-accueil .hdr { padding: 2px 0 0 }
+    #s-accueil .pills { display: flex; gap: 6px }
+    #s-accueil .hdr .pill { min-height: 36px; white-space: nowrap; font-variant-numeric: tabular-nums }
+
+    /* Niveau */
+    #s-accueil .lv { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 58px; background: var(--card); border-radius: 18px; padding: 8px 10px 8px 8px; text-align: left }
+    #s-accueil .lvb { width: 42px; height: 42px; flex: none; border-radius: 13px; background: linear-gradient(135deg, var(--blue), var(--pink)); color: #0B0C12; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05 }
+    #s-accueil .lvb small { font-size: 11px; font-weight: 700 }
+    #s-accueil .lvb b { font: 800 18px var(--round) }
+    #s-accueil .lvm { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px }
+    #s-accueil .lvt { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 14px }
+    #s-accueil .lvt span, #s-accueil .lvs { font-size: 11.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums }
+    #s-accueil .lvs { overflow: hidden; text-overflow: ellipsis }
+    #s-accueil .xpb { background: linear-gradient(90deg, var(--blue), var(--pink)); transition: width .7s cubic-bezier(.3,1.1,.4,1) }
+    #s-accueil .chev { color: var(--muted); font-size: 22px; line-height: 1; flex: none }
+    #s-accueil .lv.hit .lvb { animation: accueil-bump .5s ease }
+
+    /* Besoins */
+    #s-accueil .needs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px }
+    #s-accueil .nd { position: relative; background: var(--card); border-radius: 14px; padding: 7px 4px 8px; min-height: 58px; display: flex; flex-direction: column; align-items: center; gap: 4px }
+    #s-accueil .nd .e { font-size: 15px; line-height: 1 }
+    #s-accueil .nd .l { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: -.15px; white-space: nowrap }
+    #s-accueil .nd .bar { width: 100%; height: 5px }
+    #s-accueil .nd .bar span { transition: width .5s ease }
+    #s-accueil .nd.low .l { color: var(--red) }
+    #s-accueil .nd.low .bar span { background: var(--red) !important; animation: accueil-blink 1.2s ease-in-out infinite }
+    #s-accueil .nd i { position: absolute; font-style: normal; display: none }
+    #s-accueil .nd .bang { top: -4px; right: -3px; width: 17px; height: 17px; border-radius: 9px; background: var(--red); color: #000; font: 800 11px/17px var(--round); text-align: center }
+    #s-accueil .nd .trend { top: 4px; right: 6px; font-size: 11px; font-weight: 800; color: var(--red) }
+    #s-accueil .nd.low .bang, #s-accueil .nd.down .trend { display: block }
+    #s-accueil .nd.low.down .trend { display: none }
+    #s-accueil .nd.hit { animation: accueil-hit .45s ease }
+
+    /* Scène */
+    #s-accueil .stage { flex: 1 0 206px; justify-content: flex-end; padding: 4px 0 2px }
+    #s-accueil .say { position: relative; z-index: 2; align-self: center; margin-bottom: 16px; background: #1F2129; color: var(--fg); border-radius: 18px; padding: 9px 14px; font-size: 14px; line-height: 1.38; max-width: 266px; text-align: center; transition: opacity .4s }
+    #s-accueil .say::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 14px; height: 14px; margin-left: -7px; background: #1F2129; border-radius: 3px; transform: rotate(45deg); z-index: -1 }
+    #s-accueil .say .tag { display: block; width: fit-content; margin: 6px auto 0; background: rgba(255,181,71,.16); color: var(--amber); font-size: 11px; font-weight: 700; border-radius: 99px; padding: 3px 9px }
+    #s-accueil .yhost { position: relative; z-index: 1; cursor: pointer; transition: opacity .35s ease, transform .35s ease }
+    #s-accueil .yhost.hid { opacity: 0; transform: scale(.4) translateY(30px); pointer-events: none }
+    #s-accueil .fx, #s-accueil .rainzone { position: absolute; inset: 0; pointer-events: none }
+    #s-accueil .rainzone { overflow: hidden; z-index: 3 }
+    #s-accueil .fx { z-index: 4 }
+    #s-accueil .fx span, #s-accueil .upfx span { position: absolute; font-size: 18px; line-height: 1 }
+    #s-accueil .fx .bite { font-size: 28px }
+    #s-accueil .drop { position: absolute; top: 0; width: 44px; height: 44px; font-size: 28px; line-height: 44px; text-align: center; pointer-events: auto }
+    #s-accueil .spots { position: absolute; left: 0; right: 0; bottom: 22px; display: flex; justify-content: space-around; z-index: 3 }
+    #s-accueil .spot { width: 70px; height: 70px; border-radius: 22px; background: var(--card-hi); font-size: 36px; display: grid; place-items: center }
+    #s-accueil .spot:disabled { opacity: .3 }
+    #s-accueil .sky { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .8s }
+    #s-accueil .stage.nuit .sky { opacity: 1 }
+    #s-accueil .sky i { position: absolute; font-style: normal; color: #9BB8FF; font-size: 13px; animation: accueil-blink 2.6s ease-in-out infinite }
+    #s-accueil .sky i:nth-child(1) { left: 8%; top: 38% } #s-accueil .sky i:nth-child(2) { left: 22%; top: 62%; animation-delay: .6s }
+    #s-accueil .sky i:nth-child(3) { right: 12%; top: 44%; animation-delay: 1.2s } #s-accueil .sky i:nth-child(4) { right: 26%; top: 70%; animation-delay: .3s }
+    #s-accueil .sky i:nth-child(5) { left: 16%; top: 20%; animation-delay: 1.8s }
+    #s-accueil .sky .moon { left: 4%; top: 4%; font-size: 22px; animation: none }
+    #s-accueil .sky .veil { display: none; right: 40px; top: auto; bottom: 12px; font-size: 22px; animation-duration: 3.4s }
+    #s-accueil .stage.veil .sky .veil { display: block }
+    #s-accueil .stage.nuit .say { opacity: .75 }
+
+    /* Son coin : des meubles qui viennent des récompenses de niveau */
+    #s-accueil .deco { position: absolute; left: 0; right: 0; bottom: 4px; height: 0; z-index: 2 }
+    #s-accueil .meuble { position: absolute; bottom: 0; width: 40px; height: 40px; border-radius: 13px; font-size: 24px; line-height: 40px; text-align: center; transition: opacity .6s, transform .15s ease }
+    #s-accueil .m-plante { left: 0 } #s-accueil .m-lampe { left: 36px } #s-accueil .m-radio { right: 0 }
+    #s-accueil .meuble.hit { animation: accueil-wiggle .5s ease }
+    #s-accueil .meuble.fresh { animation: accueil-drop .7s cubic-bezier(.3,1.5,.5,1) }
+    #s-accueil .stage.nuit .meuble { opacity: .5 }
+    #s-accueil .stage.hunt .deco { visibility: hidden }
+
+    /* Anecdote + actions */
+    #s-accueil .anec { display: flex; align-items: center; gap: 11px; width: 100%; min-height: 54px; background: linear-gradient(120deg, rgba(91,140,255,.2), rgba(245,138,217,.15)); border-radius: 18px; padding: 8px 10px 8px 8px; text-align: left }
+    #s-accueil .anec .em { width: 38px; height: 38px; flex: none; border-radius: 12px; background: rgba(0,0,0,.35); display: grid; place-items: center; font-size: 20px }
+    #s-accueil .anec .at { flex: 1; min-width: 0 }
+    #s-accueil .anec small { display: block; font-size: 11px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px }
+    #s-accueil .anec b { font-size: 13.5px }
+    #s-accueil .anec .xp { flex: none; font-size: 11.5px; font-weight: 700; background: rgba(0,0,0,.4); padding: 5px 9px; border-radius: 99px; white-space: nowrap }
+    #s-accueil .anec.done small { color: var(--green) }
+    #s-accueil .acts { grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 0 }
+    #s-accueil .act { min-height: 58px; padding: 10px 0 8px }
+
+    /* Feuille du bas */
+    #s-accueil .scrim { position: absolute; inset: 0; z-index: 20; background: rgba(0,0,0,.6); opacity: 0; pointer-events: none; transition: opacity .25s }
+    #s-accueil .scrim.on { opacity: 1; pointer-events: auto }
+    #s-accueil .sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 72%; z-index: 21; display: flex; flex-direction: column; background: #15171F; border-radius: 28px 28px 0 0; border-top: 1px solid rgba(255,255,255,.08); transform: translateY(104%); visibility: hidden; transition: transform .34s cubic-bezier(.2,.9,.25,1), visibility 0s linear .34s }
+    #s-accueil .sheet.on { transform: none; visibility: visible; transition: transform .34s cubic-bezier(.2,.9,.25,1) }
+    #s-accueil .grab { width: 38px; height: 5px; border-radius: 9px; background: rgba(255,255,255,.18); margin: 8px auto 2px; flex: none }
+    #s-accueil .shh { display: flex; align-items: center; gap: 8px; padding: 4px 12px 10px 18px; flex: none }
+    #s-accueil .shh .tt { flex: 1; min-width: 0 }
+    #s-accueil .shh h3 { margin: 0; font: 800 19px/1.2 var(--round) }
+    #s-accueil .shh small { font-size: 12px; color: var(--muted) }
+    #s-accueil .x, #s-accueil .bk { width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: 15px }
+    #s-accueil .bk { font-size: 24px; line-height: 1; margin-left: -8px; padding-bottom: 3px }
+    #s-accueil .shb { flex: 1; overflow-y: auto; padding: 0 14px 28px; scrollbar-width: none }
+    #s-accueil .shb::-webkit-scrollbar { display: none }
+    #s-accueil .fine { font-size: 11.5px; line-height: 1.45; color: var(--muted); margin: 12px 2px 0 }
+    #s-accueil .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px 10px }
+    #s-accueil .chips::-webkit-scrollbar { display: none }
+    #s-accueil .chip { flex: none; min-height: 36px; padding: 0 13px; border-radius: 99px; background: var(--card); font-size: 12.5px; font-weight: 600; color: var(--muted) }
+    #s-accueil .chip.on { background: var(--fg); color: #0B0C12 }
+    #s-accueil .crave { margin: 0 0 10px; font-size: 12px; color: var(--amber); background: rgba(255,181,71,.1); border-radius: 12px; padding: 7px 10px }
+    #s-accueil .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px }
+    #s-accueil .tile { position: relative; background: var(--card); border-radius: 16px; padding: 12px 5px 9px; min-height: 92px; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center }
+    #s-accueil .tile .te { font-size: 28px; line-height: 1.15 }
+    #s-accueil .tile b { font-size: 12.5px; line-height: 1.2 }
+    #s-accueil .tile .ts { font-size: 11px; font-weight: 600; line-height: 1.25 }
+    #s-accueil .tile .qty { position: absolute; top: 6px; right: 8px; font-size: 11px; font-weight: 700; color: var(--muted) }
+    #s-accueil .tile .qty.buy { color: var(--amber); background: rgba(255,181,71,.13); border-radius: 99px; padding: 1px 6px; top: 5px; right: 5px }
+    #s-accueil .tile .fav { position: absolute; top: 5px; left: 7px; font-size: 11px }
+    #s-accueil .tile .ef { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums }
+    #s-accueil .tile.empty .te, #s-accueil .tile.lock .te { opacity: .35; filter: grayscale(1) }
+    #s-accueil .tile.lock b { color: var(--muted) }
+    #s-accueil .tile.new { outline: 1.5px solid var(--amber); outline-offset: -1.5px }
+    #s-accueil .t-adore { color: var(--pink) } #s-accueil .t-aime { color: var(--green) }
+    #s-accueil .t-deteste { color: var(--red) } #s-accueil .t-new { color: var(--muted) }
+    #s-accueil button.card { width: 100%; text-align: left; min-height: 58px }
+    #s-accueil .card .gt { flex: 1; min-width: 0 }
+    #s-accueil .card small { display: block; line-height: 1.35 }
+    #s-accueil .card .em { background: var(--card-hi); font-size: 20px }
+    #s-accueil .xpc { flex: none; font-size: 11px; font-weight: 700; color: var(--amber); background: rgba(255,181,71,.13); border-radius: 99px; padding: 4px 8px; white-space: nowrap }
+    #s-accueil .more { margin-top: 10px; background: var(--card-hi) }
+
+    /* Petits jeux dans la feuille */
+    #s-accueil .duel { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 20px; padding: 10px 14px 8px 10px }
+    #s-accueil .slot { width: 78px; flex: none; display: grid; place-items: center }
+    #s-accueil .dr { flex: 1; display: flex; flex-direction: column; gap: 6px; align-items: center }
+    #s-accueil .score { display: flex; gap: 10px; align-items: baseline; font-size: 13px; color: var(--muted) }
+    #s-accueil .score b { font: 800 24px var(--round); color: var(--fg); font-variant-numeric: tabular-nums }
+    #s-accueil .yh { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted) }
+    #s-accueil .yh span { font-size: 30px; line-height: 1; color: var(--fg); min-width: 36px; text-align: center; display: inline-block }
+    #s-accueil .msg2 { text-align: center; font-size: 13.5px; line-height: 1.4; margin: 12px 4px; min-height: 38px }
+    #s-accueil .hands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+    #s-accueil .hand { background: var(--card); border-radius: 18px; padding: 10px 0 9px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600 }
+    #s-accueil .hand span { font-size: 30px; line-height: 1 }
+    #s-accueil .hand:disabled { color: var(--muted) }
+    #s-accueil .pend { display: flex; gap: 8px; margin-top: 12px }
+    #s-accueil .btn { flex: 1; min-height: 44px; border-radius: 99px; font-size: 14px; font-weight: 700; padding: 0 14px }
+    #s-accueil .btn.pri { background: var(--fg); color: #0B0C12 }
+    #s-accueil .btn.ghost { background: var(--card-hi) }
+    #s-accueil .btn.wide { width: 100%; margin-top: 14px }
+    #s-accueil .btn:disabled { background: var(--card); color: var(--muted) }
+    #s-accueil .qq { flex: 1; margin: 0; font: 700 14px/1.4 var(--round) }
+    #s-accueil .opts { display: flex; flex-direction: column; gap: 7px; margin-top: 12px }
+    #s-accueil .opt { min-height: 44px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,.16); padding: 9px 14px; text-align: left; font-size: 13.5px; font-weight: 600 }
+    #s-accueil .opt.good { border-color: var(--green); background: rgba(61,220,151,.14) }
+    #s-accueil .opt.bad { border-color: var(--red); background: rgba(255,93,108,.12) }
+
+    /* Anecdote et niveaux */
+    #s-accueil .ahd { display: flex; gap: 12px; align-items: center }
+    #s-accueil .ahd .em { width: 46px; height: 46px; border-radius: 14px; background: rgba(255,181,71,.16); display: grid; place-items: center; font-size: 24px; flex: none }
+    #s-accueil .ahd b { display: block; font: 800 16px var(--round) }
+    #s-accueil .ahd small { font-size: 12px; color: var(--muted) }
+    #s-accueil .atx { font-size: 14px; line-height: 1.5; margin: 12px 2px 0 }
+    #s-accueil .ysay { display: flex; gap: 8px; align-items: flex-end; margin-top: 14px }
+    #s-accueil .ysay .ava { flex: none }
+    #s-accueil .yb { background: var(--card-hi); border-radius: 16px 16px 16px 6px; padding: 9px 12px; font-size: 13.5px; line-height: 1.4 }
+    #s-accueil .lvcard { background: var(--card); border-radius: 18px; padding: 12px 14px }
+    #s-accueil .lvcard .lvt { margin-bottom: 8px }
+    #s-accueil .lvcard small { display: block; margin-top: 7px; font-size: 12px; color: var(--muted) }
+    #s-accueil .branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px }
+    #s-accueil .br { background: var(--card); border-radius: 16px; padding: 12px 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 5px; border: 1.5px solid transparent }
+    #s-accueil .br.lead { border-color: rgba(255,181,71,.55) }
+    #s-accueil .br .yumi { margin-bottom: 2px }
+    #s-accueil .br b { font-size: 12.5px }
+    #s-accueil .br .bar { width: 100%; height: 5px }
+    #s-accueil .br small { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums }
+    #s-accueil .xps { display: flex; flex-wrap: wrap; gap: 6px }
+    #s-accueil .xpk { background: var(--card); border-radius: 99px; padding: 6px 10px; font-size: 12px; font-weight: 600 }
+    #s-accueil .xpk b { color: var(--amber) }
+    #s-accueil .rws { display: flex; flex-direction: column; gap: 6px }
+    #s-accueil .rw { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 14px; padding: 7px 10px 7px 7px }
+    #s-accueil .rn { width: 38px; height: 38px; flex: none; border-radius: 11px; background: var(--card-hi); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05 }
+    #s-accueil .rn small { font-size: 11px; color: var(--muted) } #s-accueil .rn b { font: 800 14px var(--round) }
+    #s-accueil .re { font-size: 22px; flex: none }
+    #s-accueil .rw .rt { flex: 1; min-width: 0 }
+    #s-accueil .rw .rt b { display: block; font-size: 13px }
+    #s-accueil .rw .rt small { font-size: 11.5px; color: var(--muted) }
+    #s-accueil .rw.evo { background: linear-gradient(120deg, rgba(91,140,255,.2), rgba(245,138,217,.16)) }
+    #s-accueil .rw.evo .rt small { color: var(--fg) }
+
+    /* Toasts et montée de niveau */
+    #s-accueil .toasts { position: absolute; top: 48px; left: 0; right: 0; z-index: 35; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none }
+    #s-accueil .toast { background: #23263A; border: 1px solid rgba(255,255,255,.12); border-radius: 99px; padding: 7px 14px; font-size: 12.5px; font-weight: 600; display: flex; gap: 8px; align-items: center; white-space: nowrap; max-width: 300px; box-shadow: 0 8px 24px rgba(0,0,0,.5) }
+    #s-accueil .toast b { color: var(--amber); font: 800 14px var(--round) }
+    #s-accueil .toast span { overflow: hidden; text-overflow: ellipsis }
+    #s-accueil .up { position: absolute; inset: 0; z-index: 40; background: rgba(5,6,12,.93); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 30px 20px; text-align: center }
+    #s-accueil .upk { font-size: 12px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: .12em }
+    #s-accueil .upn { font: 800 60px/1 var(--round) }
+    #s-accueil .upy { margin: 26px 0 4px }
+    #s-accueil .uprew { display: flex; align-items: center; gap: 12px; width: 100%; background: var(--card); border-radius: 20px; padding: 12px 14px; text-align: left }
+    #s-accueil .uprew .em { width: 48px; height: 48px; flex: none; border-radius: 14px; background: var(--card-hi); display: grid; place-items: center; font-size: 26px }
+    #s-accueil .uprew small { display: block; font-size: 11px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: .05em }
+    #s-accueil .uprew b { display: block; font: 800 16px var(--round); margin: 2px 0 }
+    #s-accueil .uprew span span { font-size: 12px; color: var(--muted) }
+    #s-accueil .upnext { margin: 4px 0 6px; font-size: 12px; color: var(--muted) }
+    #s-accueil .up .btns { display: flex; flex-direction: column; gap: 8px; width: 100% }
+    #s-accueil .up .btns .btn { flex: none }
+    #s-accueil .upfx { position: absolute; inset: 0; pointer-events: none }
+    #s-accueil .tab.ping { animation: accueil-ping .5s ease 3 }
+
+    @keyframes accueil-blink { 50% { opacity: .45 } }
+    @keyframes accueil-hit { 40% { transform: scale(1.08) } }
+    @keyframes accueil-bump { 40% { transform: scale(1.15) rotate(-6deg) } }
+    @keyframes accueil-ping { 50% { transform: translateY(-5px) scale(1.12); color: var(--fg) } }
+    @keyframes accueil-wiggle { 25% { transform: rotate(-12deg) scale(1.1) } 60% { transform: rotate(9deg) } }
+    @keyframes accueil-drop { from { transform: translateY(-60px) scale(.5); opacity: 0 } }
+  </style>
+  <script>(() => {
+    const S = document.getElementById('s-accueil');
+    const q = (id) => document.getElementById('accueil-' + id);
+    const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+    const nb = (t) => String(t).replace(/ ([!?:;%»])/g, '\u00A0$1').replace(/« /g, '«\u00A0');
+    const fmt = (n) => n.toLocaleString('fr-FR');
+    const clamp = (v) => Math.max(0, Math.min(100, Math.round(v)));
+    const T = {}, later = (k, ms, fn) => { clearTimeout(T[k]); T[k] = setTimeout(fn, ms) };
+    const xpMax = (n) => 500 + (n - 14) * 20;
+    const SHAKE = [{ transform: 'translateX(0)' }, { transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'translateX(-3px)' }, { transform: 'none' }];
+
+    /* Le monde (mêmes chiffres que les autres écrans) */
+    const st = {
+      lv: WORLD.niveau, xp: WORLD.xp, coins: WORLD.pieces, serie: WORLD.serie,
+      need: { faim: 48, sommeil: 64, proprete: 26, humeur: 78, sante: 86 },
+      tasted: 54, facts: 47, read: false, wardrobe: 37, hugsOn: 11, games: 6,
+      branch: { gourmand: 62, sportif: 23, savant: 15 }, evolved: null,
+      req: 0, reqOn: true, asleep: false, busy: null, last: Date.now(), poke: 0, idle: 0, quiz: 0, filter: 'tout',
+      hat: null, bandage: false, hair: 0, stock: { pansement: 3, medicament: 1 },
+    };
+
+    /* Accessoires dessinés en code, dans le repère 100 × 84 de Yumi. {G} = son dégradé. */
+    const ACC = {
+      bonnet: '<path d="M27 16C27 2 37-5 50-5s23 7 23 21Z" fill="#E8506A"/><path d="M33 4q17-5 34 0M29 10q21-6 42 0" fill="none" stroke="#FF93A3" stroke-width="2" stroke-linecap="round"/><rect x="23" y="12" width="54" height="8" rx="4" fill="#C63A55"/><path d="M29 14.2v3.6M35 14.2v3.6M41 14.2v3.6M47 14.2v3.6M53 14.2v3.6M59 14.2v3.6M65 14.2v3.6M71 14.2v3.6" stroke="#E8607A" stroke-width="1.8" stroke-linecap="round"/><circle cx="50" cy="-8" r="6" fill="#FFE1E6"/>',
+      meche: '<path d="M50 9c-1-6 2-10 8-11M50 9c-2-5-6-7-11-6M50 9c0-4 2-7 6-8" fill="none" stroke="{G}" stroke-width="2.6" stroke-linecap="round"/>',
+      noeud: '<g transform="translate(65 11) rotate(18)"><path d="M0 0-10-6.5V6.5ZM0 0 10-6.5V6.5Z" fill="#F58AD9"/><circle r="3.2" fill="#FFC6EE"/></g>',
+      pousse: '<path d="M50 9V1" stroke="#3DDC97" stroke-width="2.2" stroke-linecap="round"/><path d="M50 3C45-3 38-2 37 2c5 3 9 3 13 1Z" fill="#3DDC97"/><path d="M50 2c4-6 10-7 13-3-4 4-9 4-13 3Z" fill="#8BF0C2"/>',
+      mousse: '<g fill="#F2F5FF"><circle cx="33" cy="14" r="7"/><circle cx="45" cy="8" r="9"/><circle cx="58" cy="8" r="8.5"/><circle cx="69" cy="15" r="6.5"/><circle cx="52" cy="-1" r="5.5"/></g><g fill="none" stroke="#BFD4FF" stroke-width="1.2"><circle cx="80" cy="3" r="3"/><circle cx="22" cy="5" r="2.4"/><circle cx="88" cy="-6" r="2"/></g>',
+      sale: '<g fill="#8A7660" opacity=".7"><ellipse cx="24" cy="61" rx="4.4" ry="2.6" transform="rotate(-20 24 61)"/><ellipse cx="74" cy="65" rx="3.6" ry="2.2"/><circle cx="67" cy="24" r="2.1"/><circle cx="30" cy="68" r="1.4"/><circle cx="81" cy="57" r="1.2"/></g>',
+      pansement: '<g transform="rotate(-24 76 60)"><rect x="67" y="57" width="18" height="6.5" rx="3.2" fill="#F2C69B"/><rect x="73.5" y="57" width="5" height="6.5" fill="#E2A979"/></g>',
+    };
+    function wear(el, slot, key) {
+      const host = el.querySelector(slot === 'face' || slot === 'dirt' ? '.props' : '.tops');
+      host.querySelectorAll(':scope > .acc-' + slot).forEach(n => n.remove());
+      if (!key) return;
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'evo-x acc-' + slot);
+      g.innerHTML = ACC[key].replaceAll('{G}', `url(#${el.querySelector('linearGradient').id})`);
+      host.prepend(g);
+    }
+
+    /* Les Yumi de l'écran */
+    let Y = liveEvo(q('yumi'), 'enfant', { size: 160, mood: 'curieux' });
+    const miniHost = document.createElement('div');
+    const M = liveEvo(miniHost, 'enfant', { size: 74, mood: 'curieux' });
+    let UY = liveEvo(q('upy'), 'enfant', { size: 132, mood: 'heureux' });
+    q('ava').innerHTML = evo('enfant', { size: 34, mood: 'heureux' });
+
+    /* Bulle, réactions, particules, toasts */
+    const REQ = [
+      { k: 'sucre', txt: "J'ai envie de sucré…" },
+      { k: 'gratter', txt: "Ma tête me gratte… Tu m'aides ?" },
+      { k: 'bain', txt: 'Je colle un peu. Tu vois où je veux en venir ?' },
+      { k: 'jeu', txt: "Je m'ennuie… On joue à un truc ?" },
+      { k: 'dodo', txt: 'Je ferais bien une petite sieste…' },
+    ];
+    const CONTENT = ['Trop bien, ce matin.', 'Je suis bien, là. Reste un peu.', 'Merci, tu gères.'];
+    function bubble(text, withTag) {
+      q('sayt').textContent = nb(text); q('tag').hidden = !withTag;
+      q('say').animate([{ transform: 'scale(.92)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+    }
+    function showRequest() {
+      if (st.busy) return;
+      if (st.asleep) return bubble('Zzz…', false);
+      if (st.reqOn) bubble(REQ[st.req].txt, true); else bubble(pick(CONTENT), false);
+    }
+    function say(text, ms = 3600) { bubble(text, false); later('say', ms, showRequest) }
+    const baseMood = () => Math.min(...Object.values(st.need)) < 15 ? 'inquiet' : st.reqOn ? 'curieux' : 'heureux';
+    function rest() {
+      if (st.asleep || st.busy === 'cache') return;
+      if (Y.dataset.scene) Y._blob.setScene(null);
+      setMood(Y, baseMood(), 'calm');
+    }
+    function react(r, ms = 2600) {
+      if (st.asleep) return;
+      if (r.scene) { Y._blob.setScene(r.scene); if (r.mood) setMood(Y, r.mood, r.rim || SCENES[r.scene].rim) }
+      else { if (Y.dataset.scene) Y._blob.setScene(null); setMood(Y, r.mood || 'heureux', r.rim || 'calm') }
+      if (r.pose) playPose(Y, r.pose);
+      if (r.fx) burst(r.fx, r.n || 5);
+      if (r.line) say(r.line, Math.max(ms + 900, 3600));
+      later('react', ms + (r.scene ? 1000 : 0), rest);
+    }
+    function burst(chars, n = 5, host = q('fx'), target = Y) {
+      const hr = host.getBoundingClientRect(), yr = target.getBoundingClientRect();
+      if (!yr.width) return;
+      const cx = yr.left - hr.left + yr.width / 2, cy = yr.top - hr.top + yr.height * .3;
+      for (let i = 0; i < n; i++) {
+        const s = document.createElement('span'); s.textContent = chars[i % chars.length];
+        s.style.left = (cx + rnd(-40, 40)) + 'px'; s.style.top = (cy + rnd(-10, 20)) + 'px'; host.append(s);
+        const dx = rnd(-26, 26), dy = -rnd(50, 90);
+        s.animate([{ opacity: 0, transform: 'translate(-50%, 0) scale(.5)' }, { opacity: 1, offset: .2 }, { opacity: 0, transform: `translate(calc(-50% + ${dx}px), ${dy}px) scale(1.1)` }],
+          { duration: rnd(1000, 1400), delay: i * 70, easing: 'ease-out', fill: 'backwards' }).onfinish = () => s.remove();
+      }
+    }
+    function fly(em, cb) {
+      const fx = q('fx'), s = document.createElement('span'); s.className = 'bite'; s.textContent = em; fx.append(s);
+      const fr = fx.getBoundingClientRect(), yr = Y.getBoundingClientRect();
+      const tx = yr.left - fr.left + yr.width / 2 - 14, ty = yr.top - fr.top + yr.height * .52 - 14;
+      s.style.left = tx + 'px'; s.style.top = ty + 'px';
+      setMood(Y, 'surpris', Y._rim || 'calm', true);
+      s.animate([{ transform: `translateY(${fr.height - ty}px) scale(1.2)`, opacity: 0 }, { opacity: 1, offset: .2 }, { transform: 'translateY(-34px) scale(1.15)', offset: .62 }, { transform: 'translateY(0) scale(.2)', opacity: .3 }],
+        { duration: 680, easing: 'ease-in-out' }).onfinish = () => { s.remove(); cb() };
+    }
+    function toast(big, small) {
+      const box = q('toasts'), t = document.createElement('div'); t.className = 'toast';
+      if (big) { const b = document.createElement('b'); b.textContent = big; t.append(b) }
+      if (small) { const s = document.createElement('span'); s.textContent = nb(small); t.append(s) }
+      box.append(t); while (box.children.length > 3) box.firstChild.remove();
+      t.animate([{ opacity: 0, transform: 'translateY(-10px) scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+      setTimeout(() => { t.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 300, fill: 'forwards' }).onfinish = () => t.remove() }, 2000);
+    }
+
+    /* Besoins : ils baissent avec le temps et jouent les uns sur les autres */
+    const NEEDS = [
+      { k: 'faim', n: 'Faim', em: '🍙', col: 'var(--amber)' },
+      { k: 'sommeil', n: 'Sommeil', em: '💤', col: 'var(--blue)' },
+      { k: 'proprete', n: 'Propreté', em: '🫧', col: 'var(--green)' },
+      { k: 'humeur', n: 'Humeur', em: '💗', col: 'var(--pink)' },
+      { k: 'sante', n: 'Santé', em: '🩺', col: 'var(--violet)' },
+    ];
+    q('needs').innerHTML = NEEDS.map(n => `<button class="nd" data-k="${n.k}"><span class="e" aria-hidden="true">${n.em}</span><span class="l">${n.n}</span><span class="bar"><span style="background:${n.col}"></span></span><i class="bang" aria-hidden="true">!</i><i class="trend" aria-hidden="true">↘</i></button>`).join('');
+    const nd = (k) => q('needs').querySelector(`[data-k="${k}"]`);
+    function renderNeeds() {
+      for (const n of NEEDS) {
+        const el = nd(n.k), v = st.need[n.k];
+        el.querySelector('.bar span').style.width = Math.max(4, v) + '%';
+        el.classList.toggle('low', v < 30); el.setAttribute('aria-label', nb(`${n.n} ${v} %`));
+      }
+      nd('sante').classList.toggle('down', st.need.proprete < 30);
+      const dirty = st.need.proprete < 30;
+      if (dirty !== st.dirty) { st.dirty = dirty; wear(Y, 'dirt', dirty ? 'sale' : null) }
+    }
+    function need(k, d, flash = true) {
+      if (!d) return; st.need[k] = clamp(st.need[k] + d);
+      if (flash) { const el = nd(k); el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit') }
+    }
+    const NEED_SAY = {
+      faim: v => v < 30 ? "J'ai faim… genre, vraiment faim." : v < 70 ? `Faim : ${v} %. Mon ventre fait des bruits de baleine.` : `Faim : ${v} %. Je suis calé, merci.`,
+      sommeil: v => v < 30 ? 'Je dors debout… enfin, je dors en flaque.' : v < 70 ? `Sommeil : ${v} %. Ça tient encore… je crois.` : `Sommeil : ${v} %. En pleine forme !`,
+      proprete: v => v < 30 ? `Propreté : ${v} %. Je colle un peu… Un bain ?` : v < 70 ? `Propreté : ${v} %. Je brille à moitié.` : `Propreté : ${v} %. Je brille comme un sou neuf.`,
+      humeur: v => v < 30 ? `Humeur : ${v} %. Bof, bof, bof.` : v < 70 ? `Humeur : ${v} %. Ça va. Un câlin, peut-être ?` : `Humeur : ${v} %. Je suis de super bonne humeur !`,
+      sante: v => st.need.proprete < 30 ? `Santé : ${v} %. Elle baisse un peu : je suis trop sale.` : `Santé : ${v} %. Solide comme un roc. Mou, mais solide.`,
+    };
+    q('needs').onclick = (e) => {
+      const b = e.target.closest('.nd'); if (!b || st.busy) return;
+      const k = b.dataset.k, v = st.need[k];
+      if (st.asleep) return toast('', `${NEEDS.find(n => n.k === k).n} : ${v} %. Il dort, chut.`);
+      react({ mood: v < 30 ? 'inquiet' : 'heureux', rim: v < 30 ? 'warn' : 'calm', pose: 'pop', line: NEED_SAY[k](v) });
+      if ((k === 'proprete' || k === 'sante') && st.need.proprete < 30) toast('', 'Propreté basse : la Santé baisse plus vite.');
+    };
+    setInterval(() => {
+      if (st.busy === 'up') return;
+      if (!st.asleep) { need('faim', -1, false); need('sommeil', -1, false) }
+      need('proprete', -1, false);
+      if (st.need.proprete < 30) need('sante', -1, false);
+      if (st.need.faim < 30 || st.need.sommeil < 30) need('humeur', -1, false);
+      renderNeeds();
+    }, 9000);
+
+    /* Niveau, XP, penchant d'évolution */
+    const BR = [{ k: 'gourmand', col: 'var(--amber)' }, { k: 'sportif', col: 'var(--green)' }, { k: 'savant', col: 'var(--violet)' }];
+    function pcts() {
+      const raw = BR.map(b => st.branch[b.k]), fl = raw.map(Math.floor);
+      let left = 100 - fl.reduce((a, b) => a + b, 0);
+      raw.map((r, i) => [r - fl[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { fl[i]++; left-- } });
+      return Object.fromEntries(BR.map((b, i) => [b.k, fl[i]]));
+    }
+    const lead = () => { const p = pcts(); return BR.map(b => b.k).sort((a, b) => p[b] - p[a])[0] };
+    function lean(k, d) {
+      st.branch[k] += d; const t = BR.reduce((s, b) => s + st.branch[b.k], 0);
+      for (const b of BR) st.branch[b.k] = st.branch[b.k] * 100 / t;
+      renderLv();
+    }
+    function renderLv() {
+      const max = xpMax(st.lv), p = pcts(), L = lead();
+      q('lvn').textContent = st.lv;
+      q('stg').textContent = st.evolved ? STAGES[st.evolved].nom : 'Enfant';
+      q('xpt').textContent = `${st.xp} / ${max} XP`;
+      q('xpb').style.width = Math.min(100, st.xp / max * 100) + '%';
+      q('lvs').textContent = nb(st.evolved ? 'Adulte au niv. 50' : `Ado au niv. 25 · ${STAGES[L].nom} ${p[L]} %`);
+      q('coinsn').textContent = fmt(st.coins);
+    }
+    function gain(n, why) {
+      if (n <= 0) return;
+      st.xp += n; toast(`+${n} XP`, why); renderLv();
+      const lv = q('lv'); lv.classList.remove('hit'); void lv.offsetWidth; lv.classList.add('hit');
+      if (st.xp >= xpMax(st.lv)) later('up', 1100, levelUp);
+    }
+    function fulfil() {
+      st.reqOn = false;
+      later('req', 11000, () => {
+        st.req = (st.req + 1) % REQ.length; st.reqOn = true;
+        if (!st.asleep && !st.busy) { showRequest(); playPose(Y, 'pop'); rest() }
+      });
+    }
+    const checkReq = (k) => { if (st.reqOn && REQ[st.req].k === k) { fulfil(); return 20 } return 0 };
+
+    /* Feuilles du bas */
+    const PANES = {
+      manger: { t: 'Le placard', s: () => `${st.tasted} / 186 plats goûtés` },
+      calin: { t: 'Câlins', s: () => `${st.hugsOn} / 32 débloqués` },
+      jouer: { t: 'Jouer', s: () => `${st.games} / 15 jeux débloqués` },
+      pfc: { t: 'Pierre-feuille-ciseaux', s: () => 'Le premier à deux manches gagne', back: 'jouer' },
+      quiz: { t: 'Quiz éclair', s: () => 'Une question sur tes anecdotes', back: 'jouer' },
+      soins: { t: 'Soins', s: () => `Propreté ${st.need.proprete} % · Santé ${st.need.sante} %` },
+      dodo: { t: 'Dodo', s: () => `Sommeil ${st.need.sommeil} %` },
+      niveau: { t: 'Niveaux', s: () => `Niveau ${st.lv} · ${st.xp} / ${xpMax(st.lv)} XP` },
+      anecdote: { t: 'Anecdote du jour', s: () => `${st.facts} anecdotes apprises` },
+    };
+    const RENDER = {};
+    let cur = null;
+    function openSheet(p) {
+      cur = p; const P = PANES[p];
+      S.querySelectorAll('.pane').forEach(n => n.hidden = n.dataset.p !== p);
+      q('sh-t').textContent = P.t; q('sh-s').textContent = nb(P.s()); q('back').hidden = !P.back;
+      if (RENDER[p]) RENDER[p]();
+      q('shb').scrollTop = 0;
+      q('sheet').classList.add('on'); q('scrim').classList.add('on'); q('sheet').setAttribute('aria-hidden', 'false');
+    }
+    function closeSheet() { cur = null; q('sheet').classList.remove('on'); q('scrim').classList.remove('on'); q('sheet').setAttribute('aria-hidden', 'true') }
+    const refreshSub = () => { if (cur) q('sh-s').textContent = nb(PANES[cur].s()) };
+    q('x').onclick = closeSheet; q('scrim').onclick = closeSheet;
+    q('back').onclick = () => { if (cur && PANES[cur].back) openSheet(PANES[cur].back) };
+
+    q('acts').onclick = (e) => {
+      const b = e.target.closest('.act'); if (!b) return; const a = b.dataset.a;
+      if (st.busy) return toast('', "Finis la partie d'abord !");
+      if (a === 'dodo' && st.asleep) return wake(false);
+      if (st.asleep) { burst(['💤'], 2); return toast('', "Chut, il dort. Réveille-le d'abord.") }
+      openSheet(a);
+    };
+    function setAct(a, ic, label) { const b = q('acts').querySelector(`[data-a="${a}"]`); b.querySelector('.ic').textContent = ic; b.querySelector('.al').textContent = label }
+
+    /* Manger : le placard, ses goûts, ses envies */
+    const FOODS = [
+      { id: 'fraise', n: 'Fraise', em: '🍓', c: 'fruit', s: 1, t: 'adore', q: 4, fav: 1, line: "LA FRAISE ! Mon fruit préféré de tout l'univers." },
+      { id: 'crepe', n: 'Crêpe', em: '🥞', c: 'sucre', s: 1, t: 'aime', q: 2, line: "Une crêpe ! Roulée, pliée, je m'en fiche." },
+      { id: 'donut', n: 'Donut', em: '🍩', c: 'sucre', s: 1, t: 'aime', q: 1, line: 'Un gâteau avec un trou dedans. Génial.' },
+      { id: 'cupcake', n: 'Cupcake', em: '🧁', c: 'sucre', s: 1, t: '?', q: 1 },
+      { id: 'bonbon', n: 'Bonbon', em: '🍬', c: 'sucre', s: 1, t: 'adore', q: 6, line: 'Un bonbon ! Je vais rebondir partout, je te préviens.' },
+      { id: 'glace', n: 'Glace', em: '🍦', c: 'sucre', s: 1, t: 'aime', q: 2, line: "Glace ! Brrr, j'ai froid aux yeux." },
+      { id: 'choco', n: 'Chocolat', em: '🍫', c: 'sucre', s: 1, t: '?', q: 1 },
+      { id: 'banane', n: 'Banane', em: '🍌', c: 'fruit', s: 1, t: 'aime', q: 2, line: 'Une banane. Pratique, elle a son emballage.' },
+      { id: 'pasteque', n: 'Pastèque', em: '🍉', c: 'fruit', s: 1, t: '?', q: 1 },
+      { id: 'onigiri', n: 'Onigiri', em: '🍙', c: 'sale', t: 'aime', q: 3, line: 'Un onigiri. Simple, efficace, je valide.' },
+      { id: 'pizza', n: 'Pizza', em: '🍕', c: 'sale', t: 'adore', q: 1, line: 'Pizza ! Je mange même la croûte, moi.' },
+      { id: 'frites', n: 'Frites', em: '🍟', c: 'sale', t: 'adore', q: 2, line: 'Des frites ! Croustillantes, tout le contraire de moi.' },
+      { id: 'sushi', n: 'Sushi', em: '🍣', c: 'sale', t: 'aime', q: 2, line: "Sushi ! Je me sens très raffiné, d'un coup." },
+      { id: 'ramen', n: 'Ramen', em: '🍜', c: 'sale', t: '?', q: 1 },
+      { id: 'fromage', n: 'Fromage', em: '🧀', c: 'sale', t: '?', q: 1 },
+      { id: 'brocoli', n: 'Brocoli', em: '🥦', c: 'legume', t: 'deteste', q: 5 },
+      { id: 'carotte', n: 'Carotte', em: '🥕', c: 'legume', t: 'aime', q: 3, line: "Une carotte. Je vais voir dans le noir, c'est ça ?" },
+      { id: 'mais', n: 'Maïs', em: '🌽', c: 'legume', t: '?', q: 2 },
+    ];
+    const TASTE = { adore: ['♥ Adore', 't-adore'], aime: ['Aime', 't-aime'], deteste: ['Déteste', 't-deteste'], '?': ['Jamais goûté', 't-new'] };
+    const PRICE = { sucre: 15, fruit: 10, sale: 20, legume: 8 };
+    const CATS = [['tout', 'Tout'], ['sucre', 'Sucré'], ['sale', 'Salé'], ['fruit', 'Fruits'], ['legume', 'Légumes']];
+    const SURPRISE = [
+      { t: 'adore', mood: 'surpris', rim: 'joy', pose: 'celebrer', fx: ['💗', '✨'], line: "Attends… c'est QUOI, ce truc ? Nouveau coup de cœur !" },
+      { t: 'aime', mood: 'curieux', rim: 'done', pose: 'boing', line: 'Hmm… Intéressant. Je valide.' },
+      { t: 'aime', mood: 'surpris', rim: 'warn', pose: 'saut', fx: ['✨'], line: "Ça pétille ! J'en reprendrais bien." },
+      { t: 'aime', mood: 'reflechi', rim: 'think', pose: 'creux', line: 'Bizarre… mais un bon bizarre. Je crois.' },
+      { t: 'deteste', mood: 'agace', rim: 'error', pose: 'secouer', line: 'Beurk ! Celui-là, il rejoint le brocoli.' },
+    ];
+    RENDER.manger = () => {
+      q('chips').innerHTML = CATS.map(([k, n]) => `<button class="chip${st.filter === k ? ' on' : ''}" data-c="${k}">${n}</button>`).join('');
+      q('crave').hidden = !(st.reqOn && REQ[st.req].k === 'sucre');
+      q('foods').innerHTML = FOODS.filter(f => st.filter === 'tout' || f.c === st.filter).map(f =>
+        `<button class="tile food${f.q ? '' : ' empty'}${f.fresh ? ' new' : ''}" data-f="${f.id}">${f.fav ? '<span class="fav" title="Préféré">⭐</span>' : ''}${f.q ? `<span class="qty">×${f.q}</span>` : `<span class="qty buy" aria-label="Épuisé, racheter pour ${PRICE[f.c]} pièces">🪙 ${PRICE[f.c]}</span>`}<span class="te">${f.em}</span><b>${f.n}</b><span class="ts ${TASTE[f.t][1]}">${TASTE[f.t][0]}</span></button>`).join('');
+      q('footm').textContent = nb(`Encore ${186 - st.tasted} plats à découvrir. Un plat épuisé se rachète d'une touche, le reste se gère dans l'onglet Placard.`);
+    };
+    q('chips').onclick = (e) => { const b = e.target.closest('.chip'); if (b) { st.filter = b.dataset.c; RENDER.manger() } };
+    q('foods').onclick = (e) => { const b = e.target.closest('.food'); if (b) eat(FOODS.find(f => f.id === b.dataset.f)) };
+    function eat(f) {
+      if (!f.q) {
+        const tile = q('foods').querySelector(`[data-f="${f.id}"]`), p = PRICE[f.c];
+        if (st.coins < p) { tile.animate(SHAKE, 380); return toast('', 'Pas assez de pièces.') }
+        st.coins -= p; f.q = 1; renderLv(); RENDER.manger();
+        q('foods').querySelector(`[data-f="${f.id}"]`).animate([{ transform: 'scale(.9)' }, { transform: 'none' }], { duration: 300, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+        q('coins').animate([{ transform: 'scale(1.12)' }, { transform: 'none' }], 320);
+        return toast(`−${p} 🪙`, `${f.n} ×1 dans le placard`);
+      }
+      closeSheet();
+      if (f.t === 'deteste') return setTimeout(() => {
+        react({ mood: 'agace', rim: 'error', pose: 'secouer', line: f.id === 'brocoli' ? "Beurk ! C'est un petit arbre, ça ne se mange pas !" : `Non merci. ${f.n}, plus jamais.` });
+        need('humeur', -6); renderNeeds(); toast('', 'Il refuse. Humeur −6.');
+      }, 250);
+      if (st.need.faim >= 96) return setTimeout(() => react({ mood: 'reflechi', rim: 'calm', pose: 'creux', line: 'Je suis plein comme un œuf. Plus tard !' }), 250);
+      setTimeout(() => fly(f.em, () => {
+        let r, first = false;
+        if (f.t === '?') { const s = pick(SURPRISE); f.t = s.t; f.fresh = 1; first = true; st.tasted++; r = s }
+        else r = f.t === 'adore' ? { mood: 'heureux', rim: 'joy', pose: 'celebrer', fx: ['💗'], line: f.line || `${f.n} ! J'adore ça, tu le sais.` } : { mood: 'heureux', rim: 'warn', pose: 'pop', fx: ['✨'], n: 3, line: f.line || `${f.n}, miam. Merci !` };
+        f.q--;
+        const fg = f.t === 'deteste' ? 0 : { sucre: 12, fruit: 10, sale: 22, legume: 16 }[f.c];
+        need('faim', fg); need('humeur', { adore: 10, aime: 4, deteste: -8 }[f.t]); need('proprete', -3, false);
+        if (f.c === 'legume' || f.c === 'fruit') need('sante', 3); else if (f.c === 'sucre') need('sante', -1, false);
+        lean('gourmand', f.s ? 1.5 : .8);
+        let x = 0; const why = [];
+        if (f.s && f.t !== 'deteste' && checkReq('sucre')) {
+          x += 20; why.push('Envie comblée');
+          if (!first) r = { ...r, mood: 'heureux', rim: 'joy', pose: 'celebrer', fx: ['💗', '✨'], line: f.fav ? 'LA FRAISE ! Tu as trouvé, tu me connais par cœur.' : 'Du sucré ! Tu as trouvé, tu me connais trop bien.' };
+        }
+        if (f.t === 'adore') { x += 15; why.push(why.length ? 'plat préféré' : 'Plat préféré') }
+        if (first) toast('', `Nouveau goût : ${f.n} · ${st.tasted} / 186`);
+        if (x) gain(x, why.join(' · ')); else if (!first) toast('', `${f.n} · Faim +${fg}`);
+        react(r, r.pose === 'celebrer' ? 2800 : 2400); renderNeeds();
+      }), 280);
+    }
+
+    /* Câlins : chacun a sa réaction */
+    const HUGS = [
+      { id: 'doux', n: 'Câlin doux', em: '🤗', h: 8, r: { mood: 'heureux', rim: 'joy', pose: 'ecraser', fx: ['💗'], line: 'Mmmh… tout mou contre toi. Encore une seconde.' } },
+      { id: 'chatouilles', n: 'Chatouilles', em: '🪶', h: 9, r: { mood: 'clin', rim: 'joy', pose: 'secouer', line: 'Hihi ! Arrête ! Non, continue !' } },
+      { id: 'bisou', n: 'Bisou', em: '😘', h: 7, r: { mood: 'surpris', rim: 'joy', pose: 'pop', fx: ['💗', '💕'], n: 6, line: 'Oh ! Un bisou ! Mon contour vire au rose.' } },
+      { id: 'check', n: 'Check', em: '✋', h: 6, r: { mood: 'heureux', rim: 'done', pose: 'saut', fx: ['✨'], line: 'Tope là ! On fait une sacrée équipe.' } },
+      { id: 'porter', n: 'Porter', em: '🙌', h: 6, r: { mood: 'curieux', rim: 'calm', pose: 'etirer', line: "Waouh, je vois tout d'en haut ! Même la poussière." } },
+      { id: 'gratter', n: 'Gratter la tête', em: '💆', h: 7, r: { mood: 'sommeil', rim: 'warn', pose: 'creux', line: 'Oh oui… juste là… un peu à gauche…' } },
+      { id: 'pichenette', n: 'Pichenette', em: '👉', h: -2, xp: 0, r: { mood: 'agace', rim: 'error', pose: 'boing', line: 'Aïe ! Hé, ça ne compte pas comme un câlin, ça !' } },
+      { id: 'matin', n: 'Câlin du matin', em: '☕', h: 6, r: { scene: 'cafe', line: 'Un câlin et un café. Le combo parfait.' } },
+      { id: 'danse', n: 'Danse à deux', em: '💃', h: 9, r: { scene: 'casque', line: "Un pas à gauche… Aïe, tu m'as marché dessus !" } },
+      { id: 'coucou', n: 'Coucou caché', em: '👀', h: 6, r: { mood: 'surpris', rim: 'think', pose: 'arrive', line: "Coucou ! Ah, tu étais là depuis le début ?" } },
+      { id: 'main', n: 'Tenir la main', em: '🤝', h: 7, r: { mood: 'heureux', rim: 'calm', pose: 'salut', line: 'On se tient la main, comme les loutres.' } },
+      { id: 'tourner', n: 'Faire tourner', em: '🌀', lock: 18, h: 10, r: { mood: 'surpris', rim: 'cosmos', pose: 'secouer', line: 'Wouhou ! Le monde tourne… ou c\'est moi ?' } },
+      { id: 'esquimau', n: 'Bisou esquimau', em: '👃', lock: 21, h: 9, r: { mood: 'clin', rim: 'think', pose: 'pop', line: "Nez contre nez… Attends, j'ai un nez, moi ?" } },
+      { id: 'geant', n: 'Câlin géant', em: '🫂', lock: 24, h: 14, r: { mood: 'heureux', rim: 'joy', pose: 'celebrer', fx: ['💗', '✨'], line: 'LE câlin géant ! Je fonds… littéralement.' } },
+      { id: 'lancer', n: 'Lancer en l\'air', em: '🎈', lockTxt: '30 jours de suite', h: 10, r: { mood: 'surpris', rim: 'work', pose: 'saut', line: 'Plus haut ! Encore plus haut !' } },
+    ];
+    const locked = (h) => h.lockTxt || (h.lock && st.lv < h.lock);
+    RENDER.calin = () => {
+      q('hugs').innerHTML = HUGS.map(h => `<button class="tile hug${locked(h) ? ' lock' : ''}" data-h="${h.id}"><span class="te">${h.em}</span><b>${nb(h.n)}</b>${locked(h) ? `<span class="ts t-new">🔒 ${h.lockTxt || 'Niv. ' + h.lock}</span>` : ''}</button>`).join('');
+    };
+    q('hugs').onclick = (e) => {
+      const b = e.target.closest('.hug'); if (!b) return; const h = HUGS.find(x => x.id === b.dataset.h);
+      if (locked(h)) { b.animate(SHAKE, 380); return toast('🔒', h.lockTxt ? `${h.n} : ${h.lockTxt}` : `${h.n} : débloqué au niveau ${h.lock}`) }
+      closeSheet();
+      setTimeout(() => {
+        const bonus = h.id === 'gratter' ? checkReq('gratter') : 0;
+        react(bonus ? { ...h.r, line: 'Oui, là ! Exactement là ! Tu as trouvé.' } : h.r, h.r.scene ? 3000 : 2600);
+        need('humeur', h.h);
+        const x = (h.xp ?? 5) + bonus;
+        if (x) gain(x, bonus ? 'Envie comblée · câlin' : 'Câlin'); else toast('', 'Humeur −2. Il boude un peu.');
+        renderNeeds();
+      }, 250);
+    };
+
+    /* Soins */
+    const CARE = [
+      { id: 'bain', n: 'Bain', em: '🛁', d: 'Propreté au max' },
+      { id: 'dents', n: 'Brosse à dents', em: '🪥', d: 'Propreté +10 · Santé +3' },
+      { id: 'pansement', n: 'Pansement', em: '🩹', d: 'Santé +4', stock: 'pansement' },
+      { id: 'medoc', n: 'Médicament', em: '💊', d: 'Santé +12, mais amer', stock: 'medicament' },
+      { id: 'coiffure', n: 'Coiffure', em: '💇', d: '3 styles · Humeur +6' },
+      { id: 'thermo', n: 'Thermomètre', em: '🌡️', d: 'Vérifier sa santé' },
+    ];
+    const HAIR = [['meche', 'Une mèche rebelle. Je suis trop beau, non ?'], ['noeud', 'Un petit nœud. Élégance absolue.'], ['pousse', 'Une pousse de feuille. Je fais très nature.']];
+    RENDER.soins = () => {
+      q('care').innerHTML = CARE.map(c => `<button class="tile care" data-c="${c.id}">${c.stock ? `<span class="qty">×${st.stock[c.stock]}</span>` : ''}<span class="te">${c.em}</span><b>${c.n}</b><span class="ts t-new">${nb(c.d)}</span></button>`).join('');
+    };
+    q('care').onclick = (e) => {
+      const b = e.target.closest('.care'); if (!b) return; const c = CARE.find(x => x.id === b.dataset.c), id = c.id;
+      if (c.stock && !st.stock[c.stock]) { b.animate(SHAKE, 380); return toast('', `Plus de ${c.n.toLowerCase()} en stock.`) }
+      if (id === 'pansement' && st.bandage) { b.animate(SHAKE, 380); return toast('', "Il en a déjà un. Ce n'est pas une momie !") }
+      closeSheet();
+      setTimeout(() => {
+        let bonus = 0, xp = 5;
+        if (id === 'bain') {
+          wear(Y, 'fx', 'mousse'); if (st.bandage) { wear(Y, 'face', null); st.bandage = false }
+          react({ mood: 'heureux', rim: 'work', pose: 'creux', fx: ['🫧'], n: 7, line: 'Splash ! Des bulles partout !' }, 2600);
+          later('bain', 1500, () => { wear(Y, 'fx', null); playPose(Y, 'secouer'); say('Je brille comme un sou neuf.', 3200) });
+          need('proprete', 100); need('humeur', 4); bonus = checkReq('bain');
+        } else if (id === 'dents') {
+          react({ mood: 'concentre', rim: 'work', pose: 'creux', fx: ['🫧'], n: 3, line: "Je brosse, je brosse… même les dents que je n'ai pas." });
+          need('proprete', 10); need('sante', 3);
+        } else if (id === 'pansement') {
+          st.stock.pansement--; st.bandage = true; wear(Y, 'face', 'pansement');
+          react({ mood: 'clin', rim: 'calm', pose: 'pop', line: 'Pas de bobo, mais il est trop joli. Je le garde.' }); need('sante', 4);
+        } else if (id === 'medoc') {
+          if (st.need.sante >= 95) { xp = 0; react({ mood: 'agace', rim: 'warn', pose: 'boing', line: "Je ne suis pas malade ! C'est une ruse, c'est ça ?" }) }
+          else { st.stock.medicament--; react({ mood: 'agace', rim: 'error', pose: 'secouer', line: "Beurk, c'est amer ! Bon… ça va mieux, en fait." }); need('sante', 12) }
+        } else if (id === 'coiffure') {
+          const [key, line] = HAIR[st.hair++ % HAIR.length]; st.hat = key; wear(Y, 'hat', key);
+          react({ scene: 'soleil', line }, 2600); need('humeur', 6);
+        } else if (id === 'thermo') {
+          xp = 0; const v = st.need.sante;
+          react({ mood: 'reflechi', rim: 'think', pose: 'pop', line: `37,2 °C. Santé ${v} %. ${v >= 80 ? 'En pleine forme !' : 'Bof… un petit soin ?'}` });
+        }
+        if (xp) gain(xp + bonus, bonus ? 'Envie comblée · soin' : 'Soin');
+        renderNeeds();
+      }, 250);
+    };
+
+    /* Dodo : seulement trois variantes */
+    const DODOS = [
+      { id: 'berceuse', n: 'Berceuse', em: '🎵', d: "Il s'endort tout de suite.", rate: 6, line: "Fais dodo, Yumi mon p'tit… zzz" },
+      { id: 'histoire', n: 'Histoire', em: '📖', d: 'Sa préférée : +5 XP en plus.', rate: 4, xp: 5, line: 'Il était une fois un slime très beau… zzz' },
+      { id: 'veilleuse', n: 'Veilleuse', em: '🌟', d: "Il dort jusqu'à 100 %, sans peur du noir.", rate: 5, line: 'Tu la laisses allumée, hein ? … zzz' },
+    ];
+    RENDER.dodo = () => {
+      q('dodos').innerHTML = DODOS.map(d => `<button class="card dd" data-d="${d.id}"><span class="em">${d.em}</span><span class="gt"><b>${d.n}</b><small>${nb(d.d)}</small></span>${d.xp ? '<span class="xpc">+5 XP</span>' : ''}</button>`).join('');
+    };
+    q('dodos').onclick = (e) => {
+      const b = e.target.closest('.dd'); if (!b) return; const d = DODOS.find(x => x.id === b.dataset.d);
+      closeSheet();
+      if (st.need.sommeil >= 98) return setTimeout(() => react({ mood: 'agace', rim: 'warn', pose: 'boing', line: 'Je ne suis pas fatigué ! Bon… peut-être un peu. Non.' }), 250);
+      setTimeout(() => {
+        const bonus = checkReq('dodo');
+        clearTimeout(T.react); Y._blob.setScene('dodo'); st.asleep = true; st.rate = d.rate;
+        q('stage').classList.add('nuit'); q('stage').classList.toggle('veil', d.id === 'veilleuse');
+        setAct('dodo', '☀️', 'Réveil'); say(d.line, 3200);
+        const x = (d.xp || 0) + bonus; if (x) gain(x, bonus ? 'Envie comblée · dodo' : 'Histoire');
+        clearInterval(T.sleep); let k = 0;
+        T.sleep = setInterval(() => {
+          need('sommeil', st.rate, false); if (++k % 3 === 0) need('faim', -1, false);
+          renderNeeds(); refreshSub(); if (st.need.sommeil >= 100) wake(true);
+        }, 700);
+      }, 250);
+    };
+    function wake(auto) {
+      clearInterval(T.sleep); st.asleep = false;
+      q('stage').classList.remove('nuit', 'veil'); setAct('dodo', '🌙', 'Dodo');
+      Y._blob.setScene(null); setMood(Y, 'heureux', 'calm'); playPose(Y, 'etirer');
+      say(auto ? "Bien dormi ! J'ai rêvé de fraises." : st.need.sommeil < 80 ? "Hein ? Déjà ? J'étais bien, là…" : 'Bonjour ! Je suis tout neuf.', 3600);
+      later('react', 2000, rest);
+    }
+
+    /* Jouer : quatre jeux rapides, le reste dans l'onglet Jeux */
+    const GAMES = [
+      { id: 'pfc', n: 'Pierre-feuille-ciseaux', em: '✊', d: 'Le premier à deux manches', x: '+10 à +25' },
+      { id: 'fraises', n: 'Attrape-fraises', em: '🍓', d: "Tape les fraises avant qu'elles tombent", x: '+10 à +25' },
+      { id: 'cache', n: 'Cache-cache', em: '🙈', d: 'Trouve-le en deux essais', x: '+10 à +20' },
+      { id: 'quiz', n: 'Quiz éclair', em: '❓', d: 'Une question sur tes anecdotes', x: '+10 ou +30' },
+    ];
+    RENDER.jouer = () => {
+      q('games').innerHTML = GAMES.map(g => `<button class="card game" data-g="${g.id}"><span class="em">${g.em}</span><span class="gt"><b>${g.n}</b><small>${nb(g.d)}</small></span><span class="xpc">${g.x} XP</span></button>`).join('');
+      q('gcount').textContent = `${st.games} débloqués · dans l'onglet Jeux`;
+    };
+    function canPlay() {
+      if (st.need.sommeil < 20) { closeSheet(); react({ mood: 'sommeil', rim: 'calm', pose: 'creux', line: "Trop crevé pour jouer… Une sieste d'abord ?" }); return false }
+      if (st.need.faim < 15) { closeSheet(); react({ mood: 'inquiet', rim: 'warn', pose: 'creux', line: "J'ai trop faim pour jouer. Un petit truc à manger ?" }); return false }
+      return true;
+    }
+    function gameEnd(x, name) {
+      need('humeur', 12); need('faim', -6); need('sommeil', -8); need('proprete', -3, false);
+      lean('sportif', 1.5);
+      const bonus = checkReq('jeu');
+      gain(x + bonus, bonus ? `${name} · envie comblée` : name); renderNeeds(); refreshSub();
+    }
+    q('games').onclick = (e) => {
+      const b = e.target.closest('.game'); if (!b || !canPlay()) return; const g = b.dataset.g;
+      if (g === 'pfc') { pfcReset(); openSheet('pfc') }
+      else if (g === 'quiz') { quizShow(); openSheet('quiz') }
+      else { closeSheet(); setTimeout(g === 'cache' ? cache : fraises, 320) }
+    };
+    q('tojeux').onclick = () => {
+      closeSheet();
+      const t = [...S.querySelectorAll('.tab')].find(x => x.textContent.trim() === 'Jeux');
+      if (t) { t.classList.remove('ping'); void t.offsetWidth; t.classList.add('ping') }
+      react({ mood: 'curieux', rim: 'calm', pose: 'pop', line: "Tous les jeux sont dans l'onglet Jeux, juste en bas !" });
+    };
+
+    /* Pierre-feuille-ciseaux, dans la feuille, avec un petit Yumi */
+    const HANDS = ['✊', '✋', '✌️'], POS = { me: ['Ta pierre', 'Ta feuille', 'Tes ciseaux'], yu: ['Ma pierre', 'Ma feuille', 'Mes ciseaux'] };
+    const OBJ = { me: ['ta pierre', 'ta feuille', 'tes ciseaux'], yu: ['ma pierre', 'ma feuille', 'mes ciseaux'] }, VERB = ['casse', 'emballe', 'coupent'];
+    let P = {};
+    function pfcReset() {
+      P = { me: 0, yu: 0, over: false, win: false };
+      q('pme').textContent = 0; q('pyu').textContent = 0; q('pyh').textContent = '?'; q('pend').hidden = true;
+      q('pmsg').textContent = nb('Choisis ta main. Je ne regarde pas, promis.');
+      q('hands').querySelectorAll('button').forEach(b => b.disabled = false);
+      q('pfcslot').append(miniHost); setMood(M, 'curieux', 'calm');
+    }
+    q('hands').onclick = (e) => {
+      const b = e.target.closest('.hand'); if (!b || P.over) return;
+      const h = +b.dataset.h, y = rnd(0, 2), r = (h - y + 3) % 3;
+      q('pyh').textContent = HANDS[y];
+      q('pyh').animate([{ transform: 'scale(.3) rotate(-25deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(.3,1.5,.5,1)' });
+      if (r === 1) P.me++; if (r === 2) P.yu++;
+      q('pme').textContent = P.me; q('pyu').textContent = P.yu;
+      q('pmsg').textContent = nb(r === 0 ? 'Pareil ! Tu lis dans mes pensées ?' : r === 1 ? `${POS.me[h]} ${VERB[h]} ${OBJ.yu[y]}. Grr… revanche !` : `${POS.yu[y]} ${VERB[y]} ${OBJ.me[h]}. Hé hé, trop facile.`);
+      setMood(M, ['surpris', 'agace', 'clin'][r], ['calm', 'error', 'done'][r]); playPose(M, ['pop', 'boing', 'saut'][r]);
+      if (P.me < 2 && P.yu < 2) return;
+      P.over = true; P.win = P.me === 2; q('hands').querySelectorAll('button').forEach(x => x.disabled = true);
+      setTimeout(() => {
+        q('pmsg').textContent = nb(P.win ? `Tu gagnes ${P.me} à ${P.yu} ! Bon… tu as eu de la chance.` : `Je gagne ${P.yu} à ${P.me} ! La prochaine fois, peut-être.`);
+        setMood(M, P.win ? 'inquiet' : 'heureux', P.win ? 'warn' : 'joy'); playPose(M, P.win ? 'creux' : 'celebrer');
+        q('pend').hidden = false; gameEnd(P.win ? (P.yu ? 20 : 25) : 10, 'Pierre-feuille-ciseaux');
+      }, 750);
+    };
+    q('pagain').onclick = () => { if (canPlay()) pfcReset() };
+    q('pstop').onclick = () => { closeSheet(); setTimeout(() => react(P.win ? { mood: 'agace', rim: 'warn', pose: 'ecraser', line: "Tu m'as battu… Je m'entraîne et je reviens." } : { mood: 'heureux', rim: 'done', scene: 'soleil', line: 'Le roi du pierre-feuille-ciseaux, c\'est moi.' }), 250) };
+
+    /* Quiz éclair sur les anecdotes déjà lues */
+    const QUIZ = [
+      { q: "De combien la Lune s'éloigne-t-elle de la Terre chaque année ?", o: ['3,8 cm', '38 mètres', 'Elle se rapproche'], a: 0 },
+      { q: 'Combien de temps un pot de miel bien fermé peut-il se garder ?', o: ['Un an', "Des milliers d'années", 'Six mois au frigo'], a: 1 },
+      { q: 'Que font les loutres de mer pour ne pas dériver en dormant ?', o: ["Elles s'enterrent dans le sable", 'Elles dorment debout', 'Elles se tiennent la main'], a: 2 },
+    ];
+    function quizShow() {
+      const Qz = QUIZ[st.quiz % QUIZ.length]; st.qa = false;
+      q('qq').textContent = nb(Qz.q);
+      q('qopts').innerHTML = Qz.o.map((o, i) => `<button class="opt" data-i="${i}">${nb(o)}</button>`).join('');
+      q('qend').hidden = true; q('qmsg').textContent = 'Réfléchis bien. Je te regarde.';
+      q('quizslot').append(miniHost); setMood(M, 'reflechi', 'think');
+    }
+    q('qopts').onclick = (e) => {
+      const b = e.target.closest('.opt'); if (!b || st.qa) return; st.qa = true;
+      const Qz = QUIZ[st.quiz % QUIZ.length], i = +b.dataset.i, ok = i === Qz.a;
+      q('qopts').querySelectorAll('.opt').forEach((o, j) => { o.disabled = true; o.classList.toggle('good', j === Qz.a); o.classList.toggle('bad', j === i && !ok) });
+      setMood(M, ok ? 'heureux' : 'clin', ok ? 'joy' : 'warn'); playPose(M, ok ? 'celebrer' : 'boing');
+      q('qmsg').textContent = nb(ok ? "Bravo ! Tu m'écoutes vraiment, en fait." : `Raté ! C'était « ${Qz.o[Qz.a]} ». Je te la redemanderai.`);
+      lean('savant', 1.5); st.quiz++; q('qend').hidden = false;
+      gameEnd(ok ? 30 : 10, ok ? 'Quiz réussi' : 'Quiz éclair');
+    };
+    q('qnext').onclick = () => { if (canPlay()) quizShow() };
+    q('qstop').onclick = () => { closeSheet(); setTimeout(() => react({ mood: 'heureux', rim: 'think', pose: 'salut', line: 'Ton cerveau a fait du sport. Bravo.' }), 250) };
+
+    /* Cache-cache, sur la scène */
+    function cache() {
+      st.busy = 'cache'; clearTimeout(T.say); clearTimeout(T.react);
+      Y._blob.setScene(null); setMood(Y, 'clin', 'think'); playPose(Y, 'saut');
+      bubble('Je me cache ! Ferme les yeux… 1, 2, 3 !', false);
+      setTimeout(() => {
+        q('yumi').classList.add('hid');
+        const SP = [['🪴', 'la plante'], ['📦', 'le carton'], ['🛋️', 'le canapé']], good = rnd(0, 2); let tries = 0;
+        q('spots').innerHTML = SP.map(([e, n], i) => `<button class="spot" data-i="${i}" aria-label="Chercher derrière ${n}">${e}</button>`).join('');
+        q('spots').hidden = false; bubble('Où je suis ? Tu as deux essais.', false);
+        const end = (found) => {
+          q('spots').hidden = true; q('spots').onclick = null; q('yumi').classList.remove('hid'); st.busy = null;
+          react(found ? { mood: 'surpris', rim: 'joy', pose: 'arrive', line: tries === 1 ? "Déjà ?! Tu as triché, c'est sûr." : "Trouvé ! Tu as l'œil, dis donc." }
+            : { mood: 'clin', rim: 'done', pose: 'arrive', line: `J'étais derrière ${SP[good][1]} ! Trop fort, moi.` });
+          gameEnd(found ? (tries === 1 ? 20 : 15) : 10, 'Cache-cache');
+        };
+        q('spots').onclick = (e) => {
+          const b = e.target.closest('.spot'); if (!b || b.disabled) return; tries++;
+          if (+b.dataset.i === good) return end(true);
+          b.disabled = true; b.animate(SHAKE, 380);
+          if (tries >= 2) end(false); else bubble('Raté ! Hihi. Encore un essai.', false);
+        };
+      }, 1500);
+    }
+
+    /* Attrape-fraises, sur la scène */
+    function fraises() {
+      st.busy = 'fraises'; clearTimeout(T.say); clearTimeout(T.react);
+      let n = 0, left = 8; const rain = q('rain');
+      Y._blob.setScene(null); setMood(Y, 'concentre', 'warn');
+      const hud = () => { q('sayt').textContent = nb(`🍓 ${n} attrapée${n > 1 ? 's' : ''} · ${left} s`); q('tag').hidden = true };
+      bubble("Tape les fraises avant qu'elles tombent !", false);
+      const drop = () => {
+        const b = document.createElement('button'); b.className = 'drop'; b.textContent = '🍓'; b.setAttribute('aria-label', 'Attraper la fraise');
+        b.style.left = rnd(4, rain.clientWidth - 48) + 'px'; rain.append(b);
+        const a = b.animate([{ transform: 'translateY(-50px) rotate(-15deg)' }, { transform: `translateY(${rain.clientHeight + 10}px) rotate(20deg)` }], { duration: rnd(2300, 2900), easing: 'linear' });
+        a.onfinish = () => b.remove();
+        b.onclick = () => { n++; hud(); a.cancel(); b.remove(); playPose(Y, 'saut'); setMood(Y, 'heureux', 'joy', true); burst(['✨'], 2) };
+      };
+      setTimeout(() => {
+        hud(); drop(); T.spawn = setInterval(drop, 620);
+        T.count = setInterval(() => {
+          left--; hud();
+          if (left > 0) return;
+          clearInterval(T.spawn); clearInterval(T.count);
+          setTimeout(() => {
+            rain.innerHTML = ''; st.busy = null; need('faim', Math.min(12, n));
+            react(n >= 8 ? { mood: 'heureux', rim: 'joy', pose: 'celebrer', fx: ['🍓', '✨'], line: `${n} fraises ! Champion ! Enfin… champions, tous les deux.` }
+              : n >= 4 ? { mood: 'heureux', rim: 'done', pose: 'saut', line: `${n} fraises. Pas mal ! Je les ai toutes mangées.` }
+              : { mood: 'inquiet', rim: 'warn', pose: 'creux', line: n ? `${n} fraise${n > 1 ? 's' : ''}… On s'entraîne encore ?` : "Zéro fraise… On s'entraîne encore ?" });
+            gameEnd(Math.min(25, 10 + n), `Attrape-fraises · ${n} fraise${n > 1 ? 's' : ''}`);
+          }, 1600);
+        }, 1000);
+      }, 1100);
+    }
+
+    /* Anecdote du jour */
+    q('anec').onclick = () => { if (st.busy) return toast('', "Finis la partie d'abord !"); openSheet('anecdote') };
+    q('learn').onclick = () => {
+      if (st.read) return;
+      st.read = true; st.facts++; closeSheet();
+      q('learn').disabled = true; q('learn').textContent = nb(`Déjà lue · ${st.facts} anecdotes apprises`);
+      q('anec').classList.add('done'); q('anl').textContent = 'Anecdote lue ✓'; q('anx').textContent = 'Quiz demain';
+      lean('savant', 2.5);
+      setTimeout(() => {
+        if (st.asleep) wake(false);
+        react({ mood: 'heureux', rim: 'think', pose: 'celebrer', fx: ['✨', '💡'], line: `Et de ${st.facts} ! Ton cerveau grossit à vue d'œil.` }, 2800);
+        gain(40, 'Anecdote du jour');
+      }, 300);
+    };
+
+    /* Niveaux : XP, évolution, une récompense à chaque niveau */
+    const REWARDS = {
+      15: { t: 'Tenue', n: 'Bonnet à pompon', em: '🧶', hat: 'bonnet' },
+      16: { t: 'Plat', n: 'Tarte aux fraises', em: '🥧', food: { id: 'tarte', n: 'Tarte aux fraises', em: '🥧', c: 'sucre', s: 1, t: '?', q: 1 } },
+      17: { t: 'Meuble', n: 'Lampe champignon', em: '🍄' },
+      18: { t: 'Câlin', n: 'Faire tourner', em: '🌀', hug: 1 },
+      19: { t: 'Pièces', n: '150 pièces', em: '🪙', coins: 150 },
+      20: { t: 'Jeu', n: 'Course de bulles', em: '🫧' },
+      21: { t: 'Câlin', n: 'Bisou esquimau', em: '👃', hug: 1 },
+      22: { t: 'Tenue', n: 'Écharpe rayée', em: '🧣' },
+      23: { t: 'Plat', n: 'Mochi à la fraise', em: '🍡', food: { id: 'mochi', n: 'Mochi', em: '🍡', c: 'sucre', s: 1, t: '?', q: 1 } },
+      24: { t: 'Câlin', n: 'Câlin géant', em: '🫂', hug: 1 },
+      25: { t: 'Évolution', n: 'Il devient Ado', em: '✨', evo: 1 },
+    };
+    const KIND = { Tenue: 'Nouvelle tenue', Plat: 'Nouveau plat', Meuble: 'Nouveau meuble', 'Câlin': 'Nouveau câlin', 'Pièces': 'Bonus', Jeu: 'Nouveau jeu', 'Évolution': 'Évolution !' };
+    const XPS = [['📖', 'Anecdote', '+40'], ['❓', 'Quiz réussi', '+30'], ['💭', 'Envie comblée', '+20'], ['🍓', 'Plat préféré', '+15'], ['🎲', 'Partie', '+10 à +25'], ['🤗', 'Câlin', '+5'], ['🧴', 'Soin', '+5']];
+    RENDER.niveau = () => {
+      const max = xpMax(st.lv), p = pcts(), L = lead();
+      const rows = [];
+      for (let n = st.lv + 1; n <= Math.max(25, st.lv + 3); n++) {
+        const r = REWARDS[n] || { t: 'Pièces', n: '100 pièces', em: '🪙' };
+        rows.push(`<div class="rw${r.evo ? ' evo' : ''}"><span class="rn"><small>Niv.</small><b>${n}</b></span><span class="re">${r.em}</span><span class="rt"><b>${nb(r.n)}</b><small>${r.evo ? nb(`Il penche ${STAGES[L].nom} pour l'instant`) : r.t}</small></span></div>`);
+      }
+      q('lvbody').innerHTML = `
+        <div class="lvcard"><div class="lvt"><b>${st.evolved ? STAGES[st.evolved].nom : 'Enfant'}</b><span>${st.xp} / ${max} XP</span></div>
+          <span class="bar"><span class="xpb" style="width:${Math.min(100, st.xp / max * 100)}%"></span></span>
+          <small>Encore ${Math.max(0, max - st.xp)} XP avant le niveau ${st.lv + 1}.</small></div>
+        <div class="sec">Prochaine évolution <small>niveau 25</small></div>
+        <div class="branches">${BR.map(b => `<div class="br${b.k === L ? ' lead' : ''}">${evo(b.k, { size: 56, mood: b.k === L ? 'heureux' : 'neutre' })}<b>${STAGES[b.k].nom}</b><span class="bar"><span style="width:${p[b.k]}%;background:${b.col}"></span></span><small>${nb(p[b.k] + ' %')}</small></div>`).join('')}</div>
+        <p class="fine">${nb("Ce que tu lui donnes décide de son évolution : le sucré le rend Gourmand, les jeux Sportif, les anecdotes Savant.")}</p>
+        <div class="sec">Gagner de l'XP</div>
+        <div class="xps">${XPS.map(([e, n, v]) => `<span class="xpk">${e} ${n} <b>${v}</b></span>`).join('')}</div>
+        <div class="sec">Une récompense à chaque niveau</div>
+        <div class="rws">${rows.join('')}</div>
+        <button class="btn ghost wide" id="accueil-demo">${nb(`Aperçu : passer au niveau ${st.lv + 1}`)}</button>`;
+    };
+    q('lvbody').onclick = (e) => { if (e.target.closest('#accueil-demo')) { closeSheet(); setTimeout(() => gain(xpMax(st.lv) - st.xp, 'Aperçu'), 300) } };
+    q('lv').onclick = () => { if (st.busy) return toast('', "Finis la partie d'abord !"); openSheet('niveau') };
+
+    let upR = null;
+    function levelUp() {
+      if (st.xp < xpMax(st.lv) || !q('up').hidden) return;
+      if (cur) closeSheet();
+      st.xp -= xpMax(st.lv); st.lv++;
+      const r = upR = REWARDS[st.lv] || { t: 'Pièces', n: '100 pièces', em: '🪙', coins: 100 };
+      let note = '';
+      if (r.t === 'Tenue') { st.wardrobe++; note = `Garde-robe : ${st.wardrobe} / 412` }
+      if (r.food) { FOODS.unshift({ ...r.food, fresh: 1 }); note = 'Ajouté au placard. Jamais goûté !' }
+      if (r.t === 'Meuble') { note = 'Installée dans son coin. Touche-la !'; const m = q('deco').querySelector('.m-lampe'); m.hidden = false; m.classList.add('fresh') }
+      if (r.hug) { st.hugsOn++; note = `${st.hugsOn} / 32 câlins débloqués` }
+      if (r.coins) { st.coins += r.coins; note = `Tu as maintenant ${fmt(st.coins)} pièces.` }
+      if (r.t === 'Jeu') { st.games++; note = `${st.games} / 15 jeux débloqués` }
+      if (r.evo) {
+        st.evolved = lead(); note = `Il penchait ${STAGES[st.evolved].nom} : le voilà ${STAGES[st.evolved].nom} !`;
+        Y = liveEvo(q('yumi'), st.evolved, { size: 150, mood: 'heureux' }); UY = liveEvo(q('upy'), st.evolved, { size: 132, mood: 'heureux' });
+        if (st.hat) wear(Y, 'hat', st.hat); if (st.bandage) wear(Y, 'face', 'pansement'); if (st.dirty) wear(Y, 'dirt', 'sale');
+      }
+      q('upn').textContent = st.lv; q('upt').textContent = KIND[r.t]; q('upr').textContent = r.n; q('upe').textContent = r.em; q('upnote').textContent = nb(note);
+      const nx = REWARDS[st.lv + 1]; q('upnext').textContent = nb(nx ? `Prochain : niveau ${st.lv + 1} · ${nx.n}` : `Prochain : niveau ${st.lv + 1}`);
+      q('upok').textContent = r.hat ? 'Le mettre' : 'Super !'; q('uplater').hidden = !r.hat;
+      wear(UY, 'hat', r.hat || st.hat);
+      q('up').hidden = false; st.busy = 'up'; renderLv();
+      setTimeout(() => { playPose(UY, 'celebrer'); burst(['✨', '🎉', '⭐'], 10, q('upfx'), UY) }, 250);
+    }
+    function upClose(put) {
+      q('up').hidden = true; st.busy = null;
+      if (put && upR.hat) { st.hat = upR.hat; wear(Y, 'hat', st.hat) }
+      react(put && upR.hat ? { mood: 'heureux', rim: 'joy', pose: 'celebrer', fx: ['✨'], line: 'Il me va trop bien, non ?' }
+        : { mood: 'heureux', rim: 'joy', pose: 'celebrer', fx: ['✨'], line: `Niveau ${st.lv} ! Je grandis, tu sais.` }, 2800);
+      if (st.xp >= xpMax(st.lv)) later('up', 1800, levelUp);
+    }
+    q('upok').onclick = () => upClose(true); q('uplater').onclick = () => upClose(false);
+
+    /* Toucher Yumi, les pastilles, et ce qu'il fait tout seul */
+    const POKES = [
+      { mood: 'surpris', rim: 'joy', pose: 'saut', line: 'Hé ! Ça chatouille !' },
+      { mood: 'clin', rim: 'calm', pose: 'boing', line: 'Tu me cherches, toi.' },
+      { mood: 'curieux', rim: 'think', pose: 'pop', ask: 1 },
+      { mood: 'heureux', rim: 'calm', pose: 'salut', line: 'Coucou ! Toujours là ? Trop bien.' },
+      { mood: 'agace', rim: 'warn', pose: 'ecraser', line: "Hé, on ne s'écrase pas comme ça !" },
+    ];
+    q('yumi').onclick = () => {
+      if (st.busy) return;
+      if (st.asleep) { burst(['💤'], 2); bubble('Chut… zzz… encore cinq minutes…', false); later('say', 2600, showRequest); return }
+      const p = POKES[st.poke++ % POKES.length];
+      react(p.ask ? { ...p, line: st.reqOn ? 'Oui ? Tu as trouvé ce que je veux ?' : 'Oui ? Tu veux me dire un truc ?' } : p);
+      need('humeur', 1); renderNeeds();
+    };
+    q('coins').onclick = () => { if (st.busy) return; if (st.asleep) return toast('🪙', `${fmt(st.coins)} pièces. Il dort, chut.`); react({ mood: 'clin', rim: 'warn', pose: 'pop', fx: ['🪙'], n: 4, line: `${fmt(st.coins)} pièces ! De quoi m'offrir un chapeau, non ?` }) };
+    q('streak').onclick = () => { if (st.busy) return; if (!st.asleep) react({ mood: 'heureux', rim: 'warn', pose: 'saut', fx: ['🔥'], n: 3, line: `${st.serie} jours d'affilée ! Ne me lâche pas, hein.` }); toast('🔥', `Reviens demain pour passer à ${st.serie + 1} jours.`) };
+    const MEUBLES = {
+      plante: [{ mood: 'curieux', rim: 'done', pose: 'pop', line: 'Gérard, ma plante. Il ne dit rien, mais il écoute.' }, { mood: 'clin', rim: 'done', pose: 'boing', line: 'Tu as arrosé Gérard ? Il a l\'air content.' }],
+      lampe: [{ mood: 'heureux', rim: 'warn', pose: 'saut', fx: ['✨'], line: 'Ma lampe champignon ! Elle brille, comme moi.' }, { mood: 'surpris', rim: 'think', pose: 'pop', line: 'Allumée, éteinte, allumée… Je pourrais faire ça toute la journée.' }],
+      radio: [{ scene: 'casque', line: 'Musique ! Je bats la mesure avec tout mon corps.' }, { mood: 'reflechi', rim: 'think', pose: 'creux', line: 'Chut, c\'est la météo. Il pleut des fraises ? Non ? Dommage.' }],
+    };
+    q('deco').onclick = (e) => {
+      const b = e.target.closest('.meuble'); if (!b || st.busy) return;
+      b.classList.remove('hit', 'fresh'); void b.offsetWidth; b.classList.add('hit');
+      if (st.asleep) return toast('', 'Chut, il dort.');
+      const L = MEUBLES[b.dataset.m], i = (b._n = (b._n || 0) + 1) % L.length;
+      react(L[i], L[i].scene ? 3000 : 2600); need('humeur', 1); renderNeeds();
+    };
+    const IDLE = [
+      { scene: 'siffle', line: "La la la… je ne suis pas du tout en train d'attendre." },
+      { mood: 'reflechi', rim: 'think', pose: 'creux', line: 'Tu sais à quoi je pense ? À des fraises. Toujours.' },
+      { mood: 'curieux', rim: 'calm', pose: 'pop', line: "Hé ! Tu m'as oublié ?" },
+      { mood: 'heureux', rim: 'calm', pose: 'etirer', line: "Je m'étire… Voilà. C'était le spectacle du jour." },
+    ];
+    S.addEventListener('pointerdown', () => { st.last = Date.now() });
+    setInterval(() => {
+      if (cur || st.asleep || st.busy || Date.now() - st.last < 16000) return;
+      st.last = Date.now(); react(IDLE[st.idle++ % IDLE.length], 3000);
+    }, 1000);
+
+    /* Typographie française sur le texte écrit en dur, puis premier affichage */
+    const tw = document.createTreeWalker(S, NodeFilter.SHOW_TEXT, { acceptNode: (n) => n.parentElement.closest('style,script') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+    for (let n; (n = tw.nextNode());) n.nodeValue = nb(n.nodeValue);
+    renderNeeds(); renderLv(); showRequest();
+    setTimeout(() => playPose(Y, 'salut'), 700);
+  })();</script>
+</section>

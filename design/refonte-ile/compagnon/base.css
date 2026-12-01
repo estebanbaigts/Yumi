@@ -1,0 +1,100 @@
+:root {
+  --ink: #000; --card: rgba(255,255,255,.07); --card-hi: rgba(255,255,255,.11);
+  --fg: #F4F5F8; --muted: #8D92A8;
+  --blue: #5B8CFF; --violet: #8B6CFF; --pink: #F58AD9; --amber: #FFB547; --red: #FF5D6C; --green: #3DDC97;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --round: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: radial-gradient(1200px 700px at 50% -10%, #1C1F33, #0B0C12 60%); color: var(--fg); font-family: var(--font); -webkit-font-smoothing: antialiased; min-height: 100vh }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0 }
+header.top { max-width: 1240px; margin: 0 auto; padding: 36px 16px 8px }
+header.top h1 { font: 800 26px/1.2 var(--round); margin: 0 0 6px }
+header.top p { margin: 0; color: var(--muted); max-width: 720px; line-height: 1.5; font-size: 15px }
+.row { max-width: 1240px; margin: 0 auto; padding: 24px 16px 56px; display: flex; gap: 40px; flex-wrap: wrap; justify-content: center }
+.shot { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 340px; max-width: 100% }
+.shot h2 { font: 700 15px var(--round); margin: 0 }
+.shot .cap { color: var(--muted); font-size: 13px; line-height: 1.45; text-align: center; margin: 0 }
+
+/* iPhone frame */
+.phone { width: 340px; max-width: 100%; aspect-ratio: 393/852; background: #000; border-radius: 52px; padding: 11px; box-shadow: 0 0 0 2px #2A2D3A, 0 30px 80px rgba(0,0,0,.6); position: relative }
+.scr { position: relative; height: 100%; border-radius: 42px; overflow: hidden; background: #000; display: flex; flex-direction: column }
+.island { position: absolute; top: 10px; left: 50%; translate: -50%; width: 96px; height: 28px; background: #000; border-radius: 20px; z-index: 5; box-shadow: 0 0 0 1px #111 }
+.status { height: 46px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 6px 28px 0; font-weight: 600; font-size: 14px }
+.body { flex: 1; overflow: hidden; display: flex; flex-direction: column; padding: 0 16px }
+.tabbar { flex: none; display: flex; justify-content: space-around; padding: 8px 10px 24px; border-top: 1px solid rgba(255,255,255,.06); background: rgba(10,11,16,.9) }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--muted) }
+.tab.on { color: var(--fg) }
+.tab i { width: 22px; height: 22px; border-radius: 7px; background: currentColor; opacity: .35; display: block }
+.tab.on i { background: linear-gradient(135deg, var(--blue), var(--pink)); opacity: 1 }
+
+/* shared */
+.pill { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border-radius: 99px; padding: 6px 11px; font-size: 12.5px; font-weight: 600 }
+.hdr { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 4px }
+.hdr .name { font: 800 22px var(--round) }
+.muted { color: var(--muted) }
+
+/* Home */
+.gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px }
+.g { background: var(--card); border-radius: 16px; padding: 9px 10px }
+.g b { font-size: 11px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 7px }
+.bar { height: 6px; border-radius: 9px; background: rgba(255,255,255,.08); overflow: hidden }
+.bar span { display: block; height: 100%; border-radius: 9px }
+.stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative }
+.bubble { background: var(--card-hi); border-radius: 18px 18px 18px 6px; padding: 10px 13px; font-size: 14px; line-height: 1.4; max-width: 250px; margin-bottom: 14px; align-self: flex-start; margin-left: 10px }
+.stage .yumi { cursor: pointer }
+.acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px }
+.act { background: var(--card); border-radius: 18px; padding: 11px 0 9px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; transition: transform .15s }
+.act:active { transform: scale(.94) }
+.act .ic { font-size: 22px; line-height: 1 }
+.daily { display: flex; align-items: center; gap: 12px; background: linear-gradient(120deg, rgba(91,140,255,.22), rgba(245,138,217,.18)); border-radius: 18px; padding: 12px 14px; margin-bottom: 12px; text-align: left; width: 100% }
+.daily .dot { width: 9px; height: 9px; border-radius: 9px; background: var(--pink); flex: none }
+.daily b { display: block; font-size: 14px }
+.daily small { color: var(--muted); font-size: 12px }
+
+/* Chat */
+.chat { flex: 1; display: flex; flex-direction: column; gap: 9px; padding: 8px 0; overflow: hidden }
+.msg { display: flex; gap: 8px; align-items: flex-end }
+.msg .yumi { flex: none }
+.b { background: var(--card-hi); border-radius: 18px 18px 18px 6px; padding: 9px 12px; font-size: 13.5px; line-height: 1.42; max-width: 250px }
+.b.me { margin-left: auto; background: #3A5FCC; border-radius: 18px 18px 6px 18px }
+.fact { background: #12141C; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 12px 13px; margin-left: 34px; font-size: 13.5px; line-height: 1.45 }
+.fact .tag { font-size: 11px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 5px }
+.choices { display: flex; flex-direction: column; gap: 7px; padding: 6px 0 14px }
+.choice { background: transparent; border: 1.5px solid rgba(255,255,255,.16); border-radius: 99px; padding: 10px 14px; font-size: 13.5px; font-weight: 600; text-align: left }
+.choice:hover { border-color: var(--blue) }
+
+/* Journal */
+.streak { display: flex; align-items: center; gap: 14px; background: var(--card); border-radius: 20px; padding: 14px; margin-top: 8px }
+.streak .n { font: 800 34px var(--round); color: var(--amber) }
+.week { display: flex; gap: 5px; margin-top: 7px }
+.week span { width: 22px; height: 22px; border-radius: 8px; background: rgba(255,255,255,.08); display: grid; place-items: center; color: var(--muted); font-size: 11px }
+.week span.ok { background: linear-gradient(135deg, var(--amber), var(--pink)); color: #000; font-weight: 700 }
+.lvl { margin-top: 10px; background: var(--card); border-radius: 20px; padding: 12px 14px }
+.lvl .top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px }
+.sec { font: 700 15px var(--round); margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: baseline }
+.sec small { font: 500 12px var(--font); color: var(--muted) }
+.cards { display: flex; flex-direction: column; gap: 7px }
+.card { display: flex; gap: 11px; align-items: center; background: var(--card); border-radius: 16px; padding: 10px 12px }
+.card .em { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-size: 18px; flex: none }
+.card b { font-size: 13px; display: block }
+.card small { font-size: 11.5px; color: var(--muted) }
+.skins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px }
+.skin { background: var(--card); border-radius: 14px; aspect-ratio: 1; display: grid; place-items: center; position: relative }
+.skin.lock { opacity: .4 }
+.skin.lock::after { content: "🔒"; position: absolute; right: 5px; bottom: 4px; font-size: 10px }
+
+/* ---------- Socle v2 ---------- */
+.row { max-width: 1480px }
+.body { overflow-y: auto; scrollbar-width: none }
+.body::-webkit-scrollbar { display: none }
+.scr { position: relative }
+.tab { font-size: 11px }
+/* Évolutions : le même Yumi, retouché par stade */
+.yumi.evo-bebe .eyes { transform: translateY(5px) scale(1.2) }
+.yumi.evo-gourmand { transform: scale(1.1, .93); transform-origin: 50% 100% }
+.yumi.evo-sportif { transform: scale(.93, 1.07); transform-origin: 50% 100% }
+.yumi.evo-cosmique .bd { fill: #0B0720 }
+.yumi .evo-x { pointer-events: none }
+/* Verrouillé : silhouette sans contour lumineux */
+.yumi.locked { filter: grayscale(1) brightness(.55) }

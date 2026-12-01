@@ -1,0 +1,759 @@
+<section class="shot" id="s-niveaux">
+  <h2>4 · Niveaux et récompenses</h2>
+  <div class="phone"><div class="scr"><div class="island"></div>
+    <div class="status"><span>8:42</span><span>●●● ▮</span></div>
+    <div class="body" id="niveaux-body">
+      <div class="nv-wrap">
+        <div class="hdr"><span class="name">Niveaux</span><span class="pill">🔥 12 jours</span></div>
+
+        <div class="nv-stick" id="niveaux-stick">
+          <div class="nv-hero">
+            <div class="nv-me" id="niveaux-me" role="button" tabindex="0" aria-label="Toucher Yumi"></div>
+            <div class="nv-info">
+              <div class="nv-l1"><b id="niveaux-lvl">Niveau 14</b><span class="nv-coins" id="niveaux-coins">🪙 <span id="niveaux-coins-n">1 240</span></span></div>
+              <div class="nv-sub" id="niveaux-sub">Enfant · ado au niveau 25</div>
+              <div class="bar nv-xpbar"><span id="niveaux-xpfill" style="width:68%"></span></div>
+              <div class="nv-l3"><b id="niveaux-xptxt">340 / 500 XP</b><span id="niveaux-left">encore 160</span></div>
+            </div>
+          </div>
+          <div class="nv-chips">
+            <button class="nv-chip on" data-go="niveaux-sec-road">Chemin</button>
+            <button class="nv-chip" data-go="niveaux-sec-xp">Gagner de l'XP</button>
+            <button class="nv-chip" data-go="niveaux-sec-ach">Succès</button>
+          </div>
+          <div class="nv-say" id="niveaux-say" aria-live="polite"></div>
+        </div>
+
+        <div class="sec" id="niveaux-sec-road">Le chemin <small>une récompense par niveau</small></div>
+        <div class="nv-road" id="niveaux-road"></div>
+
+        <div class="sec" id="niveaux-sec-xp">Comment gagner de l'XP <small>par action</small></div>
+        <div class="nv-xp" id="niveaux-xp"></div>
+        <p class="nv-note">Chaque niveau demande un peu plus d'XP que le précédent : 500 pour atteindre le 15, 525 pour le 16. Et ce que tu fais avec lui décide de sa forme d'ado.</p>
+
+        <div class="sec" id="niveaux-sec-ach">Succès <small id="niveaux-ach-n"></small></div>
+        <div class="nv-seg" id="niveaux-seg">
+          <button class="on" data-seg="tous">Tous</button>
+          <button data-seg="cours">En cours</button>
+          <button data-seg="ok">Obtenus</button>
+        </div>
+        <div class="nv-ach" id="niveaux-ach"></div>
+      </div>
+    </div>
+    <nav class="tabbar" data-tab="Carnet"></nav>
+
+    <div class="nv-veil" id="niveaux-veil" data-close></div>
+    <div class="nv-sheet" id="niveaux-sheet" role="dialog" aria-modal="true" aria-label="Détail">
+      <div class="nv-grab"></div>
+      <button class="nv-xbtn" data-close aria-label="Fermer">✕</button>
+      <div id="niveaux-sheet-in"></div>
+    </div>
+    <div class="nv-toast" id="niveaux-toast" aria-live="polite"></div>
+    <div class="nv-up" id="niveaux-up" role="dialog" aria-modal="true" aria-label="Niveau supérieur">
+      <div class="nv-conf" id="niveaux-conf"></div>
+      <div class="nv-up-in">
+        <span class="tag">Niveau supérieur</span>
+        <h3 id="niveaux-up-t">Niveau 15 !</h3>
+        <div class="nv-up-y" id="niveaux-up-y"></div>
+        <p>Je grandis ! Enfin, un tout petit peu.</p>
+        <div class="nv-up-rw" id="niveaux-up-rw"></div>
+        <button class="nv-primary" id="niveaux-up-go">Voir sur le chemin</button>
+        <button class="nv-ghost" id="niveaux-up-x">Plus tard</button>
+      </div>
+    </div>
+    <svg class="nv-defs" width="0" height="0" aria-hidden="true"><defs><linearGradient id="niveaux-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5B8CFF"/><stop offset="1" stop-color="#F58AD9"/></linearGradient></defs></svg>
+  </div></div>
+  <p class="cap">Le chemin des niveaux : une récompense à chaque niveau, une évolution aux niveaux 25 et 50 et des succès à collectionner, pour qu'il y ait toujours un cadeau juste devant. Récupère la moustache du niveau 14, puis touche une source d'XP pour passer au niveau 15.</p>
+
+  <style>
+    #s-niveaux .nv-wrap { flex: none; padding-bottom: 24px }
+    #s-niveaux .nv-defs { position: absolute; width: 0; height: 0 }
+
+    /* En-tête collant : niveau, XP, pièces */
+    #s-niveaux .nv-stick { position: sticky; top: 0; z-index: 4; background: #000; margin: 0 -16px; padding: 2px 16px 8px }
+    #s-niveaux .nv-hero { display: flex; align-items: center; gap: 8px; background: #121318; color: #F4F5F8; border-radius: 20px; padding: 10px 12px 10px 6px }
+    #s-niveaux .nv-me { width: 66px; flex: none; display: grid; place-items: center; padding-top: 8px; cursor: pointer; border-radius: 14px }
+    #s-niveaux .nv-info { flex: 1; min-width: 0 }
+    #s-niveaux .nv-l1 { display: flex; justify-content: space-between; align-items: center; gap: 6px }
+    #s-niveaux .nv-l1 b { font: 800 19px var(--round) }
+    #s-niveaux .nv-coins { display: inline-flex; align-items: center; gap: 4px; background: rgba(255,214,102,.14); color: #FFD666; border-radius: 99px; padding: 4px 9px; font-size: 12.5px; font-weight: 700; white-space: nowrap }
+    #s-niveaux .nv-coins.bump { animation: niveaux-bump .45s ease-out }
+    #s-niveaux .nv-sub { font-size: 12px; color: var(--muted); margin: 1px 0 7px }
+    #s-niveaux .nv-xpbar { height: 8px }
+    #s-niveaux .nv-xpbar span { background: linear-gradient(90deg, var(--blue), var(--pink)); transition: width .6s cubic-bezier(.3,1.25,.5,1) }
+    #s-niveaux .nv-l3 { display: flex; justify-content: space-between; font-size: 11.5px; margin-top: 5px; color: var(--muted) }
+    #s-niveaux .nv-l3 b { color: var(--fg); font-weight: 700 }
+    #s-niveaux .nv-chips { display: flex; gap: 6px; margin-top: 8px }
+    #s-niveaux .nv-chip { flex: 1 1 auto; height: 36px; padding: 0 12px; border-radius: 99px; background: var(--card); color: #B4B8C9; font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s }
+    #s-niveaux .nv-chip.on { background: #F4F5F8; color: #0B0C12 }
+    #s-niveaux .nv-say { position: absolute; left: 20px; top: calc(100% + 4px); z-index: 6; max-width: 262px; background: #2C2F3C; color: var(--fg); font-size: 13px; line-height: 1.4; padding: 9px 12px; border-radius: 16px; box-shadow: 0 10px 24px rgba(0,0,0,.55); opacity: 0; transform: translateY(-6px) scale(.95); transform-origin: 30px 0; transition: opacity .2s, transform .3s var(--spring); pointer-events: none }
+    #s-niveaux .nv-say::before { content: ""; position: absolute; left: 26px; top: -5px; width: 12px; height: 12px; border-radius: 2px; background: #2C2F3C; transform: rotate(45deg) }
+    #s-niveaux .nv-say.show { opacity: 1; transform: none }
+
+    /* Le chemin */
+    #s-niveaux .nv-lv { position: relative; display: flex; align-items: center; gap: 8px; padding: 4px 0 }
+    #s-niveaux .nv-lv::before { content: ""; position: absolute; left: 16px; top: 0; bottom: 0; width: 4px; background: #23252F }
+    #s-niveaux .nv-lv.past::before { background: #7D8BFF }
+    #s-niveaux .nv-lv.cur::before { background: linear-gradient(#7D8BFF calc(50% + var(--p, 0) * 50%), #23252F 0) }
+    #s-niveaux .nv-lv.end::before { bottom: auto; height: 34px }
+    #s-niveaux .nv-node { position: relative; z-index: 1; flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font: 800 13px var(--round); background: #15161D; color: var(--muted); border: 2px solid #2A2D3A }
+    #s-niveaux .past .nv-node { background: #7D8BFF; border-color: #7D8BFF; color: #0B0C12 }
+    #s-niveaux .cur .nv-node { background: linear-gradient(135deg, var(--blue), var(--pink)); border: 0; color: #0B0C12; outline: 2px solid var(--pink); outline-offset: 2px }
+    #s-niveaux .nv-node.dia { width: 30px; height: 30px; margin: 0 3px; border-radius: 9px; rotate: 45deg; font-size: 12px }
+    #s-niveaux .nv-node.dia span { rotate: -45deg }
+    #s-niveaux .fut .nv-node.dia { border-color: var(--amber); color: var(--amber) }
+    #s-niveaux .nv-node.sm { width: 12px; height: 12px; margin: 0 12px; border: 0; background: #2A2D3A }
+    #s-niveaux .past .nv-node.sm { background: #7D8BFF }
+    #s-niveaux .nv-mile { align-items: flex-start }
+    #s-niveaux .nv-mile .nv-node { margin-top: 16px }
+
+    #s-niveaux .nv-rw { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 16px; padding: 8px 10px 8px 8px; min-height: 56px; cursor: pointer; outline: 2px solid transparent; outline-offset: 2px; transition: transform .15s, background .2s }
+    #s-niveaux .nv-rw:active { transform: scale(.97) }
+    #s-niveaux .nv-rw:focus-visible { outline-color: var(--blue) }
+    #s-niveaux .nv-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; flex: none }
+    #s-niveaux .nv-ic .yumi { margin-top: 7px }
+    #s-niveaux .locked .nv-ic > * { opacity: .55; filter: grayscale(.6) }
+    #s-niveaux .nv-tx { flex: 1; min-width: 0 }
+    #s-niveaux .nv-ty { display: flex; gap: 6px; align-items: center; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em }
+    #s-niveaux .nv-tx b { display: block; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px }
+    #s-niveaux .nv-tx small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px }
+    #s-niveaux .nv-tx small.gold { color: #FFD666; font-weight: 600 }
+    #s-niveaux .nv-rare { background: rgba(255,181,71,.16); color: #FFC46B; border-radius: 6px; padding: 1px 5px; font-size: 11px; text-transform: none; letter-spacing: 0 }
+    #s-niveaux .nv-ok { width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #06140D; display: grid; place-items: center; font-size: 12px; font-weight: 900; flex: none }
+    #s-niveaux .nv-lock { font-size: 13px; flex: none }
+    #s-niveaux .claimed .nv-rw { background: rgba(255,255,255,.045) }
+    #s-niveaux .ready .nv-rw { flex-wrap: wrap; background: rgba(255,181,71,.1); outline: 1.5px solid rgba(255,181,71,.75); outline-offset: 0 }
+    #s-niveaux .nv-claim { width: 100%; height: 40px; border-radius: 12px; background: var(--amber); color: #1A1206; font: 800 14px var(--round); animation: niveaux-nudge 2.6s ease-in-out infinite; transition: background .2s }
+    #s-niveaux .nv-claim.go { background: var(--green); color: #06140D; animation: niveaux-go .45s ease-out }
+    #s-niveaux .flash .nv-rw, #s-niveaux .flash .nv-evo { animation: niveaux-flash .7s ease-in-out 3 }
+
+    #s-niveaux .nv-more { flex: 1; height: 42px; border-radius: 14px; border: 1.5px dashed rgba(255,255,255,.2); font-size: 13px; font-weight: 600; color: #D5D8E4; display: flex; align-items: center; justify-content: center; gap: 6px }
+    #s-niveaux .nv-more i { font-style: normal; color: var(--muted) }
+
+    /* Évolutions 25 et 50 */
+    #s-niveaux .nv-evo { flex: 1; min-width: 0; border-radius: 20px; padding: 12px; background: linear-gradient(165deg, rgba(255,181,71,.13), rgba(139,108,255,.13)); border: 1px solid rgba(255,255,255,.1) }
+    #s-niveaux .nv-evo50 { background: linear-gradient(165deg, rgba(245,138,217,.14), rgba(91,140,255,.13)) }
+    #s-niveaux .nv-evo .tag { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #FFC46B; text-transform: uppercase }
+    #s-niveaux .nv-evo h3 { margin: 2px 0 4px; font: 800 17px var(--round) }
+    #s-niveaux .nv-pv { position: relative; height: 112px; display: grid; place-items: end center; padding-bottom: 6px; cursor: pointer; border-radius: 16px }
+    #s-niveaux .nv-pvh .yumi { transition: filter .5s ease }
+    #s-niveaux .nv-pl { position: absolute; right: 4px; top: 8px; background: rgba(0,0,0,.55); border-radius: 99px; padding: 3px 8px; font-size: 11px; font-weight: 700; color: #E3E5EE }
+    #s-niveaux .nv-br { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px }
+    #s-niveaux .nv-bb { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px 7px; border-radius: 14px; background: rgba(0,0,0,.35); border: 1.5px solid transparent; font-size: 11.5px; transition: border-color .2s, background .2s }
+    #s-niveaux .nv-bb .yumi { margin: 4px 0 2px }
+    #s-niveaux .nv-bb span { color: var(--c); font-weight: 700 }
+    #s-niveaux .nv-bb b { font-size: 12px }
+    #s-niveaux .nv-bb.on { border-color: var(--c); background: rgba(255,255,255,.06) }
+    #s-niveaux .nv-split { display: flex; gap: 2px; height: 8px; border-radius: 8px; overflow: hidden; margin: 10px 0 8px }
+    #s-niveaux .nv-split span { transition: width .5s ease }
+    #s-niveaux .nv-evo p { font-size: 12.5px; line-height: 1.45; margin: 0 0 8px; color: #D5D8E4 }
+    #s-niveaux .nv-need { font-size: 12px; color: var(--muted) }
+    #s-niveaux .nv-peek { margin-top: 10px; width: 100%; height: 38px; border-radius: 12px; background: rgba(255,255,255,.1); font-weight: 700; font-size: 13px }
+    #s-niveaux .nv-cos { display: flex; align-items: center; gap: 12px; margin: 10px 0 0 44px; border: 1.5px dashed rgba(255,255,255,.18); border-radius: 18px; padding: 10px 12px; cursor: pointer }
+    #s-niveaux .nv-cos-y { position: relative; flex: none; width: 54px; padding-top: 6px; display: grid; place-items: center }
+    #s-niveaux .nv-cos-y .yumi { transition: filter .4s ease }
+    #s-niveaux .nv-cos-y > span { position: absolute; right: -4px; top: 0; width: 22px; height: 22px; border-radius: 50%; background: #2A2D3A; display: grid; place-items: center; font: 800 13px var(--round); color: #E3E5EE; transition: opacity .2s }
+    #s-niveaux .nv-cos.peek .nv-cos-y > span { opacity: 0 }
+    #s-niveaux .nv-cos b { font-size: 13.5px; display: block }
+    #s-niveaux .nv-cos small { font-size: 12px; color: var(--muted); line-height: 1.4; display: block; margin-top: 2px }
+
+    /* XP */
+    #s-niveaux .nv-xp { display: flex; flex-direction: column; gap: 7px }
+    #s-niveaux .nv-x { display: flex; align-items: center; gap: 11px; background: var(--card); border-radius: 16px; padding: 9px 12px 9px 9px; text-align: left; width: 100%; min-height: 56px; transition: transform .15s, background .25s }
+    #s-niveaux .nv-x:active { transform: scale(.97) }
+    #s-niveaux .nv-x.hit { background: rgba(61,220,151,.14) }
+    #s-niveaux .nv-x .em { width: 38px; height: 38px; border-radius: 12px; background: rgba(255,255,255,.07); display: grid; place-items: center; font-size: 19px; flex: none }
+    #s-niveaux .nv-x .tx { flex: 1; min-width: 0 }
+    #s-niveaux .nv-x .tx b { font-size: 13.5px; display: block }
+    #s-niveaux .nv-x .tx small { font-size: 11.5px; color: var(--muted); display: block }
+    #s-niveaux .nv-x .v { font: 800 15px var(--round); color: var(--green); white-space: nowrap }
+    #s-niveaux .nv-x .v.sm { font-size: 12.5px }
+    #s-niveaux .nv-tg { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; margin-top: 3px }
+    #s-niveaux .nv-tg i { width: 7px; height: 7px; border-radius: 50%; background: currentColor }
+    #s-niveaux .nv-note { font-size: 12px; color: var(--muted); line-height: 1.45; margin: 9px 2px 0 }
+
+    /* Succès */
+    #s-niveaux .nv-seg { display: flex; gap: 6px; margin-bottom: 9px }
+    #s-niveaux .nv-seg button { height: 36px; padding: 0 14px; border-radius: 99px; background: var(--card); font-size: 12.5px; font-weight: 600; color: #B4B8C9 }
+    #s-niveaux .nv-seg button.on { background: #F4F5F8; color: #0B0C12 }
+    #s-niveaux .nv-ach { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+    #s-niveaux .nv-b { background: var(--card); border-radius: 18px; padding: 12px 8px 10px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; transition: transform .15s; animation: niveaux-in .3s ease-out both }
+    #s-niveaux .nv-b:active { transform: scale(.96) }
+    #s-niveaux .nv-b.secret { border: 1.5px dashed rgba(255,255,255,.18); background: transparent }
+    #s-niveaux .nv-ring { position: relative; width: 56px; height: 56px; margin-bottom: 4px; flex: none }
+    #s-niveaux .nv-ring svg { position: absolute; inset: 0; rotate: -90deg }
+    #s-niveaux .nv-ring > span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 24px }
+    #s-niveaux .nv-ring em { position: absolute; right: -3px; top: -3px; width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #06140D; font: normal 900 11px var(--font); display: grid; place-items: center }
+    #s-niveaux .nv-b > b { font-size: 13px }
+    #s-niveaux .nv-b > small { font-size: 11.5px; color: var(--muted); line-height: 1.3; min-height: 30px }
+    #s-niveaux .nv-b .pg { font-size: 12px; font-weight: 700 }
+    #s-niveaux .nv-b.done .pg { color: var(--green) }
+    #s-niveaux .nv-tiers { display: flex; gap: 4px; margin-top: 3px }
+    #s-niveaux .nv-tiers i { width: 8px; height: 8px; border-radius: 50%; background: #2A2D3A }
+
+    /* Feuille du bas */
+    #s-niveaux .nv-veil { position: absolute; inset: 0; z-index: 20; background: rgba(0,0,0,.62); opacity: 0; pointer-events: none; transition: opacity .25s }
+    #s-niveaux .nv-veil.open { opacity: 1; pointer-events: auto }
+    #s-niveaux .nv-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; max-height: 86%; overflow-y: auto; scrollbar-width: none; background: #17181F; border-radius: 28px 28px 0 0; padding: 8px 18px 26px; text-align: center; transform: translateY(104%); transition: transform .34s cubic-bezier(.2,.9,.25,1.04); visibility: hidden }
+    #s-niveaux .nv-sheet::-webkit-scrollbar { display: none }
+    #s-niveaux .nv-sheet.open { transform: none; visibility: visible }
+    #s-niveaux .nv-grab { width: 38px; height: 5px; border-radius: 3px; background: #3A3D4B; margin: 0 auto 4px }
+    #s-niveaux .nv-xbtn { position: absolute; right: 12px; top: 12px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.08); font-size: 14px; color: #C9CCDA; z-index: 2 }
+    #s-niveaux .nv-pvy { height: 118px; display: grid; place-items: end center; padding-bottom: 4px }
+    #s-niveaux .nv-pve { width: 92px; height: 92px; border-radius: 30px; margin: 16px auto 10px; display: grid; place-items: center; font-size: 46px; animation: niveaux-bob 2.4s ease-in-out infinite }
+    #s-niveaux .nv-sh-ty { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin-top: 4px }
+    #s-niveaux .nv-sheet h3 { font: 800 20px var(--round); margin: 3px 0 2px }
+    #s-niveaux .nv-sh-c { font-weight: 700; color: #FFD666; font-size: 14px }
+    #s-niveaux .nv-quote { display: flex; gap: 8px; align-items: flex-end; text-align: left; margin: 12px 0 4px }
+    #s-niveaux .nv-quote p { margin: 0; background: var(--card-hi); border-radius: 16px 16px 16px 5px; padding: 9px 12px; font-size: 13.5px; line-height: 1.4 }
+    #s-niveaux .nv-sh-st { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin: 10px 4px 12px }
+    #s-niveaux .nv-sh-act { display: flex; flex-direction: column; gap: 8px }
+    #s-niveaux .nv-primary { height: 46px; border-radius: 14px; background: var(--amber); color: #1A1206; font: 800 15px var(--round) }
+    #s-niveaux .nv-ghost { height: 44px; border-radius: 14px; background: rgba(255,255,255,.08); font-weight: 700; font-size: 14px; transition: background .2s, color .2s }
+    #s-niveaux .nv-ghost.on { background: rgba(61,220,151,.16); color: #74E8B6 }
+    #s-niveaux .nv-bigring { position: relative; width: 92px; height: 92px; margin: 16px auto 8px }
+    #s-niveaux .nv-bigring svg { width: 92px; height: 92px; rotate: -90deg }
+    #s-niveaux .nv-bigring > span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 40px }
+    #s-niveaux .nv-pgb { display: flex; align-items: center; gap: 10px; margin: 10px 6px 4px; font-size: 12.5px; font-weight: 700 }
+    #s-niveaux .nv-pgb .bar { flex: 1; height: 8px }
+    #s-niveaux .nv-tl { list-style: none; margin: 10px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 6px; text-align: left }
+    #s-niveaux .nv-tl li { display: flex; align-items: center; gap: 9px; background: var(--card); border-radius: 12px; padding: 9px 11px; font-size: 13px }
+    #s-niveaux .nv-tl li i { width: 10px; height: 10px; border-radius: 50%; flex: none }
+    #s-niveaux .nv-tl li span { flex: 1 }
+    #s-niveaux .nv-tl li b { color: var(--green) }
+    #s-niveaux .nv-tl li small { color: var(--muted); font-size: 12px }
+    #s-niveaux .nv-sh-rw { font-size: 12.5px; line-height: 1.45; margin: 8px 4px 0; color: #D5D8E4 }
+
+    /* Toast, pièces volantes, +XP */
+    #s-niveaux .nv-toast { position: absolute; left: 14px; right: 14px; bottom: 76px; z-index: 25; display: flex; align-items: center; gap: 10px; background: #F4F5F8; color: #0B0C12; border-radius: 16px; padding: 10px 12px; opacity: 0; transform: translateY(12px); transition: opacity .25s, transform .3s var(--spring); pointer-events: none; box-shadow: 0 10px 30px rgba(0,0,0,.5) }
+    #s-niveaux .nv-toast.show { opacity: 1; transform: none }
+    #s-niveaux .nv-toast .ic { font-size: 22px; flex: none }
+    #s-niveaux .nv-toast b { display: block; font-size: 13.5px }
+    #s-niveaux .nv-toast small { display: block; font-size: 12px; color: #4A4F63 }
+    #s-niveaux .nv-fly { position: absolute; z-index: 40; font-size: 18px; line-height: 1; pointer-events: none; transition: transform .75s cubic-bezier(.45,-.35,.6,1), opacity .75s ease-in }
+    #s-niveaux .nv-plus { position: absolute; z-index: 26; font: 800 16px var(--round); color: var(--green); pointer-events: none; animation: niveaux-rise .95s ease-out forwards }
+
+    /* Passage de niveau */
+    #s-niveaux .nv-up { position: absolute; inset: 0; z-index: 30; background: rgba(6,7,12,.94); display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; pointer-events: none; transition: opacity .3s; overflow: hidden }
+    #s-niveaux .nv-up.open { opacity: 1; pointer-events: auto }
+    #s-niveaux .nv-up-in { position: relative; z-index: 1; width: 100%; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; transform: scale(.9); transition: transform .45s var(--spring) }
+    #s-niveaux .nv-up.open .nv-up-in { transform: none }
+    #s-niveaux .nv-up .tag { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #FFC46B }
+    #s-niveaux .nv-up h3 { font: 800 34px var(--round); margin: 0 }
+    #s-niveaux .nv-up-y { height: 124px; display: grid; place-items: end center; margin-top: 6px }
+    #s-niveaux .nv-up p { margin: 0 0 6px; font-size: 14px; color: #D5D8E4 }
+    #s-niveaux .nv-up-rw { display: flex; align-items: center; gap: 10px; width: 100%; background: var(--card); border-radius: 16px; padding: 10px 12px; text-align: left; margin-bottom: 6px }
+    #s-niveaux .nv-up-rw .nv-ic { width: 44px; height: 44px }
+    #s-niveaux .nv-up-rw small { display: block; font-size: 11px; color: #FFC46B; font-weight: 800; text-transform: uppercase; letter-spacing: .05em }
+    #s-niveaux .nv-up-rw b { display: block; font-size: 15px }
+    #s-niveaux .nv-up .nv-primary, #s-niveaux .nv-up .nv-ghost { width: 100% }
+    #s-niveaux .nv-conf i { position: absolute; top: -16px; width: 7px; height: 12px; border-radius: 2px; animation: niveaux-fall linear forwards }
+
+    @keyframes niveaux-nudge { 0%, 70%, 100% { transform: none } 76% { transform: rotate(-2.5deg) scale(1.03) } 82% { transform: rotate(2.5deg) scale(1.03) } 88% { transform: rotate(-1.5deg) } 94% { transform: rotate(1deg) } }
+    @keyframes niveaux-go { 0% { transform: scale(1) } 35% { transform: scale(.92) } 70% { transform: scale(1.05) } 100% { transform: scale(1) } }
+    @keyframes niveaux-bump { 50% { transform: scale(1.18) } }
+    @keyframes niveaux-rise { 0% { opacity: 0; transform: translateY(6px) scale(.8) } 20% { opacity: 1; transform: translateY(-4px) scale(1.1) } 100% { opacity: 0; transform: translateY(-36px) } }
+    @keyframes niveaux-bob { 50% { transform: translateY(-6px) } }
+    @keyframes niveaux-fall { to { transform: translateY(780px) rotate(560deg) } }
+    @keyframes niveaux-flash { 0%, 100% { outline-color: transparent } 50% { outline: 2px solid #FFB547 } }
+    @keyframes niveaux-in { from { opacity: 0; transform: translateY(6px) } }
+  </style>
+
+  <script>(() => {
+    const S = document.getElementById('s-niveaux'), scr = S.querySelector('.scr'), body = $('niveaux-body');
+    const fmt = (n) => Math.round(n).toLocaleString('fr-FR').replace(/\s/g, ' ');
+
+    /* Typographie française : l'espace avant ! ? : ; % » ne se coupe jamais en fin de ligne */
+    const SKIP = /^(SCRIPT|STYLE)$/;
+    const fixText = (n) => { if (SKIP.test(n.parentNode?.nodeName || '')) return; const s = n.data.replace(/ ([!?:;%»])/g, ' $1').replace(/« /g, '« '); if (s !== n.data) n.data = s };
+    const typo = (root) => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) fixText(n) };
+    new MutationObserver((ms) => { for (const m of ms) { if (m.type === 'characterData') fixText(m.target); else m.addedNodes.forEach(n => { if (n.nodeType === 3) fixText(n); else if (n.nodeType === 1 && !SKIP.test(n.nodeName)) typo(n) }) } })
+      .observe(S, { childList: true, subtree: true, characterData: true });
+    typo(S);
+    const need = (l) => 150 + 25 * l; /* XP pour passer du niveau l au suivant : 500 au niveau 14 */
+    const st = { level: WORLD.niveau, xp: WORLD.xp, coins: WORLD.pieces, claimed: new Set(), counts: { tenue: 37, jeu: 6, calin: 11 },
+      br: { gourmand: 62, sportif: 23, savant: 15 }, remind: new Set(), wear: null, sel: WORLD.penchant, filter: 'tous', tap: 0 };
+    for (let l = 1; l < WORLD.niveau; l++) st.claimed.add(l);
+
+    /* Accessoires dessinés en code (repère 100 × 84, yeux en 37/63 × 45) */
+    const petals = (x, y, c) => [0, 72, 144, 216, 288].map(a => `<circle cx="${(x + 3.3 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(y + 3.3 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="2.5" fill="${c}"/>`).join('') + `<circle cx="${x}" cy="${y}" r="1.9" fill="#FFD666"/>`;
+    const OUT = {
+      moustache: { face: '<path transform="translate(0 3.5)" d="M50 59C46 55 40 54 35 56C31 58 27 58 25 55C24 60 29 64 36 63C42 62 47 61 50 60.5C53 61 58 62 64 63C71 64 76 60 75 55C73 58 69 58 65 56C60 54 54 55 50 59Z" fill="#F2E9DC"/>' },
+      pousse:  { top: '<path d="M50 9V0" stroke="#3DDC97" stroke-width="2.4" stroke-linecap="round"/><path d="M50 1C51-6 59-9 65-6C62 0 56 3 50 1Z" fill="#3DDC97"/><path d="M50 3C48-2 42-4 37-2C39 2 45 5 50 3Z" fill="#2FB87D"/>' },
+      bonnet:  { top: '<path d="M18 25C18-2 82-2 82 25Z" fill="#E8546A"/><path d="M31 10C35 15 37 20 37 25M50 5v20M69 10C65 15 63 20 63 25" fill="none" stroke="#C23E55" stroke-width="2" stroke-linecap="round"/><rect x="14" y="21" width="72" height="9" rx="4.5" fill="#F4F5F8"/><circle cx="50" cy="0" r="6.5" fill="#F4F5F8"/>' },
+      echarpe: { face: '<path d="M9 60Q50 71 91 60L92 68Q50 80 8 68Z" fill="#3DDC97"/><path d="M27 64.3l-.6 8M43 65.6v8M59 65.4v8M75 63.8l.4 8" stroke="#1E9E6A" stroke-width="4"/><path d="M67 70l2 13h9l-3.5-14Z" fill="#3DDC97"/><path d="M68.6 76.5h8" stroke="#1E9E6A" stroke-width="3"/>' },
+      coeur:   { face: '<g fill="#F58AD9" fill-opacity=".28" stroke="#F58AD9" stroke-width="2" stroke-linejoin="round"><path d="M37 57C29 51.5 24.5 47.5 24.5 41.5A6.25 6.25 0 0 1 37 39A6.25 6.25 0 0 1 49.5 41.5C49.5 47.5 45 51.5 37 57Z"/><path d="M63 57C55 51.5 50.5 47.5 50.5 41.5A6.25 6.25 0 0 1 63 39A6.25 6.25 0 0 1 75.5 41.5C75.5 47.5 71 51.5 63 57Z"/></g><path d="M24.5 42H13M75.5 42H87" stroke="#F58AD9" stroke-width="2" stroke-linecap="round"/>' },
+      chapeau: { top: '<g transform="rotate(-10 50 8)"><rect x="34" y="-16" width="32" height="24" rx="3" fill="#1C1D26" stroke="{G}" stroke-width="1.6"/><rect x="34.8" y="1" width="30.4" height="5" fill="#E8546A"/><rect x="24" y="6.5" width="52" height="5" rx="2.5" fill="#1C1D26" stroke="{G}" stroke-width="1.6"/></g>' },
+      fleurs:  { top: '<path d="M16 27Q50 0 84 27" fill="none" stroke="#2FB87D" stroke-width="2.6" stroke-linecap="round"/>' + petals(21, 23.5, '#F58AD9') + petals(33, 16.9, '#F4F5F8') + petals(50, 13.5, '#FF8FA3') + petals(67, 16.9, '#F4F5F8') + petals(79, 23.5, '#F58AD9') },
+      noeud:   { face: '<g fill="#5B8CFF" stroke="#5B8CFF" stroke-width="2" stroke-linejoin="round"><path d="M50 68 38.5 62V74Z"/><path d="M50 68 61.5 62V74Z"/></g><circle cx="50" cy="68" r="3.4" fill="#3A64D8"/>' },
+    };
+
+    /* Types de récompense */
+    const TY = {
+      tenue:  { lab: 'Tenue', bg: 'rgba(245,138,217,.16)', fg: '#F7A8E3', place: () => `Garde-robe · ${st.counts.tenue} / 412` },
+      plat:   { lab: 'Plat', bg: 'rgba(255,181,71,.16)', fg: '#FFC46B', place: () => 'Placard · à goûter quand tu veux' },
+      jeu:    { lab: 'Jeu', bg: 'rgba(91,140,255,.18)', fg: '#93B3FF', place: () => `Jeux · ${st.counts.jeu} / 15` },
+      calin:  { lab: 'Câlin', bg: 'rgba(139,108,255,.2)', fg: '#B9A9FF', place: () => `Câlins · ${st.counts.calin} / 32` },
+      meuble: { lab: 'Meuble', bg: 'rgba(61,220,151,.15)', fg: '#74E8B6', place: () => 'Son coin · à placer où tu veux' },
+      pieces: { lab: 'Pièces', bg: 'rgba(255,214,102,.15)', fg: '#FFD666', place: () => `Pièces · ${fmt(st.coins)}` },
+      evo:    { lab: 'Évolution', bg: 'rgba(255,181,71,.14)', fg: '#FFC46B', place: () => '' },
+    };
+
+    /* Une récompense à chaque niveau */
+    const R = [
+      { lv: 1, type: 'evo', stage: 'bebe', name: 'Yumi bébé', line: "Mon tout premier jour. J'étais minuscule, et déjà adorable." },
+      { lv: 2, type: 'plat', ic: '🍎', name: 'Compote de pomme', line: "Ma toute première compote. J'en avais partout." },
+      { lv: 3, type: 'calin', ic: '🤍', name: 'Le câlin tout doux', line: 'Le classique. Indémodable.' },
+      { lv: 4, type: 'jeu', ic: '🍓', name: 'Attrape-fraises', line: 'Des fraises qui tombent du ciel. Le paradis, quoi.' },
+      { lv: 5, type: 'tenue', out: 'pousse', name: 'Petite pousse', line: 'Une feuille sur la tête. Je fais de la photosynthèse.' },
+      { lv: 6, type: 'pieces', coins: 50, name: 'Petite tirelire', line: 'Mes premières économies !' },
+      { lv: 7, type: 'meuble', ic: '⭐', name: 'Coussin étoile', line: 'Je dors dessus. Enfin, je fonds dessus.' },
+      { lv: 8, type: 'plat', ic: '🍌', name: 'Banane', line: 'Pratique, elle a son propre emballage.' },
+      { lv: 9, type: 'calin', ic: '🐧', name: 'Le câlin pingouin', line: 'On se dandine en se tenant. Très chic.' },
+      { lv: 10, type: 'evo', stage: 'enfant', name: 'Yumi enfant', line: "Le jour où j'ai grandi. Tu te souviens ?" },
+      { lv: 11, type: 'plat', ic: '🥞', name: 'Crêpe au sucre', line: "La crêpe, c'est un câlin qu'on mange." },
+      { lv: 12, type: 'calin', ic: '🪶', name: 'Le câlin chatouille', line: 'Non, pas les chatouilles ! Bon… si, un peu.' },
+      { lv: 13, type: 'meuble', ic: '☁️', name: 'Pouf nuage', line: "Mon pouf. Personne ne s'assoit dessus. Sauf moi." },
+      { lv: 14, type: 'tenue', out: 'moustache', coins: 150, name: 'Fausse moustache', line: 'Une moustache ! Appelle-moi Monsieur Yumi.' },
+      { lv: 15, type: 'tenue', out: 'bonnet', name: 'Bonnet à pompon', line: 'Un bonnet ! Je vais être trop chou, avoue.' },
+      { lv: 16, type: 'plat', ic: '🥧', name: 'Tarte aux fraises', line: 'De la fraise, dans une tarte. Je ne tiens plus.' },
+      { lv: 17, type: 'meuble', ic: '🍄', name: 'Lampe champignon', line: "Elle brille dans le noir. Moi aussi, d'ailleurs." },
+      { lv: 18, type: 'calin', ic: '🌀', name: 'Le câlin toupie', line: "On tourne, on tourne… j'ai la tête qui tourne." },
+      { lv: 19, type: 'pieces', coins: 150, name: 'Bourse de pièces', line: 'Cent cinquante pièces. On est riches ! Enfin, un peu.' },
+      { lv: 20, type: 'jeu', ic: '🫧', rare: true, name: 'Course de bulles', line: "La première bulle à l'arrivée a gagné. Ne souffle pas trop fort." },
+      { lv: 21, type: 'calin', ic: '❄️', name: 'Bisou esquimau', line: "Nez contre nez. C'est très sérieux, comme bisou." },
+      { lv: 22, type: 'tenue', out: 'echarpe', rare: true, name: 'Écharpe rayée', line: "Prêt pour l'hiver. Et pour les photos." },
+      { lv: 23, type: 'plat', ic: '🍡', name: 'Mochi à la fraise', line: 'Mou dehors, fraise dedans. Comme moi, mais en sucré.' },
+      { lv: 24, type: 'calin', ic: '🫂', name: 'Câlin géant', line: 'Le plus gros câlin du monde. Prépare tes bras.' },
+      { lv: 25, type: 'evo', stage: 'gourmand', mile: true, name: 'Yumi ado', line: 'Je deviens ado ! Je te préviens, je serai pénible.' },
+      { lv: 26, type: 'meuble', ic: '🌈', name: 'Tapis arc-en-ciel', line: 'Parfait pour les glissades. Et je glisse beaucoup.' },
+      { lv: 27, type: 'plat', ic: '🍜', name: 'Ramen fumant', line: "Je vais faire du bruit en mangeant. C'est la tradition." },
+      { lv: 28, type: 'tenue', out: 'coeur', name: 'Lunettes cœur', line: 'Avec ça, je vois tout en rose.' },
+      { lv: 29, type: 'jeu', ic: '🌤️', name: 'Saut de nuages', line: 'Je saute de nuage en nuage. Tu me rattrapes, hein ?' },
+      { lv: 30, type: 'pieces', coins: 300, rare: true, name: 'Coffre doré', line: 'Trois cents pièces ! Je dors dessus ce soir.' },
+      { lv: 31, type: 'calin', ic: '🍯', name: 'Le câlin collant', line: 'Attention, je colle un peu. Beaucoup. Bon, je colle.' },
+      { lv: 32, type: 'plat', ic: '🧇', name: 'Gaufre au chocolat', line: 'Des petits carreaux à remplir de chocolat. Génial.' },
+      { lv: 33, type: 'meuble', ic: '🏮', name: 'Lanterne en papier', line: 'Pour lire des anecdotes le soir, tranquille.' },
+      { lv: 34, type: 'tenue', out: 'chapeau', name: 'Haut-de-forme', line: 'Bonsoir. Je suis un gentleman, désormais.' },
+      { lv: 35, type: 'jeu', ic: '🐌', rare: true, name: "Course d'escargots", line: 'La course la plus lente du monde. Quel suspense.' },
+      { lv: 36, type: 'pieces', coins: 200, name: 'Pluie de pièces', line: 'Je les compte deux fois, pour être sûr.' },
+      { lv: 37, type: 'plat', ic: '🥐', name: 'Croissant au beurre', line: 'Le croissant du dimanche. Même un mardi.' },
+      { lv: 38, type: 'calin', ic: '🚁', name: 'Le câlin hélicoptère', line: 'Accroche-toi ! Décollage dans trois, deux…' },
+      { lv: 39, type: 'meuble', ic: '🐠', name: 'Aquarium', line: 'Mes nouveaux colocs. Ils ne parlent pas beaucoup.' },
+      { lv: 40, type: 'tenue', out: 'fleurs', rare: true, name: 'Couronne de fleurs', line: 'Je sens le printemps. Et un peu la pâquerette.' },
+      { lv: 41, type: 'plat', ic: '🫕', name: 'Fondue au fromage', line: 'Si je perds mon pain dans le fromage, je fais quoi ?' },
+      { lv: 42, type: 'jeu', ic: '⚡', name: 'Quiz éclair', line: 'Dix questions, trente secondes. Prêt ? Moi, oui.' },
+      { lv: 43, type: 'pieces', coins: 250, name: 'Trésor de pirate', line: 'Un vrai trésor de pirate. Je l\'enterre où ?' },
+      { lv: 44, type: 'calin', ic: '🎁', name: 'Le câlin surprise', line: "Je ne te dis pas quand. C'est le principe." },
+      { lv: 45, type: 'meuble', ic: '🔭', rare: true, name: 'Télescope', line: "Je vais enfin voir d'où je viens. Peut-être." },
+      { lv: 46, type: 'plat', ic: '🍣', name: 'Sushi arc-en-ciel', line: 'Il y a toutes les couleurs. Même la mienne.' },
+      { lv: 47, type: 'tenue', out: 'noeud', name: 'Nœud papillon', line: 'Chic. Très chic. Trop chic ?' },
+      { lv: 48, type: 'jeu', ic: '🎤', name: 'Karaoké de Yumi', line: 'Je chante faux, mais avec le cœur.' },
+      { lv: 49, type: 'calin', ic: '🌙', name: 'Le câlin du soir', line: "Une histoire, un câlin, et au lit. Enfin, une autre histoire d'abord." },
+      { lv: 50, type: 'evo', stage: 'adulte', mile: true, name: 'Yumi adulte', line: "Une couronne d'étoiles… C'est vraiment moi, plus tard ?" },
+    ];
+    const byLv = Object.fromEntries(R.map(r => [r.lv, r]));
+
+    const BR = [{ k: 'gourmand', c: '#FFB547' }, { k: 'sportif', c: '#3DDC97' }, { k: 'savant', c: '#A98BFF' }];
+    const BRC = Object.fromEntries(BR.map(b => [b.k, b.c]));
+    const BR_HINT = { gourmand: 'Gourmand ? Continue à bien me nourrir. Surtout de fraises.', sportif: "Sportif ? Alors on joue plus souvent, d'accord ?", savant: "Savant ? Les anecdotes et les quiz, c'est la clé." };
+    const PEEK = { gourmand: 'Ces joues roses ! Je vais être craquant.', sportif: 'Le bandeau, la classe. Je vais courir partout.', savant: 'Des lunettes et une antenne. Je vais tout savoir.', adulte: "Une couronne d'étoiles… C'est vraiment moi, plus tard ?" };
+
+    const XP = [
+      { k: 'anecdote', ic: '📖', name: "L'anecdote du jour", sub: 'Une par jour, à lire avec lui', v: 40, br: 'savant', pose: 'saut', lines: ['+40 ! Apprendre, ça paie.', 'Une anecdote de plus dans ta tête. Et 40 XP dans la mienne.'] },
+      { k: 'quiz', ic: '🧠', name: 'Un quiz réussi', sub: "Le lendemain de l'anecdote", v: 30, br: 'savant', pose: 'celebrer', lines: ['+30. Tu as tout retenu, je suis fier de toi.', "Bonne réponse ! Tu m'impressionnes."] },
+      { k: 'plat', ic: '🍓', name: 'Son plat préféré', sub: "En ce moment : la fraise. Il a envie de sucré", v: 15, br: 'gourmand', pose: 'boing', lines: ['De la fraise ? Pour moi ? +15, et mon cœur avec.', 'Miam ! Par contre, le brocoli, oublie.', "Du sucré ! Tu lis dans mes pensées. +15."] },
+      { k: 'jeu', ic: '🎮', name: 'Une partie de jeu', sub: '6 / 15 jeux débloqués · selon ton score', v: [10, 25], br: 'sportif', pose: 'saut', lines: ['Belle partie ! +{n} XP.', '+{n}. On fait la revanche ?'] },
+      { k: 'calin', ic: '🤗', name: 'Un câlin', sub: '11 / 32 câlins débloqués', v: 5, pose: 'ecraser', lines: ['+5 XP. Mais pour moi, ça en vaut mille.', 'Encore un, pour la route ?'] },
+      { k: 'soin', ic: '🛁', name: 'Un soin', sub: 'Bain, brossage, pansement', v: 5, pose: 'secouer', lines: ['Tout propre ! +5, et je sens bon.', 'Un bain moussant, le grand luxe.'] },
+    ];
+
+    const ACH = [
+      { k: 'gourmet', ic: '🍽️', name: 'Fin gourmet', desc: 'Goûter 100 plats', cur: 54, tiers: [25, 100, 186], unit: 'plats', reward: '🪙 200 et le titre « Fin gourmet »', line: "Cinquante-quatre plats, et j'ai encore faim. C'est normal ?" },
+      { k: 'serie', ic: '🔥', name: 'Increvable', desc: "30 jours d'affilée", cur: WORLD.serie, tiers: [7, 30, 100], unit: "jours d'affilée", reward: '🪙 300 et une cheminée pour son coin', line: 'Douze jours ! Ne lâche rien, je compte sur toi.', pose: 'saut' },
+      { k: 'savoir', ic: '📚', name: 'Tête bien pleine', desc: 'Apprendre 50 anecdotes', cur: 47, tiers: [10, 50, 200], unit: 'anecdotes', reward: '🪙 250 et une bibliothèque pour son coin', line: 'Plus que trois. Je les ai déjà choisies, hihi.', mood: 'clin' },
+      { k: 'dressing', ic: '👗', name: 'Dressing de star', desc: 'Avoir 50 tenues', cnt: 'tenue', tiers: [10, 50, 412], unit: 'tenues', reward: '🪙 200 et un miroir pour son coin', line: 'Encore quelques tenues et je fais un défilé.' },
+      { k: 'jeux', ic: '🏆', name: 'Champion', desc: 'Débloquer 10 jeux', cnt: 'jeu', tiers: [5, 10, 15], unit: 'jeux', reward: '🪙 200 et une coupe pour son coin', line: 'Je gagne à tous les jeux. Bon, presque.', mood: 'clin' },
+      { k: 'calins', ic: '🤗', name: 'Pot de colle', desc: 'Débloquer 20 câlins', cnt: 'calin', tiers: [10, 20, 32], unit: 'câlins', reward: '🪙 150 et un câlin secret', line: 'Des câlins, encore des câlins. Il en reste plein.', pose: 'ecraser' },
+      { k: 'matin', ic: '⏰', name: 'Lève-tôt', desc: 'Lire 10 anecdotes avant 9 h', cur: 4, tiers: [10, 30, 100], unit: 'anecdotes avant 9 h', reward: '🪙 100 et un réveil pour son coin', line: "Il est 8 h 42. Tu sais ce qu'il te reste à faire.", scene: 'cafe' },
+      { k: 'brocoli', ic: '🥦', name: 'Ennemi juré', desc: 'Lui proposer du brocoli 5 fois', cur: 2, tiers: [5], unit: 'fois', reward: '🪙 50 et sa grimace la plus drôle', line: 'Pourquoi tu me fais ça ? Pourquoi ?', scene: 'nuage' },
+      { k: 'nid', ic: '🏠', name: 'Petit nid', desc: 'Installer 5 meubles dans son coin', cur: 5, tiers: [5], unit: 'meubles', reward: '🪙 100', line: 'Mon coin est trop douillet. Merci !', pose: 'celebrer' },
+      { k: 'bavard', ic: '💬', name: 'Bavard', desc: 'Discuter 100 fois avec lui', cur: 100, tiers: [100], unit: 'conversations', reward: '🪙 100', line: 'Cent conversations. On est potes, officiellement.', pose: 'salut' },
+      { k: 'secret', ic: '🌙', name: 'Succès secret', desc: 'Il paraît que ça se passe la nuit…', secret: true, line: 'Je ne dirai rien. Même sous les chatouilles.', scene: 'siffle' },
+    ];
+    const curOf = (a) => a.cnt ? st.counts[a.cnt] : a.cur;
+    const goalOf = (a) => a.tiers.find(n => n > curOf(a)) ?? a.tiers[a.tiers.length - 1];
+    const doneOf = (a) => !a.secret && curOf(a) >= a.tiers[a.tiers.length - 1];
+    const tierCol = (a, i) => a.tiers.length === 1 ? '#3DDC97' : ['#D9925A', '#C9D1E0', '#FFC93D'][i];
+    const tierName = (a, i) => a.tiers.length === 1 ? 'Unique' : ['Bronze', 'Argent', 'Or'][i];
+
+    /* Outils */
+    const toReach = (n) => { if (n <= st.level) return 0; let s = need(st.level) - st.xp; for (let l = st.level + 1; l < n; l++) s += need(l); return s };
+    const eta = (x) => { const d = Math.ceil(x / 150); if (d <= 1) return "faisable aujourd'hui"; if (d < 14) return `environ ${d} jours à ton rythme`; if (d < 60) return `environ ${Math.round(d / 7)} semaines à ton rythme`; return `environ ${Math.round(d / 30)} mois à ton rythme` };
+    const drop = (root) => root && root.querySelectorAll('.yumi.live').forEach(el => { if (typeof LIVE !== 'undefined') { const i = LIVE.indexOf(el._blob); if (i > -1) LIVE.splice(i, 1) } });
+    const live = (host, stage, opts) => { drop(host); return liveEvo(host, stage, opts) };
+    const hero = () => $('niveaux-me').querySelector('.yumi');
+    const wearOpts = () => st.wear ? OUT[st.wear] : {};
+    const heroStage = () => st.level >= 50 ? 'adulte' : st.level >= 25 ? lead() : 'enfant';
+    const mountHero = () => live($('niveaux-me'), heroStage(), { size: 58, mood: 'heureux', ...wearOpts() });
+    const relTo = (el) => { const s = scr.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height } };
+
+    /* Yumi réagit dans l'en-tête */
+    let sayT = 0, sceneT = 0;
+    function react({ line, mood = 'heureux', rim = 'calm', pose, scene, ms = 3800 } = {}) {
+      const y = hero(); if (!y) return;
+      clearTimeout(sceneT);
+      if (scene) { y._blob.setScene(scene); sceneT = setTimeout(() => { const h = hero(); if (h) { h._blob.setScene(null); setMood(h, 'heureux', 'calm') } }, ms) }
+      else { if (y.dataset.scene) y._blob.setScene(null); setMood(y, mood, rim) }
+      if (pose) playPose(y, pose);
+      const b = $('niveaux-say'); clearTimeout(sayT);
+      if (line) { b.textContent = line; b.classList.add('show') }
+      sayT = setTimeout(() => { if (line) b.classList.remove('show'); const h = hero(); if (h && !h.dataset.scene) setMood(h, 'heureux', 'calm') }, ms);
+    }
+
+    /* Une ligne du chemin */
+    const icon = (r, size = 34) => {
+      if (r.out) return evo('enfant', { size, mood: 'heureux', ...OUT[r.out] });
+      if (r.type === 'evo') return evo(r.stage, { size, mood: 'heureux' });
+      return `<span>${r.type === 'pieces' ? '🪙' : r.ic}</span>`;
+    };
+    const stateOf = (lv) => lv > st.level ? (lv === st.level + 1 ? 'locked next' : 'locked') : (st.claimed.has(lv) ? 'claimed' : 'ready');
+    const railOf = (lv) => lv < st.level ? 'past' : lv === st.level ? 'cur' : 'fut';
+    const typeLabel = (r) => r.type === 'tenue' && r.coins ? 'Tenue + pièces' : TY[r.type].lab;
+    function rowInner(r, s) {
+      const t = TY[r.type];
+      const coins = r.coins ? `<small class="gold">${r.type === 'pieces' ? '' : '+ '}🪙 ${fmt(r.coins)}</small>` : '';
+      const nxt = s === 'locked next' ? `<small>Encore ${fmt(toReach(r.lv))} XP</small>` : '';
+      const tail = s === 'claimed' ? '<span class="nv-ok" aria-label="Récupérée">✓</span>' : s.startsWith('locked') ? '<span class="nv-lock" aria-hidden="true">🔒</span>' : '';
+      const claim = s === 'ready' ? `<button class="nv-claim" data-claim="${r.lv}">Récupérer</button>` : '';
+      return `<span class="nv-node${r.type === 'evo' ? ' dia' : ''}"><span>${r.lv}</span></span>
+        <div class="nv-rw" role="button" tabindex="0" data-open="${r.lv}" aria-label="Niveau ${r.lv} : ${r.name}">
+          <span class="nv-ic" style="background:${t.bg}">${icon(r)}</span>
+          <span class="nv-tx"><span class="nv-ty" style="color:${t.fg}">${typeLabel(r)}${r.rare ? '<span class="nv-rare">Rare</span>' : ''}</span><b>${r.name}</b>${coins}${nxt}</span>
+          ${tail}${claim}
+        </div>`;
+    }
+    const ROW = {}, SIG = {};
+    function paint(lv) {
+      const el = ROW[lv]; if (!el) return;
+      const s = stateOf(lv), key = s + (s === 'locked next' ? toReach(lv) : '');
+      el.className = `nv-lv ${railOf(lv)} ${s}`;
+      el.style.setProperty('--p', lv === st.level ? (st.xp / need(st.level)).toFixed(3) : 0);
+      if (SIG[lv] !== key) { SIG[lv] = key; el.innerHTML = rowInner(byLv[lv], s) }
+    }
+    const addRow = (lv, parent) => { const d = document.createElement('div'); d.id = 'niveaux-lv-' + lv; ROW[lv] = d; parent.append(d); paint(lv) };
+
+    /* Construction du chemin */
+    const road = $('niveaux-road');
+    road.innerHTML = `
+      <div class="nv-lv gap past"><span class="nv-node sm"></span><button class="nv-more" data-tog="early" aria-expanded="false"><span>Niveaux 1 à 10 · tout est récupéré</span><i>▾</i></button></div>
+      <div class="nv-group" id="niveaux-early" hidden></div>
+      <div class="nv-group" id="niveaux-main"></div>
+      <div class="nv-lv gap fut"><span class="nv-node sm"></span><button class="nv-more" data-tog="late" aria-expanded="false"><span>Voir les niveaux 31 à 49</span><i>▾</i></button></div>
+      <div class="nv-group" id="niveaux-late" hidden></div>
+      <div class="nv-lv fut end nv-mile" id="niveaux-lv-50"><span class="nv-node dia"><span>50</span></span>
+        <div class="nv-evo nv-evo50">
+          <div class="tag">Évolution · niveau 50</div>
+          <h3>Yumi adulte</h3>
+          <div class="nv-pv" role="button" tabindex="0" data-peek="50" aria-label="Voir Yumi adulte en couleur"><div class="nv-pvh" id="niveaux-pv50"></div><span class="nv-pl" id="niveaux-pl50">🔒 Niveau 50</span></div>
+          <p>Sa forme adulte, couronne d'étoiles comprise. Il garde un petit quelque chose de son adolescence.</p>
+          <div class="nv-need" id="niveaux-need50"></div>
+          <button class="nv-peek" data-peek="50">👀 Voir en couleur</button>
+        </div>
+      </div>
+      <div class="nv-cos" role="button" tabindex="0" data-cosmic aria-label="Une forme secrète">
+        <div class="nv-cos-y">${evo('cosmique', { size: 50, cls: 'locked' })}<span>?</span></div>
+        <div><b>Et après le niveau 50 ?</b><small>Les niveaux continuent, avec une récompense à chaque fois. Et on raconte qu'une forme très rare existe…</small></div>
+      </div>`;
+    const early = $('niveaux-early'), main = $('niveaux-main'), late = $('niveaux-late');
+    for (let l = 1; l <= 10; l++) addRow(l, early);
+    for (let l = 11; l <= 30; l++) {
+      if (l !== 25) { addRow(l, main); continue }
+      main.insertAdjacentHTML('beforeend', `<div class="nv-lv fut nv-mile" id="niveaux-lv-25"><span class="nv-node dia"><span>25</span></span>
+        <div class="nv-evo">
+          <div class="tag">Évolution · niveau 25</div>
+          <h3>Yumi devient ado</h3>
+          <div class="nv-pv" role="button" tabindex="0" data-peek="25" aria-label="Voir Yumi ado en couleur"><div class="nv-pvh" id="niveaux-pv25"></div><span class="nv-pl" id="niveaux-pl25">🔒 Niveau 25</span></div>
+          <div class="nv-br">${BR.map(b => `<button class="nv-bb" data-br="${b.k}" style="--c:${b.c}">${evo(b.k, { size: 30, cls: 'locked' })}<span>${STAGES[b.k].nom}</span><b id="niveaux-pc-${b.k}"></b></button>`).join('')}</div>
+          <div class="nv-split">${BR.map(b => `<span id="niveaux-sp-${b.k}" style="background:${b.c}"></span>`).join('')}</div>
+          <p id="niveaux-lean"></p>
+          <div class="nv-need" id="niveaux-need25"></div>
+          <button class="nv-peek" data-peek="25">👀 Voir en couleur</button>
+        </div>
+      </div>`);
+    }
+    for (let l = 31; l <= 49; l++) addRow(l, late);
+
+    const mountPreview = (n) => {
+      const stage = n === 25 ? st.sel : 'adulte';
+      const open = st.level >= n;
+      live($('niveaux-pv' + n), stage, { size: n === 25 ? 96 : 100, mood: open ? 'heureux' : 'neutre', cls: open ? '' : 'locked' });
+      $('niveaux-pl' + n).textContent = open ? '✓ Débloquée' : '🔒 Niveau ' + n;
+      if (n === 25) S.querySelectorAll('.nv-bb').forEach(b => b.classList.toggle('on', b.dataset.br === st.sel));
+    };
+
+    const lead = () => { const p = shares(); return BR.reduce((a, b) => p[b.k] > p[a.k] ? b : a).k };
+    /* Penchants de l'ado (pourcentages arrondis, somme 100) */
+    function shares() {
+      const tot = BR.reduce((s, b) => s + st.br[b.k], 0);
+      const rows = BR.map(b => { const v = st.br[b.k] / tot * 100; return { k: b.k, n: Math.floor(v), r: v - Math.floor(v) } });
+      let rest = 100 - rows.reduce((s, x) => s + x.n, 0);
+      [...rows].sort((a, b) => b.r - a.r).forEach(x => { if (rest > 0) { x.n++; rest-- } });
+      return Object.fromEntries(rows.map(x => [x.k, x.n]));
+    }
+
+    /* Tout ce qui dépend de l'état */
+    function updateAll() {
+      const nd = need(st.level);
+      $('niveaux-lvl').textContent = `Niveau ${st.level}`;
+      $('niveaux-sub').textContent = st.level < 25 ? `${STAGES.enfant.nom} · ado au niveau 25` : st.level < 50 ? 'Ado · adulte au niveau 50' : 'Adulte · et ça continue';
+      $('niveaux-xpfill').style.width = (st.xp / nd * 100).toFixed(1) + '%';
+      $('niveaux-xptxt').textContent = `${fmt(st.xp)} / ${fmt(nd)} XP`;
+      $('niveaux-left').textContent = `encore ${fmt(nd - st.xp)}`;
+      Object.keys(ROW).forEach(l => paint(+l));
+      for (const n of [25, 50]) {
+        const x = toReach(n);
+        $('niveaux-need' + n).textContent = x ? `Encore ${fmt(x)} XP · ${eta(x)}` : 'Évolution débloquée !';
+        $('niveaux-lv-' + n).className = `nv-lv ${railOf(n)} nv-mile${n === 50 ? ' end' : ''}`;
+      }
+      const p = shares(), top = BR.find(b => b.k === lead());
+      BR.forEach(b => { $('niveaux-pc-' + b.k).textContent = `${p[b.k]} %`; $('niveaux-sp-' + b.k).style.width = p[b.k] + '%' });
+      $('niveaux-lean').innerHTML = `Pour l'instant, il penche du côté <b style="color:${top.c}">${STAGES[top.k].nom}</b> (${p[top.k]} %). Ce que tu fais avec lui décide de qui il deviendra : plats, jeux ou anecdotes.`;
+      if (st.shown !== heroStage()) { st.shown = heroStage(); mountHero(); mountPreview(25); mountPreview(50) }
+      renderAch();
+    }
+
+    /* Pièces qui volent jusqu'au compteur */
+    function rollCoins(to) {
+      const from = st.coins, t0 = performance.now(), el = $('niveaux-coins-n'), pill = $('niveaux-coins');
+      st.coins = to; pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
+      const step = (now) => { const k = Math.max(0, Math.min(1, (now - t0) / 700)), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(step) };
+      requestAnimationFrame(step);
+    }
+    function flyCoins(src, amount) {
+      const a = relTo(src), b = relTo($('niveaux-coins')), x0 = a.x + a.w / 2, y0 = a.y + a.h / 2, x1 = b.x + 14, y1 = b.y + b.h / 2;
+      for (let i = 0; i < 9; i++) {
+        const c = document.createElement('span'), ox = (Math.random() - .5) * 70, oy = (Math.random() - .5) * 26;
+        c.className = 'nv-fly'; c.textContent = '🪙'; c.style.left = (x0 + ox - 9) + 'px'; c.style.top = (y0 + oy - 9) + 'px';
+        scr.append(c);
+        setTimeout(() => { c.style.transform = `translate(${x1 - x0 - ox}px, ${y1 - y0 - oy}px) scale(.55)`; c.style.opacity = '.15' }, 40 + i * 55);
+        setTimeout(() => c.remove(), 900 + i * 55);
+      }
+      setTimeout(() => rollCoins(st.coins + amount), 640);
+    }
+    function toast(ic, title, sub) {
+      const t = $('niveaux-toast');
+      t.innerHTML = `<span class="ic">${ic}</span><span><b>${title}</b><small>${sub}</small></span>`;
+      t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+    function floatPlus(el, txt) {
+      const a = relTo(el), f = document.createElement('span');
+      f.className = 'nv-plus'; f.textContent = txt; f.style.left = (a.x + a.w - 78) + 'px'; f.style.top = (a.y + 2) + 'px';
+      scr.append(f); setTimeout(() => f.remove(), 1000);
+    }
+
+    /* Récupérer une récompense */
+    function claim(lv, src) {
+      if (stateOf(lv) !== 'ready') return;
+      const r = byLv[lv];
+      st.claimed.add(lv);
+      if (r.type in st.counts) st.counts[r.type]++;
+      if (src.classList.contains('nv-claim')) { src.classList.add('go'); src.textContent = 'Et voilà !' }
+      if (r.coins) flyCoins(src, r.coins);
+      if (r.out) { st.wear = r.out; mountHero() }
+      react({ line: r.line, mood: 'heureux', rim: 'joy', pose: 'celebrer', ms: 4200 });
+      setTimeout(() => {
+        paint(lv); renderAch();
+        const sub = TY[r.type].place() + (r.coins && r.type !== 'pieces' ? ` · + 🪙 ${fmt(r.coins)}` : '');
+        toast(r.out ? '✨' : r.type === 'pieces' ? '🪙' : r.ic, r.type === 'pieces' ? `+ ${fmt(r.coins)} pièces` : r.name, sub);
+      }, 700);
+    }
+
+    /* Feuille du bas */
+    const sheet = $('niveaux-sheet'), veil = $('niveaux-veil'), sheetIn = $('niveaux-sheet-in');
+    const openSheet = () => { sheet.scrollTop = 0; sheet.classList.add('open'); veil.classList.add('open') };
+    const closeSheet = () => { sheet.classList.remove('open'); veil.classList.remove('open'); setTimeout(() => { if (!sheet.classList.contains('open')) { drop(sheetIn); sheetIn.innerHTML = '' } }, 360) };
+    const quote = (line, mood = 'heureux') => `<div class="nv-quote">${yumi({ size: 30, mood, rim: 'joy', rimW: 3 })}<p>${line}</p></div>`;
+
+    function openReward(lv) {
+      const r = byLv[lv]; if (!r) return;
+      const s = stateOf(lv), t = TY[r.type], withYumi = r.out || r.type === 'evo';
+      let status, act;
+      if (s === 'claimed') { status = r.type === 'evo' ? `Évolution atteinte au niveau ${lv}.` : `Récompense récupérée au niveau ${lv}.`; act = '<button class="nv-ghost" data-close>Fermer</button>' }
+      else if (s === 'ready') { status = `Tu as atteint le niveau ${lv}. Cette récompense est à toi !`; act = `<button class="nv-primary" data-claim="${lv}">Récupérer</button>` }
+      else { const x = toReach(lv), on = st.remind.has(lv); status = `Se débloque au niveau ${lv}. Encore ${fmt(x)} XP, ${eta(x)}.`; act = `<button class="nv-ghost${on ? ' on' : ''}" data-remind="${lv}">${on ? '🔔 Rappel activé' : '🔔 Me prévenir au niveau ' + lv}</button>` }
+      drop(sheetIn);
+      sheetIn.innerHTML = `${withYumi ? '<div class="nv-pvy" id="niveaux-sheet-y"></div>' : `<div class="nv-pve" style="background:${t.bg}">${r.type === 'pieces' ? '🪙' : r.ic}</div>`}
+        <div class="nv-sh-ty" style="color:${t.fg}">${typeLabel(r)} · niveau ${lv}${r.rare ? ' · rare' : ''}</div>
+        <h3>${r.name}</h3>
+        ${r.coins ? `<div class="nv-sh-c">${r.type === 'pieces' ? '' : '+ '}🪙 ${fmt(r.coins)}</div>` : ''}
+        ${quote(r.line)}
+        <p class="nv-sh-st">${status}</p>
+        <div class="nv-sh-act">${act}</div>`;
+      if (withYumi) { const y = live($('niveaux-sheet-y'), r.type === 'evo' ? r.stage : 'enfant', { size: 104, mood: 'heureux', ...(r.out ? OUT[r.out] : {}) }); setTimeout(() => playPose(y, 'salut'), 260) }
+      openSheet();
+      react({ mood: s === 'ready' ? 'surpris' : 'curieux', rim: s === 'ready' ? 'joy' : 'calm', ms: 2400 });
+    }
+
+    const ring = (f, dashed, done) => `<svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="none" stroke="#262833" stroke-width="5"${dashed ? ' stroke-dasharray="4 5"' : ''}/>${f > 0 ? `<circle cx="28" cy="28" r="24" fill="none" stroke="${done ? '#3DDC97' : 'url(#niveaux-ring)'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(150.8 * f).toFixed(1)} 151"/>` : ''}</svg>`;
+    function openAch(k) {
+      const a = ACH.find(x => x.k === k); if (!a) return;
+      drop(sheetIn);
+      if (a.secret) {
+        sheetIn.innerHTML = `<div class="nv-bigring">${ring(0, true)}<span>${a.ic}</span></div>
+          <div class="nv-sh-ty" style="color:#B9A9FF">Succès secret</div><h3>???</h3>
+          <p class="nv-sh-st">${a.desc} Personne ne sait vraiment comment l'obtenir. Enfin, presque personne.</p>
+          ${quote(a.line, 'clin')}<div class="nv-sh-act" style="margin-top:12px"><button class="nv-ghost" data-close>Fermer</button></div>`;
+      } else {
+        const c = curOf(a), g = goalOf(a), d = doneOf(a);
+        sheetIn.innerHTML = `<div class="nv-bigring">${ring(d ? 1 : c / g, false, d)}<span>${a.ic}</span></div>
+          <div class="nv-sh-ty" style="color:${d ? '#74E8B6' : '#93B3FF'}">${d ? 'Succès obtenu' : 'Succès en cours'}</div>
+          <h3>${a.name}</h3><p class="nv-sh-st" style="margin:2px 0 0">${a.desc}</p>
+          <div class="nv-pgb"><div class="bar"><span style="width:${Math.min(100, c / g * 100)}%;background:${d ? 'var(--green)' : 'linear-gradient(90deg,var(--blue),var(--pink))'}"></span></div>${fmt(c)} / ${fmt(g)}</div>
+          <ul class="nv-tl">${a.tiers.map((n, i) => `<li><i style="background:${tierCol(a, i)}"></i><span>${tierName(a, i)} · ${fmt(n)} ${a.unit}</span>${c >= n ? '<b>✓</b>' : `<small>${fmt(c)} / ${fmt(n)}</small>`}</li>`).join('')}</ul>
+          <p class="nv-sh-rw">${d ? 'Récompense obtenue' : 'Au prochain palier'} : ${a.reward}</p>
+          ${quote(a.line, a.mood || 'heureux')}
+          <div class="nv-sh-act" style="margin-top:12px"><button class="nv-ghost" data-close>Fermer</button></div>`;
+      }
+      openSheet();
+      react({ mood: a.mood || 'heureux', rim: 'joy', pose: a.pose, scene: a.scene, ms: 3400 });
+    }
+
+    /* Succès */
+    function renderAch() {
+      const done = ACH.filter(doneOf).length;
+      $('niveaux-ach-n').textContent = `${done} sur ${ACH.length} obtenus`;
+      const list = ACH.filter(a => st.filter === 'tous' ? true : st.filter === 'ok' ? doneOf(a) : !doneOf(a));
+      $('niveaux-ach').innerHTML = list.map((a, i) => {
+        if (a.secret) return `<button class="nv-b secret" data-ach="${a.k}" style="animation-delay:${i * 25}ms"><span class="nv-ring">${ring(0, true)}<span>${a.ic}</span></span><b>${a.name}</b><small>${a.desc}</small><span class="pg">? / ?</span></button>`;
+        const c = curOf(a), g = goalOf(a), d = doneOf(a), reached = a.tiers.filter(n => c >= n).length;
+        return `<button class="nv-b${d ? ' done' : ''}" data-ach="${a.k}" style="animation-delay:${i * 25}ms"><span class="nv-ring">${ring(d ? 1 : Math.min(1, c / g), false, d)}<span>${a.ic}</span>${d ? '<em>✓</em>' : ''}</span><b>${a.name}</b><small>${a.desc}</small><span class="pg">${d ? 'Obtenu' : `${fmt(c)} / ${fmt(g)}`}</span><span class="nv-tiers">${a.tiers.map((n, j) => `<i${j < reached ? ` style="background:${tierCol(a, j)}"` : ''}></i>`).join('')}</span></button>`;
+      }).join('');
+    }
+
+    /* Gagner de l'XP (simulation) et passage de niveau */
+    $('niveaux-xp').innerHTML = XP.map(x => `<button class="nv-x" data-x="${x.k}"><span class="em">${x.ic}</span><span class="tx"><b>${x.name}</b><small>${x.sub}</small>${x.br ? `<span class="nv-tg" style="color:${BRC[x.br]}"><i></i>Penchant : ${STAGES[x.br].nom}</span>` : ''}</span><span class="v${Array.isArray(x.v) ? ' sm' : ''}">${Array.isArray(x.v) ? `+${x.v[0]} à +${x.v[1]}` : '+' + x.v}</span></button>`).join('');
+    function gain(k, el) {
+      const x = XP.find(o => o.k === k);
+      const n = Array.isArray(x.v) ? x.v[0] + Math.round(Math.random() * (x.v[1] - x.v[0])) : x.v;
+      floatPlus(el, `+${n} XP`);
+      el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 450);
+      if (x.br) st.br[x.br] += 2;
+      x.i = ((x.i ?? -1) + 1) % x.lines.length;
+      st.xp += n;
+      let up = 0;
+      while (st.xp >= need(st.level)) { st.xp -= need(st.level); st.level++; up = st.level }
+      updateAll();
+      if (up) { setTimeout(() => levelUp(up), 450); return }
+      const rim = { savant: 'think', gourmand: 'warn', sportif: 'done' }[x.br] || 'joy';
+      react({ line: x.lines[x.i].replace('{n}', n), mood: 'heureux', rim, pose: x.pose });
+    }
+    const up = $('niveaux-up');
+    function levelUp(lv) {
+      const r = byLv[lv];
+      $('niveaux-up-t').textContent = `Niveau ${lv} !`;
+      $('niveaux-up-rw').innerHTML = r ? `<span class="nv-ic" style="background:${TY[r.type].bg}">${icon(r, 36)}</span><span><small>Nouvelle récompense</small><b>${r.name}</b></span>` : '';
+      $('niveaux-up-go').dataset.lv = lv;
+      const conf = $('niveaux-conf'), cols = ['#5B8CFF', '#8B6CFF', '#F58AD9', '#FFB547', '#3DDC97'];
+      conf.innerHTML = Array.from({ length: 34 }, (_, i) => `<i style="left:${(Math.random() * 100).toFixed(1)}%;background:${cols[i % 5]};animation-duration:${(1.8 + Math.random() * 1.4).toFixed(2)}s;animation-delay:${(Math.random() * .6).toFixed(2)}s;rotate:${Math.round(Math.random() * 180)}deg"></i>`).join('');
+      up.classList.add('open');
+      const stage = r && r.type === 'evo' ? (lv === 25 ? lead() : r.stage) : heroStage();
+      const y = live($('niveaux-up-y'), stage, { size: 124, mood: 'heureux', rim: 'joy', ...(r && r.out ? OUT[r.out] : wearOpts()) });
+      setTimeout(() => playPose(y, 'celebrer'), 300);
+      react({ mood: 'heureux', rim: 'joy', pose: 'celebrer', ms: 2000 });
+    }
+    const closeUp = () => { up.classList.remove('open'); setTimeout(() => { drop($('niveaux-up-y')); $('niveaux-up-y').innerHTML = ''; $('niveaux-conf').innerHTML = '' }, 320) };
+
+    /* Navigation */
+    const stick = $('niveaux-stick');
+    function scrollToEl(el) {
+      const b = body.getBoundingClientRect(), r = el.getBoundingClientRect();
+      body.scrollTo({ top: body.scrollTop + r.top - b.top - stick.offsetHeight - 10, behavior: 'smooth' });
+    }
+    function toggleGroup(which, force) {
+      const g = $('niveaux-' + which), btn = S.querySelector(`[data-tog="${which}"]`);
+      g.hidden = force === undefined ? !g.hidden : !force;
+      btn.setAttribute('aria-expanded', String(!g.hidden));
+      btn.querySelector('span').textContent = which === 'early' ? (g.hidden ? 'Niveaux 1 à 10 · tout est récupéré' : 'Masquer les niveaux 1 à 10') : (g.hidden ? 'Voir les niveaux 31 à 49' : 'Masquer les niveaux 31 à 49');
+      btn.querySelector('i').textContent = g.hidden ? '▾' : '▴';
+      return !g.hidden;
+    }
+    function goToLevel(lv) {
+      if (lv <= 10 && $('niveaux-early').hidden) toggleGroup('early', true);
+      if (lv >= 31 && lv <= 49 && $('niveaux-late').hidden) toggleGroup('late', true);
+      const el = ROW[lv] || $('niveaux-lv-' + lv); if (!el) return;
+      scrollToEl(el); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+      setTimeout(() => el.classList.remove('flash'), 2200);
+    }
+    const SECS = ['niveaux-sec-road', 'niveaux-sec-xp', 'niveaux-sec-ach'], chips = [...S.querySelectorAll('.nv-chip')];
+    const setChip = (id) => chips.forEach(c => c.classList.toggle('on', c.dataset.go === id));
+    let chipLock = 0;
+    body.addEventListener('scroll', () => {
+      if (performance.now() < chipLock) return;
+      const lim = body.getBoundingClientRect().top + stick.offsetHeight + 40;
+      let cur = SECS[0]; for (const id of SECS) if ($(id).getBoundingClientRect().top <= lim) cur = id;
+      setChip(cur);
+    }, { passive: true });
+
+    /* Aperçus d'évolution */
+    const peekT = {};
+    function peek(n) {
+      const y = $('niveaux-pv' + n).querySelector('.yumi'); if (!y) return;
+      const stage = n === 25 ? st.sel : 'adulte';
+      clearTimeout(peekT[n]);
+      y.classList.remove('locked'); $('niveaux-pl' + n).textContent = 'Aperçu';
+      setMood(y, 'heureux', STAGES[stage].rim); playPose(y, 'salut');
+      react({ line: PEEK[stage], mood: 'surpris', rim: 'joy', pose: 'saut' });
+      peekT[n] = setTimeout(() => { if (st.level >= n) { $('niveaux-pl' + n).textContent = '✓ Débloquée'; return } y.classList.add('locked'); setMood(y, 'neutre', STAGES[stage].rim); $('niveaux-pl' + n).textContent = '🔒 Niveau ' + n }, 2800);
+    }
+
+    /* Clics */
+    const TAPS = [() => `Niveau ${st.level}, et toutes mes dents. Enfin, je n'en ai pas.`, () => 'Au niveau 25, je deviens ado. Je te préviens, je serai pénible.', () => 'Une récompense à chaque niveau. Je suis gâté, hein ?', () => 'Hé ! Ça chatouille.'];
+    S.addEventListener('click', (e) => {
+      const t = e.target.closest('[data-claim],[data-remind],[data-close],[data-open],[data-go],[data-x],[data-ach],[data-seg],[data-br],[data-peek],[data-tog],[data-cosmic],#niveaux-me,#niveaux-up-go,#niveaux-up-x');
+      if (!t || !S.contains(t)) return;
+      const d = t.dataset;
+      if (d.claim) { e.stopPropagation(); const inSheet = sheet.contains(t); claim(+d.claim, t); if (inSheet) closeSheet(); return }
+      if (d.remind) {
+        const lv = +d.remind, on = !st.remind.has(lv);
+        on ? st.remind.add(lv) : st.remind.delete(lv);
+        t.classList.toggle('on', on); t.textContent = on ? '🔔 Rappel activé' : '🔔 Me prévenir au niveau ' + lv;
+        react(on ? { line: "Promis, je te préviens. Je n'oublie jamais rien.", mood: 'clin', rim: 'joy', pose: 'pop' } : { line: 'D\'accord, pas de rappel. Je garde la surprise.', mood: 'neutre' });
+        return;
+      }
+      if (d.close !== undefined) { closeSheet(); return }
+      if (d.open) { openReward(+d.open); return }
+      if (d.go) { setChip(d.go); chipLock = performance.now() + 700; scrollToEl($(d.go)); return }
+      if (d.x) { gain(d.x, t); return }
+      if (d.ach) { openAch(d.ach); return }
+      if (d.seg) { st.filter = d.seg; S.querySelectorAll('[data-seg]').forEach(b => b.classList.toggle('on', b === t)); renderAch(); return }
+      if (d.br) { st.sel = d.br; clearTimeout(peekT[25]); mountPreview(25); const y = $('niveaux-pv25').querySelector('.yumi'); setTimeout(() => playPose(y, 'boing'), 50); react({ line: BR_HINT[d.br], mood: 'curieux', rim: STAGES[d.br].rim }); return }
+      if (d.peek) { peek(+d.peek); return }
+      if (d.tog) {
+        const open = toggleGroup(d.tog);
+        if (open) react(d.tog === 'early' ? { line: "Mes souvenirs… J'étais si petit.", mood: 'reflechi' } : { line: "Tout ça à débloquer ? On n'a pas fini, toi et moi.", mood: 'surpris', pose: 'saut' });
+        return;
+      }
+      if (d.cosmic !== undefined) {
+        const box = t; box.classList.add('peek'); const y = box.querySelector('.yumi'); y.classList.remove('locked');
+        setTimeout(() => { y.classList.add('locked'); box.classList.remove('peek') }, 900);
+        react({ line: "Chut. C'est un secret entre nous.", scene: 'siffle', ms: 3200 });
+        return;
+      }
+      if (t.id === 'niveaux-me') { react({ line: TAPS[st.tap++ % TAPS.length](), mood: 'surpris', rim: 'joy', pose: 'saut' }); return }
+      if (t.id === 'niveaux-up-go') { const lv = +t.dataset.lv; closeUp(); setTimeout(() => goToLevel(lv), 200); return }
+      if (t.id === 'niveaux-up-x') { closeUp(); return }
+    });
+    S.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('#s-niveaux [role="button"]')) { e.preventDefault(); e.target.click() }
+      if (e.key === 'Escape') { closeSheet(); if (up.classList.contains('open')) closeUp() }
+    });
+
+    /* Départ */
+    st.shown = heroStage(); mountHero();
+    mountPreview(25); mountPreview(50);
+    $('niveaux-coins-n').textContent = fmt(st.coins);
+    updateAll();
+    setTimeout(() => react({ line: "Ta récompense du niveau 14 t'attend. Vas-y, récupère-la !", mood: 'heureux', pose: 'salut', ms: 4600 }), 700);
+  })();</script>
+</section>

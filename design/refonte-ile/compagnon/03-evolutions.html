@@ -1,0 +1,663 @@
+<section class="shot" id="s-evolutions">
+  <h2>3 · Évolutions</h2>
+  <div class="phone"><div class="scr"><div class="island"></div>
+    <div class="status"><span>8:42</span><span>●●● ▮</span></div>
+    <div class="body" id="evolutions-body">
+      <div class="hdr"><span class="name">Évolutions</span><span class="pill">⭐ Niv. 14</span></div>
+
+      <div class="evolutions-sum">
+        <div class="evolutions-sumtop">
+          <div><small>Stade actuel</small><b>Enfant</b></div>
+          <div class="evolutions-next"><small>Prochaine évolution</small><b>Ado · niv. 25</b></div>
+        </div>
+        <div class="evolutions-xp"><span>Niveau 14</span><span class="muted">340 / 500 XP</span></div>
+        <div class="bar"><span style="width:68%;background:linear-gradient(90deg,var(--blue),var(--pink))"></span></div>
+        <button class="evolutions-track" id="evolutions-track" aria-label="Encore 11 niveaux avant l'évolution">
+          <span class="evolutions-dots" id="evolutions-dots"></span>
+          <span class="evolutions-tlab"><span>Niv. 10</span><b>Encore 11 niveaux</b><span>Niv. 25</span></span>
+        </button>
+        <button class="evolutions-cta" id="evolutions-cta">✨ Voir le moment d'évolution</button>
+      </div>
+
+      <div class="sec">L'arbre d'évolution <small>Touche un stade</small></div>
+      <div class="evolutions-tree">
+        <button class="evolutions-node done" data-st="bebe"><span class="evolutions-ok">✓</span><span class="evolutions-y" id="evolutions-y-bebe"></span><b>Bébé</b><small>Niveau 1</small></button>
+        <span class="evolutions-ln done"></span>
+        <button class="evolutions-node cur" data-st="enfant"><span class="evolutions-here">Tu es ici</span><span class="evolutions-y" id="evolutions-y-enfant"></span><b>Enfant</b><small>Niveau 10 · il est niv. 14</small></button>
+        <div class="evolutions-prog"><span class="evolutions-ln"><i></i></span><span class="evolutions-plab"><b>Ado au niv. 25</b>encore 11 niveaux</span></div>
+        <svg class="evolutions-fork" id="evolutions-fork" viewBox="0 0 286 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+        <div class="evolutions-branches">
+          <button class="evolutions-node br" data-st="gourmand" style="--c:#FFB547;--ct:#FFB547"><span class="evolutions-lead">En tête</span><span class="evolutions-y" id="evolutions-y-gourmand"></span><b>Gourmand</b><small class="evolutions-pct" data-pct="gourmand">62 %</small></button>
+          <button class="evolutions-node br" data-st="sportif" style="--c:#3DDC97;--ct:#3DDC97"><span class="evolutions-lead">En tête</span><span class="evolutions-y" id="evolutions-y-sportif"></span><b>Sportif</b><small class="evolutions-pct" data-pct="sportif">23 %</small></button>
+          <button class="evolutions-node br" data-st="savant" style="--c:#8B6CFF;--ct:#B9A6FF"><span class="evolutions-lead">En tête</span><span class="evolutions-y" id="evolutions-y-savant"></span><b>Savant</b><small class="evolutions-pct" data-pct="savant">15 %</small></button>
+        </div>
+        <svg class="evolutions-fork" id="evolutions-merge" viewBox="0 0 286 30" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+        <div class="evolutions-choose">
+          <b class="evolutions-ct">Sa branche dépend de toi</b>
+          <p>Au niveau 25, il devient ado. Sa branche dépend de la façon dont tu t'occupes de lui d'ici là : tout peut encore changer.</p>
+          <button class="evolutions-row" data-st="gourmand"><span class="evolutions-ri" style="background:rgba(255,181,71,.16)">🍰</span><span class="evolutions-rt"><span class="evolutions-rn"><b>Gourmand</b><b data-pct="gourmand" style="color:#FFB547">62 %</b></span><span class="bar"><span data-bar="gourmand" style="width:62%;background:#FFB547"></span></span><small>Monte avec : les plats variés</small></span></button>
+          <button class="evolutions-row" data-st="sportif"><span class="evolutions-ri" style="background:rgba(61,220,151,.16)">⚽</span><span class="evolutions-rt"><span class="evolutions-rn"><b>Sportif</b><b data-pct="sportif" style="color:#3DDC97">23 %</b></span><span class="bar"><span data-bar="sportif" style="width:23%;background:#3DDC97"></span></span><small>Monte avec : les jeux sportifs</small></span></button>
+          <button class="evolutions-row" data-st="savant"><span class="evolutions-ri" style="background:rgba(139,108,255,.2)">💡</span><span class="evolutions-rt"><span class="evolutions-rn"><b>Savant</b><b data-pct="savant" style="color:#B9A6FF">15 %</b></span><span class="bar"><span data-bar="savant" style="width:15%;background:#8B6CFF"></span></span><small>Monte avec : les anecdotes et les quiz</small></span></button>
+          <div class="evolutions-try">
+            <small>Essaie pour voir, rien n'est enregistré :</small>
+            <div class="evolutions-sims">
+              <button class="evolutions-chip" data-sim="gourmand">🍲 Un plat</button>
+              <button class="evolutions-chip" data-sim="sportif">⚽ Un match</button>
+              <button class="evolutions-chip" data-sim="savant">💡 Un quiz</button>
+            </div>
+            <button class="evolutions-reset" id="evolutions-reset">↺ Revenir aux vrais chiffres</button>
+          </div>
+        </div>
+
+        <span class="evolutions-ln"></span>
+        <button class="evolutions-node adu" data-st="adulte"><span class="evolutions-y" id="evolutions-y-adulte"></span><b>Adulte</b><small>Niveau 50 · garde sa branche</small></button>
+        <span class="evolutions-ln dash"></span>
+        <div class="evolutions-raretitle">✨ Formes rares <small>1 connue · 3 secrètes</small></div>
+        <div class="evolutions-rares">
+          <button class="evolutions-rare" data-st="cosmique"><span class="evolutions-y" id="evolutions-y-cosmique"></span><b>Cosmique</b><small>30 anecdotes sur l'espace</small><span class="bar"><span style="width:30%;background:var(--violet)"></span></span><small class="evolutions-cnt">9 / 30</small></button>
+          <button class="evolutions-rare" data-st="s1"><span class="evolutions-y" id="evolutions-y-s1"></span><b>???</b><small>100 jours d'affilée</small><span class="bar"><span style="width:12%;background:var(--amber)"></span></span><small class="evolutions-cnt">12 / 100</small></button>
+          <button class="evolutions-rare" data-st="s2"><span class="evolutions-y" id="evolutions-y-s2"></span><b>???</b><small>Goûter les 186 plats</small><span class="bar"><span style="width:29%;background:var(--green)"></span></span><small class="evolutions-cnt">54 / 186</small></button>
+          <button class="evolutions-rare" data-st="s3"><span class="evolutions-y" id="evolutions-y-s3"></span><b>???</b><small>Débloquer les 32 câlins</small><span class="bar"><span style="width:34%;background:var(--pink)"></span></span><small class="evolutions-cnt">11 / 32</small></button>
+        </div>
+      </div>
+
+      <div class="sec">À chaque évolution <small>5 surprises</small></div>
+      <div class="cards">
+        <button class="card evolutions-card" data-l="0"><span class="em" style="background:rgba(91,140,255,.18)">🎨</span><div><b>Une nouvelle apparence</b><small>Sa forme et ses couleurs changent pour de bon.</small></div></button>
+        <button class="card evolutions-card" data-l="1"><span class="em" style="background:rgba(255,181,71,.18)">🔊</span><div><b>Une nouvelle voix</b><small>Il parle autrement, avec ses propres expressions.</small></div></button>
+        <button class="card evolutions-card" data-l="2"><span class="em" style="background:rgba(245,138,217,.18)">🎭</span><div><b>De nouvelles mimiques</b><small>Trois gestes rien qu'à lui, à découvrir.</small></div></button>
+        <button class="card evolutions-card" data-l="3"><span class="em" style="background:rgba(61,220,151,.18)">👕</span><div><b>Ses tenues suivent</b><small>Les 37 tenues de ta garde-robe s'adaptent à sa nouvelle forme.</small></div></button>
+        <button class="card evolutions-card" data-l="4"><span class="em" style="background:rgba(139,108,255,.2)">🎁</span><div><b>Un cadeau d'évolution</b><small>Un meuble rare et au moins 250 🪙.</small></div></button>
+      </div>
+      <div class="evolutions-end"></div>
+    </div>
+    <nav class="tabbar" data-tab="Carnet"></nav>
+
+    <div class="evolutions-toast" id="evolutions-toast" role="status" aria-live="polite"><span class="evolutions-tav" id="evolutions-tav"></span><p id="evolutions-ttx"></p></div>
+
+    <div class="evolutions-dim" id="evolutions-dim"></div>
+    <div class="evolutions-sheet" id="evolutions-sheet" role="dialog" aria-modal="true" aria-labelledby="evolutions-shname" aria-hidden="true">
+      <div class="evolutions-grab"></div>
+      <div class="evolutions-shhead"><span class="evolutions-stc" id="evolutions-shst"></span><button class="evolutions-x" id="evolutions-shclose" aria-label="Fermer">✕</button></div>
+      <div class="evolutions-shbody" id="evolutions-shbody">
+        <div class="evolutions-shstage"><button class="evolutions-shy" id="evolutions-shy" aria-label="Toucher Yumi"></button><span class="evolutions-q big" id="evolutions-shq" hidden>?</span></div>
+        <div class="evolutions-shtit"><b id="evolutions-shname"></b><small id="evolutions-shniv"></small></div>
+        <div class="evolutions-say" id="evolutions-shsay"></div>
+        <p class="evolutions-desc" id="evolutions-shdesc"></p>
+        <div id="evolutions-shmimw"><div class="evolutions-sht">Essaie ses mimiques</div><div class="evolutions-mims" id="evolutions-shmim"></div></div>
+        <div id="evolutions-shextra"></div>
+        <div class="evolutions-sht" id="evolutions-shut"></div>
+        <div class="evolutions-uls" id="evolutions-shul"></div>
+      </div>
+      <div class="evolutions-shnav"><button id="evolutions-prev"></button><span id="evolutions-idx"></span><button id="evolutions-next"></button></div>
+    </div>
+
+    <div class="evolutions-ov" id="evolutions-ov" role="dialog" aria-modal="true" aria-label="Moment d'évolution" hidden>
+      <div class="evolutions-flash"></div>
+      <div class="evolutions-ovtop">
+        <span class="evolutions-ovtag">Aperçu · niveau 25</span>
+        <span><button class="evolutions-skip" id="evolutions-skip">Passer</button><button class="evolutions-x" id="evolutions-ovx" aria-label="Fermer">✕</button></span>
+      </div>
+      <div class="evolutions-ovstage"><span class="evolutions-rays"></span><span class="evolutions-orb"></span><button class="evolutions-ovy" id="evolutions-ovy" aria-label="Toucher Yumi"></button></div>
+      <p class="evolutions-ovsay" id="evolutions-ovsay"></p>
+      <div class="evolutions-res">
+        <div class="evolutions-ovb" id="evolutions-ovb"></div>
+        <div class="evolutions-unl">
+          <b>Nouvelle voix, nouvelles mimiques débloquées</b>
+          <div id="evolutions-ovchips"></div>
+        </div>
+        <div class="evolutions-gifts" id="evolutions-gifts"></div>
+        <div class="evolutions-btns"><button id="evolutions-again">↺ Rejouer</button><button class="main" id="evolutions-close">Fermer</button></div>
+      </div>
+    </div>
+  </div></div>
+  <p class="cap">L'arbre de ses évolutions : d'où il vient, ce qu'il va devenir, et comment ta façon de t'occuper de lui choisit sa branche d'ado. Les formes rares restent secrètes, et chaque évolution est une petite fête qu'on a envie de revoir.</p>
+
+  <style>
+    #s-evolutions .island { z-index: 30 }
+    #s-evolutions [hidden] { display: none !important }
+    #s-evolutions .body > * { flex: none }
+    #s-evolutions .body { scroll-behavior: smooth }
+    #s-evolutions .evolutions-end { height: 18px }
+
+    /* Résumé en haut */
+    #s-evolutions .evolutions-sum { background: var(--card); border-radius: 20px; padding: 12px 14px 14px; margin-top: 6px; display: flex; flex-direction: column; gap: 8px }
+    #s-evolutions .evolutions-sumtop { display: flex; justify-content: space-between; align-items: flex-end }
+    #s-evolutions .evolutions-sumtop small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 1px }
+    #s-evolutions .evolutions-sumtop b { font: 800 19px var(--round) }
+    #s-evolutions .evolutions-next { text-align: right }
+    #s-evolutions .evolutions-next b { font: 700 14px var(--round); color: var(--amber) }
+    #s-evolutions .evolutions-xp { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; font-weight: 600 }
+    #s-evolutions .evolutions-track { display: flex; flex-direction: column; gap: 6px; padding: 6px 0 2px; width: 100%; min-height: 40px; border-radius: 10px }
+    #s-evolutions .evolutions-dots { display: flex; justify-content: space-between; align-items: center; height: 18px }
+    #s-evolutions .evolutions-dots i { width: 8px; height: 8px; border-radius: 8px; background: rgba(255,255,255,.14); font-style: normal }
+    #s-evolutions .evolutions-dots i.ok { background: var(--blue) }
+    #s-evolutions .evolutions-dots i.now { width: 14px; height: 14px; background: #000; border: 3px solid var(--pink) }
+    #s-evolutions .evolutions-dots i.goal { width: auto; height: auto; background: none; font-size: 15px; line-height: 1 }
+    #s-evolutions .evolutions-tlab { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted) }
+    #s-evolutions .evolutions-tlab b { color: var(--fg); font-weight: 600 }
+    #s-evolutions .evolutions-cta { min-height: 44px; border-radius: 14px; background: linear-gradient(100deg, var(--blue), var(--pink)); color: #0B0C12; font-weight: 800; font-size: 14px; transition: transform .15s }
+    #s-evolutions .evolutions-cta:active { transform: scale(.97) }
+    #s-evolutions .evolutions-cta.small { min-height: 40px; font-size: 13px; margin-top: 3px }
+
+    /* L'arbre */
+    #s-evolutions .evolutions-tree { display: flex; flex-direction: column; align-items: center; padding-top: 4px }
+    #s-evolutions .evolutions-node { display: flex; flex-direction: column; align-items: center; gap: 1px; background: var(--card); border-radius: 18px; padding: 14px 8px 9px; position: relative; border: 1.5px solid transparent; transition: transform .15s, border-color .3s }
+    #s-evolutions .evolutions-node:active, #s-evolutions .evolutions-rare:active, #s-evolutions .evolutions-card:active { transform: scale(.96) }
+    #s-evolutions .evolutions-node b { font: 700 13.5px var(--round); margin-top: 5px }
+    #s-evolutions .evolutions-node small { font-size: 11px; color: var(--muted) }
+    #s-evolutions .evolutions-y { display: flex; justify-content: center; align-items: flex-end; position: relative }
+    #s-evolutions .evolutions-node.done { width: 112px }
+    #s-evolutions .evolutions-ok { position: absolute; top: 7px; right: 8px; width: 20px; height: 20px; border-radius: 20px; background: rgba(61,220,151,.18); color: var(--green); font-size: 11px; font-weight: 800; display: grid; place-items: center }
+    #s-evolutions .evolutions-node.cur { width: 176px; background: var(--card-hi); border-color: rgba(91,140,255,.8); padding-top: 22px }
+    #s-evolutions .evolutions-node.cur small { color: #AEB8E0 }
+    #s-evolutions .evolutions-here { position: absolute; top: -11px; left: 50%; translate: -50%; background: var(--blue); color: #05060A; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 99px; white-space: nowrap }
+    #s-evolutions .evolutions-ln { display: block; width: 3px; height: 18px; border-radius: 3px; background: rgba(255,255,255,.14) }
+    #s-evolutions .evolutions-ln.done { background: var(--blue) }
+    #s-evolutions .evolutions-ln.dash { height: 24px; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.28) 0 4px, transparent 4px 8px) }
+    #s-evolutions .evolutions-prog { position: relative; width: 100%; height: 46px; display: flex; justify-content: center }
+    #s-evolutions .evolutions-prog .evolutions-ln { height: 100%; position: relative; overflow: hidden }
+    #s-evolutions .evolutions-prog .evolutions-ln i { position: absolute; left: 0; right: 0; top: 0; height: 27%; background: linear-gradient(var(--blue), var(--pink)) }
+    #s-evolutions .evolutions-plab { position: absolute; left: calc(50% + 12px); top: 50%; translate: 0 -50%; font-size: 11px; color: var(--muted); line-height: 1.35; white-space: nowrap }
+    #s-evolutions .evolutions-plab b { display: block; color: var(--amber); font-size: 11.5px }
+    #s-evolutions .evolutions-fork { display: block; width: 100%; height: 30px; overflow: visible }
+    #s-evolutions .evolutions-fork path { fill: none; stroke: rgba(255,255,255,.2); stroke-width: 2; stroke-dasharray: 4 4; vector-effect: non-scaling-stroke; stroke-linecap: round }
+    #s-evolutions .evolutions-fork path.on { stroke: var(--c); stroke-dasharray: none; stroke-width: 2.5 }
+    #s-evolutions .evolutions-branches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100% }
+    #s-evolutions .evolutions-node.br { padding: 18px 4px 9px }
+    #s-evolutions .evolutions-node.br.lead { border-color: var(--c) }
+    #s-evolutions .evolutions-pct { color: var(--ct) !important; font-weight: 700; font-size: 12px !important }
+    #s-evolutions .evolutions-lead { position: absolute; top: -10px; left: 50%; translate: -50%; background: var(--c); color: #05060A; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; white-space: nowrap }
+    #s-evolutions .evolutions-node.br:not(.lead) .evolutions-lead { display: none }
+    #s-evolutions .evolutions-node.adu { width: 190px }
+
+    /* Le choix de la branche */
+    #s-evolutions .evolutions-choose { width: 100%; background: #12141C; border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 13px 12px 10px }
+    #s-evolutions .evolutions-ct { font: 800 15px var(--round); display: block; padding: 0 2px }
+    #s-evolutions .evolutions-choose p { margin: 4px 2px 8px; font-size: 12.5px; line-height: 1.45; color: #C5C9D8 }
+    #s-evolutions .evolutions-row { display: flex; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 6px 4px; border-radius: 12px; min-height: 48px; transition: background .2s }
+    #s-evolutions .evolutions-row:active { background: var(--card) }
+    #s-evolutions .evolutions-ri { font-size: 18px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; flex: none }
+    #s-evolutions .evolutions-rt { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0 }
+    #s-evolutions .evolutions-rn { display: flex; justify-content: space-between; font-size: 13px }
+    #s-evolutions .evolutions-rt small { font-size: 11px; color: var(--muted) }
+    #s-evolutions [data-bar] { transition: width .5s cubic-bezier(.3,1.2,.4,1) }
+    #s-evolutions .evolutions-try { margin-top: 6px; padding: 10px 2px 0; border-top: 1px solid rgba(255,255,255,.07) }
+    #s-evolutions .evolutions-try > small { font-size: 11px; color: var(--muted); display: block; margin-bottom: 7px }
+    #s-evolutions .evolutions-sims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px }
+    #s-evolutions .evolutions-chip { min-height: 36px; padding: 0 11px; border-radius: 99px; border: 1.5px solid rgba(255,255,255,.16); font-size: 12.5px; font-weight: 600; white-space: nowrap; transition: border-color .2s }
+    #s-evolutions .evolutions-sims .evolutions-chip { padding: 0 4px; font-size: 12px }
+    #s-evolutions .evolutions-chip:hover { border-color: var(--blue) }
+    #s-evolutions .evolutions-chip.pop { animation: evolutions-pop .3s ease }
+    #s-evolutions .evolutions-reset { margin-top: 4px; min-height: 36px; font-size: 12px; color: var(--muted); font-weight: 600; padding: 0 2px }
+
+    /* Formes rares */
+    #s-evolutions .evolutions-raretitle { font: 700 14px var(--round); margin: 6px 0 10px; display: flex; gap: 8px; align-items: baseline }
+    #s-evolutions .evolutions-raretitle small { font: 500 11.5px var(--font); color: var(--muted) }
+    #s-evolutions .evolutions-rares { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100% }
+    #s-evolutions .evolutions-rare { display: flex; flex-direction: column; align-items: center; gap: 3px; background: var(--card); border-radius: 18px; padding: 16px 10px 10px; text-align: center; transition: transform .15s }
+    #s-evolutions .evolutions-rare b { font: 700 13.5px var(--round); margin-top: 4px }
+    #s-evolutions .evolutions-rare small { font-size: 11px; color: var(--muted); line-height: 1.35; min-height: 30px }
+    #s-evolutions .evolutions-rare .bar { width: 100%; margin-top: 4px }
+    #s-evolutions .evolutions-rare .evolutions-cnt { min-height: 0; color: #C5C9D8; font-weight: 600 }
+    #s-evolutions .evolutions-rare.shake { animation: evolutions-shake .4s ease }
+    #s-evolutions .evolutions-q { position: absolute; left: 50%; top: 58%; translate: -50% -50%; font: 800 22px var(--round); color: #D4D8E6; pointer-events: none }
+    #s-evolutions .evolutions-q.big { font-size: 40px; top: 60% }
+    /* Silhouette : ni regard ni couleur, juste la forme */
+    #s-evolutions .yumi.evolutions-sil { filter: grayscale(1) brightness(.72) }
+    #s-evolutions .yumi.evolutions-sil .bd { fill: #262833 }
+    #s-evolutions .yumi.evolutions-sil .eyes, #s-evolutions .yumi.evolutions-sil .props, #s-evolutions .yumi.evolutions-sil .shine, #s-evolutions .yumi.evolutions-sil .glint, #s-evolutions .yumi.evolutions-sil .inner { visibility: hidden }
+
+    /* À chaque évolution */
+    #s-evolutions .evolutions-card { width: 100%; text-align: left; transition: transform .15s }
+    #s-evolutions .evolutions-card small { line-height: 1.35; display: block }
+
+    /* Bulle de Yumi en bas */
+    #s-evolutions .evolutions-toast { position: absolute; left: 12px; right: 12px; bottom: 78px; z-index: 12; display: flex; gap: 9px; align-items: center; background: #1B1E2B; border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 8px 12px 8px 8px; opacity: 0; transform: translateY(10px); transition: opacity .25s, transform .3s cubic-bezier(.3,1.3,.5,1); pointer-events: none }
+    #s-evolutions .evolutions-toast.top { bottom: auto; top: 50px; transform: translateY(-10px) }
+    #s-evolutions .evolutions-toast.on { opacity: 1; transform: none }
+    #s-evolutions .evolutions-toast p { margin: 0; font-size: 13px; line-height: 1.4 }
+    #s-evolutions .evolutions-tav { flex: none; width: 40px; display: grid; place-items: center }
+
+    /* Fiche d'un stade */
+    #s-evolutions .evolutions-dim { position: absolute; inset: 0; background: rgba(0,0,0,.6); opacity: 0; pointer-events: none; transition: opacity .3s; z-index: 14 }
+    #s-evolutions .evolutions-dim.on { opacity: 1; pointer-events: auto }
+    #s-evolutions .evolutions-sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 86%; background: #12141C; border-radius: 28px 28px 0 0; border-top: 1px solid rgba(255,255,255,.09); z-index: 15; display: flex; flex-direction: column; transform: translateY(102%); visibility: hidden; transition: transform .38s cubic-bezier(.3,1.1,.4,1), visibility 0s .38s }
+    #s-evolutions .evolutions-sheet.on { transform: none; visibility: visible; transition: transform .38s cubic-bezier(.3,1.1,.4,1) }
+    #s-evolutions .evolutions-grab { width: 40px; height: 5px; border-radius: 5px; background: rgba(255,255,255,.2); margin: 8px auto 0; flex: none }
+    #s-evolutions .evolutions-shhead { display: flex; justify-content: space-between; align-items: center; padding: 4px 14px 0; flex: none }
+    #s-evolutions .evolutions-x { width: 36px; height: 36px; border-radius: 36px; background: var(--card-hi); font-size: 14px; display: inline-grid; place-items: center }
+    #s-evolutions .evolutions-stc { font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 99px }
+    #s-evolutions .evolutions-stc.past { background: rgba(61,220,151,.14); color: #3DDC97 }
+    #s-evolutions .evolutions-stc.cur { background: rgba(91,140,255,.18); color: #9DB8FF }
+    #s-evolutions .evolutions-stc.soon { background: rgba(255,181,71,.14); color: #FFB547 }
+    #s-evolutions .evolutions-stc.rare { background: rgba(139,108,255,.2); color: #C7B8FF }
+    #s-evolutions .evolutions-stc.secret { background: rgba(255,255,255,.08); color: #C5C9D8 }
+    #s-evolutions .evolutions-shbody { flex: 1; overflow-y: auto; padding: 0 16px 20px; scrollbar-width: none }
+    #s-evolutions .evolutions-shbody::-webkit-scrollbar { display: none }
+    #s-evolutions .evolutions-shstage { position: relative; height: 146px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 4px; background: radial-gradient(closest-side, rgba(255,255,255,.07), transparent) }
+    #s-evolutions .evolutions-shy { display: flex; align-items: flex-end }
+    #s-evolutions .evolutions-shtit { text-align: center; margin-top: 4px }
+    #s-evolutions .evolutions-shtit b { display: block; font: 800 21px var(--round) }
+    #s-evolutions .evolutions-shtit small { font-size: 12px; color: var(--muted) }
+    #s-evolutions .evolutions-say { background: var(--card-hi); border-radius: 18px; padding: 10px 13px; font-size: 13.5px; line-height: 1.4; margin: 10px auto 0; max-width: 270px; text-align: center }
+    #s-evolutions .evolutions-desc { font-size: 13px; line-height: 1.5; color: #C5C9D8; margin: 12px 0 0 }
+    #s-evolutions .evolutions-box { background: var(--card); border-radius: 16px; padding: 11px 12px; display: flex; flex-direction: column; gap: 7px; margin-top: 12px }
+    #s-evolutions .evolutions-box > small { font-size: 12px; color: #B4B8C8; line-height: 1.4 }
+    #s-evolutions .evolutions-box .evolutions-goal { font-size: 13px }
+    #s-evolutions .evolutions-xps { display: flex; flex-wrap: wrap; gap: 5px }
+    #s-evolutions .evolutions-xps span { font-size: 11px; font-weight: 600; background: rgba(255,255,255,.07); border-radius: 99px; padding: 4px 8px }
+    #s-evolutions .evolutions-sht { font: 700 13.5px var(--round); margin: 16px 0 8px }
+    #s-evolutions .evolutions-uls { display: flex; flex-direction: column; gap: 6px }
+    #s-evolutions .evolutions-ul { display: flex; gap: 10px; align-items: center; background: var(--card); border-radius: 14px; padding: 8px 10px }
+    #s-evolutions .evolutions-ul .em { width: 32px; height: 32px; border-radius: 10px; background: rgba(255,255,255,.07); display: grid; place-items: center; font-size: 16px; flex: none }
+    #s-evolutions .evolutions-ul b { font-size: 12.5px; display: block }
+    #s-evolutions .evolutions-ul small { font-size: 12px; color: #B4B8C8; line-height: 1.35 }
+    #s-evolutions .evolutions-chips { display: flex; flex-wrap: wrap; gap: 6px }
+    #s-evolutions .evolutions-mims { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px }
+    #s-evolutions .evolutions-mim { min-height: 64px; border-radius: 14px; background: var(--card); border: 1.5px solid rgba(255,255,255,.1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 7px 4px; font-size: 11.5px; font-weight: 600; line-height: 1.25; text-align: center; transition: border-color .2s }
+    #s-evolutions .evolutions-mim span { font-size: 20px; line-height: 1 }
+    #s-evolutions .evolutions-mim:hover { border-color: var(--blue) }
+    #s-evolutions .evolutions-mim.pop { animation: evolutions-pop .3s ease }
+    #s-evolutions .evolutions-vars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px }
+    #s-evolutions .evolutions-var { background: var(--card); border-radius: 14px; padding: 12px 4px 7px; display: flex; flex-direction: column; align-items: center; gap: 4px; border: 1.5px solid transparent; transition: border-color .2s }
+    #s-evolutions .evolutions-var.on { border-color: rgba(255,255,255,.55) }
+    #s-evolutions .evolutions-var small { font-size: 11px; font-weight: 600 }
+    #s-evolutions .evolutions-shnav { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px 20px; border-top: 1px solid rgba(255,255,255,.06) }
+    #s-evolutions .evolutions-shnav button { min-height: 40px; padding: 0 12px; border-radius: 12px; background: var(--card); font-size: 12.5px; font-weight: 600; max-width: 42%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+    #s-evolutions .evolutions-shnav span { font-size: 11.5px; color: var(--muted) }
+
+    /* Moment d'évolution */
+    #s-evolutions .evolutions-ov { position: absolute; inset: 0; z-index: 20; background: radial-gradient(120% 70% at 50% 28%, #1C1733, #05060A 70%); display: flex; flex-direction: column; padding: 48px 16px 16px; overflow-y: auto; scrollbar-width: none; animation: evolutions-in .35s ease both }
+    #s-evolutions .evolutions-ov::-webkit-scrollbar { display: none }
+    #s-evolutions .evolutions-ovtop { display: flex; justify-content: space-between; align-items: center; flex: none; position: relative; z-index: 4 }
+    #s-evolutions .evolutions-ovtag { font-size: 11.5px; font-weight: 700; color: var(--amber); background: rgba(255,181,71,.13); padding: 5px 10px; border-radius: 99px }
+    #s-evolutions .evolutions-skip { min-height: 36px; padding: 0 13px; border-radius: 99px; background: var(--card-hi); font-size: 12.5px; font-weight: 600; margin-right: 6px }
+    #s-evolutions .evolutions-ovstage { position: relative; height: 196px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 16px; flex: none }
+    #s-evolutions .evolutions-ovy { position: relative; z-index: 2; display: flex; align-items: flex-end }
+    #s-evolutions .evolutions-ov:not(.done) .evolutions-ovy { pointer-events: none }
+    #s-evolutions .evolutions-rays { position: absolute; left: 50%; top: 52%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; background: repeating-conic-gradient(rgba(255,255,255,.17) 0 7deg, transparent 7deg 20deg); -webkit-mask: radial-gradient(closest-side, #000 25%, transparent); mask: radial-gradient(closest-side, #000 25%, transparent); opacity: 0; transform: scale(.2) }
+    #s-evolutions .evolutions-orb { position: absolute; left: 50%; top: 58%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.3), rgba(255,255,255,0)); opacity: 0; transform: scale(.4); transition: opacity .6s, transform 1.2s ease-out }
+    #s-evolutions .evolutions-ov.flash .evolutions-orb { opacity: .7; transform: scale(.8) }
+    #s-evolutions .evolutions-ov.fast .evolutions-orb { opacity: 1; transform: scale(1.15) }
+    #s-evolutions .evolutions-ov.done .evolutions-orb { opacity: .45; transform: scale(1) }
+    #s-evolutions .evolutions-ov.flash .evolutions-ovy .yumi { animation: evolutions-blink .4s ease-in-out infinite }
+    #s-evolutions .evolutions-ov.fast .evolutions-ovy .yumi { animation-duration: .34s }
+    #s-evolutions .evolutions-ov.burst .evolutions-rays { animation: evolutions-rays .6s ease-out forwards }
+    #s-evolutions .evolutions-ov.done .evolutions-rays { opacity: .5; transform: scale(1); animation: evolutions-spin 16s linear infinite }
+    #s-evolutions .evolutions-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 3 }
+    #s-evolutions .evolutions-ov.burst .evolutions-flash { animation: evolutions-flash .9s ease-out forwards }
+    #s-evolutions .evolutions-ovsay { text-align: center; font: 800 19px/1.3 var(--round); margin: 0 0 12px; flex: none }
+    #s-evolutions .evolutions-res { display: flex; flex-direction: column; gap: 10px; opacity: 0; transform: translateY(14px); transition: opacity .45s, transform .45s cubic-bezier(.3,1.2,.4,1); pointer-events: none; flex: none }
+    #s-evolutions .evolutions-ov.done .evolutions-res { opacity: 1; transform: none; pointer-events: auto }
+    #s-evolutions .evolutions-ovb { background: var(--card-hi); border-radius: 18px; padding: 10px 13px; font-size: 13.5px; line-height: 1.42; text-align: center }
+    #s-evolutions .evolutions-unl { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.09); border-radius: 18px; padding: 11px 10px; display: flex; flex-direction: column; gap: 9px }
+    #s-evolutions .evolutions-unl > b { font: 700 13.5px var(--round); text-align: center }
+    #s-evolutions .evolutions-voice { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-bottom: 6px; border-color: rgba(255,181,71,.5) }
+    #s-evolutions .evolutions-wave { display: inline-flex; gap: 2px; align-items: center; height: 14px }
+    #s-evolutions .evolutions-wave i { width: 3px; height: 5px; border-radius: 2px; background: var(--amber) }
+    #s-evolutions .evolutions-wave.on i { animation: evolutions-wave .42s ease-in-out infinite alternate }
+    #s-evolutions .evolutions-wave.on i:nth-child(2) { animation-delay: .12s }
+    #s-evolutions .evolutions-wave.on i:nth-child(3) { animation-delay: .24s }
+    #s-evolutions .evolutions-wave.on i:nth-child(4) { animation-delay: .06s }
+    #s-evolutions .evolutions-wave.on i:nth-child(5) { animation-delay: .18s }
+    #s-evolutions .evolutions-gifts { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center }
+    #s-evolutions .evolutions-gifts span { font-size: 12px; font-weight: 600; background: rgba(255,181,71,.12); color: #FFD08A; border-radius: 99px; padding: 6px 10px }
+    #s-evolutions .evolutions-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+    #s-evolutions .evolutions-btns button { min-height: 44px; border-radius: 14px; font-weight: 700; font-size: 14px; background: var(--card-hi) }
+    #s-evolutions .evolutions-btns .main { background: #F4F5F8; color: #0B0C12 }
+
+    @keyframes evolutions-in { from { opacity: 0 } }
+    @keyframes evolutions-pop { 40% { transform: scale(.9) } }
+    @keyframes evolutions-shake { 20%, 60% { transform: translateX(-4px) } 40%, 80% { transform: translateX(4px) } }
+    @keyframes evolutions-blink { 50% { filter: brightness(2.4) saturate(.4) } }
+    @keyframes evolutions-rays { from { opacity: 0; transform: scale(.2) rotate(0deg) } 40% { opacity: 1 } to { opacity: .5; transform: scale(1) rotate(40deg) } }
+    @keyframes evolutions-spin { from { transform: scale(1) rotate(40deg) } to { transform: scale(1) rotate(400deg) } }
+    @keyframes evolutions-flash { 0% { opacity: 0 } 25% { opacity: .92 } 100% { opacity: 0 } }
+    @keyframes evolutions-wave { to { height: 14px } }
+    @media (prefers-reduced-motion: reduce) {
+      #s-evolutions .evolutions-ov.flash .evolutions-ovy .yumi, #s-evolutions .evolutions-ov.done .evolutions-rays, #s-evolutions .evolutions-ov.burst .evolutions-rays, #s-evolutions .evolutions-ov.burst .evolutions-flash { animation: none }
+    }
+  </style>
+
+  <script>(() => {
+    const root = document.getElementById('s-evolutions');
+    const q = (id) => document.getElementById('evolutions-' + id);
+    const all = (sel) => [...root.querySelectorAll(sel)];
+    const BRN = ['gourmand', 'sportif', 'savant'];
+    const NOM = { gourmand: 'Gourmand', sportif: 'Sportif', savant: 'Savant' };
+    const COL = { gourmand: '#FFB547', sportif: '#3DDC97', savant: '#8B6CFF' };
+    const BR0 = { gourmand: 62, sportif: 23, savant: 15 }, BR = { ...BR0 };
+    const leader = () => BRN.reduce((a, b) => (BR[b] > BR[a] ? b : a));
+
+    /* Un Yumi qu'on retire de l'écran ne doit plus être animé */
+    const kill = (el) => { if (el && el._blob && typeof LIVE !== 'undefined') { const i = LIVE.indexOf(el._blob); if (i >= 0) LIVE.splice(i, 1) } };
+    const live = (host, stage, o = {}) => {
+      const y = liveEvo(host, stage, o);
+      y._base = { mood: o.mood || 'neutre', rim: o.rim || STAGES[stage].rim };
+      setMood(y, y._base.mood, y._base.rim);
+      return y;
+    };
+    /* Réaction : humeur, pose (ou suite de poses), scène, puis retour au calme */
+    function act(y, o = {}) {
+      if (!y || !y.isConnected) return;
+      const b = y._base || { mood: 'neutre', rim: 'calm' };
+      clearTimeout(y._t); (y._pt || []).forEach(clearTimeout); y._pt = [];
+      if (y._blob) y._blob.setScene(null);
+      setMood(y, o.mood || b.mood, b.rim);
+      if (o.scene && y._blob) y._blob.setScene(o.scene);
+      const poses = Array.isArray(o.pose) ? o.pose : o.pose ? [[o.pose, 0]] : [];
+      poses.forEach(([p, ms]) => y._pt.push(setTimeout(() => playPose(y, p), ms)));
+      y._t = setTimeout(() => { if (y._blob) y._blob.setScene(null); setMood(y, b.mood, b.rim) }, o.ms || 1600);
+    }
+    const pop = (el, cls = 'pop') => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls) };
+    const tile = (label, attr, i) => { const sp = label.indexOf(' '); return `<button class="evolutions-mim" ${attr}="${i}"><span>${label.slice(0, sp)}</span>${label.slice(sp + 1)}</button>` };
+
+    /* Accessoires des formes secrètes (dessins originaux, vus seulement en silhouette) */
+    const SIL = {
+      s1: { stage: 'enfant', cls: 'evo-sportif', top: '<path d="M37 12 35-2 43 4 50-7 57 4 65-2 63 12Z" fill="{G}" stroke="{G}" stroke-width="1.5" stroke-linejoin="round"/>' },
+      s2: { stage: 'gourmand', top: '<g fill="#E8ECF8"><rect x="38" y="-1" width="24" height="12" rx="3"/><circle cx="41" cy="-3" r="6.5"/><circle cx="50" cy="-8" r="8"/><circle cx="59" cy="-3" r="6.5"/></g>' },
+      s3: { stage: 'enfant', top: '<path d="M50 9V-1" stroke="{G}" stroke-width="2" stroke-linecap="round"/><path d="M50-3C48-7 42-7 42-2.5 42 1 47 3 50 6 53 3 58 1 58-2.5 58-7 52-7 50-3Z" transform="translate(0 -6)" fill="{G}"/>' },
+    };
+    const silOpts = (k, size) => ({ size, top: SIL[k].top, cls: 'locked evolutions-sil ' + (SIL[k].cls || '') });
+    /* Adulte : il garde les traits de sa branche d'ado */
+    const ADV = {
+      gourmand: { rim: 'warn', cls: 'evo-gourmand', face: STAGES.gourmand.face },
+      sportif: { rim: 'done', cls: 'evo-sportif', face: STAGES.sportif.face },
+      savant: { rim: 'think', face: STAGES.savant.face },
+    };
+    const ADL = {
+      gourmand: "Version gourmande : les joues roses, en plus sage.",
+      sportif: "Version sportive : le bandeau, mais avec la classe.",
+      savant: "Version savante : les lunettes, et trois étoiles qui pensent.",
+    };
+
+    const D = {
+      bebe: { nom: "Bébé", st: 'past', niv: "Niveau 1",
+        desc: "Tout rond, une petite mèche sur la tête et des yeux trop grands pour lui. À l'époque, il ne savait dire que « coucou ».",
+        lines: ["Arrête, j'étais tout petit ! Regarde-moi cette mèche…", "Je dormais vingt heures par jour. La belle vie.", "Coucou ! C'est tout ce que je savais dire. Et c'était déjà pas mal."],
+        unlock: [['🔊', "Voix", "un babillage tout doux"], ['🎭', "Mimiques", "bâiller, hoqueter, gazouiller"], ['🎁', "Cadeau", "le doudou nuage"]],
+        mim: [["😪 Bâiller", { mood: 'sommeil', pose: 'etirer', ms: 1500 }, "Ouaaah… pardon."],
+              ["😮 Hoqueter", { mood: 'surpris', pose: [['pop', 0], ['pop', 380], ['pop', 760]], ms: 1300 }, "Hic ! Hic ! Hic !"],
+              ["🐣 Gazouiller", { mood: 'heureux', pose: 'boing', ms: 1300 }, "Gaga… Yumi !"]] },
+      enfant: { nom: "Enfant", st: 'cur', niv: "Niveau 10 · il est au niveau 14",
+        desc: "Il parle, il pose mille questions et il a ses goûts : la fraise, oui ; le brocoli, jamais.",
+        lines: ["C'est moi, maintenant ! Le meilleur stade, objectivement.", "J'ai envie de sucré. Je dis ça, je dis rien.", "Encore 11 niveaux et je deviens ado. Prépare-toi."],
+        unlock: [['🔊', "Voix", "une petite voix curieuse"], ['🎭', "Mimiques", "sautiller, bouder, faire coucou"], ['🎁', "Cadeau", "la lampe étoile et 150 🪙"]],
+        mim: [["🦘 Sautiller", { mood: 'heureux', pose: [['saut', 0], ['saut', 900]], ms: 1900 }, "Boing, boing, boing !"],
+              ["😤 Bouder", { mood: 'agace', ms: 1900 }, "Hmpf. Je boude. Pas longtemps."],
+              ["👋 Faire coucou", { mood: 'heureux', pose: 'salut', ms: 1600 }, "Coucou ! Oui, toi !"]] },
+      gourmand: { nom: "Gourmand", st: 'soon', niv: "Ado · niveau 25", raise: "les plats variés",
+        desc: "Des joues roses, un ventre qui gargouille et un avis sur tout ce qu'il mange. Il réclame plus souvent, mais il dit merci mieux que personne.",
+        lines: ["Des joues pareilles, c'est un signe. Le signe du goûter.", "Je ne mange pas trop. Je goûte beaucoup, c'est différent."],
+        unlock: [['🔊', "Voix", "ronde et gourmande"], ['🎭', "Mimiques", "se lécher les babines, ventre qui gargouille, clin d'œil gourmand"], ['⭐', "Bonus", "+5 XP de plus avec son plat préféré"], ['🎁', "Cadeau", "le pouf fraise et 250 🪙"]],
+        mim: [["😋 Se lécher les babines", { mood: 'heureux', pose: 'boing', ms: 1300 }, "Slurp. C'était délicieux. C'était quoi, déjà ?"],
+              ["🍽 Ventre qui gargouille", { mood: 'surpris', pose: 'secouer', ms: 1300 }, "Grrroumf… C'est pas moi, c'est mon ventre."],
+              ["😉 Clin d'œil gourmand", { mood: 'clin', ms: 1500 }, "Psst. Il reste du gâteau ?"]] },
+      sportif: { nom: "Sportif", st: 'soon', niv: "Ado · niveau 25", raise: "les jeux sportifs",
+        desc: "Un bandeau sur le front, de l'énergie à revendre et zéro patience. Il te défie à chaque partie.",
+        lines: ["Échauffement ! Un, deux… bon, j'ai pas de genoux.", "Je cours pas vite, je rebondis vite. Nuance."],
+        unlock: [['🔊', "Voix", "pleine d'entrain"], ['🎭', "Mimiques", "s'échauffer, saut de victoire, coup de sifflet"], ['⭐', "Bonus", "+5 XP de plus par jeu sportif"], ['🎁', "Cadeau", "les haltères en mousse et 250 🪙"]],
+        mim: [["🤸 S'échauffer", { pose: 'etirer', ms: 1400 }, "Et on s'étiiire…"],
+              ["🏆 Saut de victoire", { mood: 'heureux', pose: 'celebrer', ms: 1800 }, "But ! But ! Buuut !"],
+              ["📣 Coup de sifflet", { scene: 'siffle', ms: 2600 }, "Fiiit ! Carton jaune pour le brocoli."]] },
+      savant: { nom: "Savant", st: 'soon', niv: "Ado · niveau 25", raise: "les anecdotes et les quiz",
+        desc: "Des lunettes rondes, une étoile qui réfléchit pour lui et une anecdote pour chaque occasion. Il te pose des colles.",
+        lines: ["Savais-tu que je sais plein de choses ? Voilà, c'en était une.", "Mes lunettes ne servent à rien. Mais j'ai l'air intelligent."],
+        unlock: [['🔊', "Voix", "posée, un peu prof"], ['🎭', "Mimiques", "réfléchir, eurêka, se concentrer"], ['⭐', "Bonus", "+5 XP de plus par quiz réussi"], ['🎁', "Cadeau", "la bibliothèque ronde et 250 🪙"]],
+        mim: [["🤔 Réfléchir", { mood: 'reflechi', ms: 1900 }, "Hmm… je réfléchis. Ça se voit, non ?"],
+              ["💡 Eurêka", { mood: 'surpris', pose: 'saut', ms: 1400 }, "Eurêka ! J'ai trouvé ! Euh… quoi, déjà ?"],
+              ["🧐 Se concentrer", { mood: 'concentre', ms: 1900 }, "Chut. Je me concentre très fort."]] },
+      adulte: { nom: "Adulte", st: 'soon', niv: "Niveau 50",
+        desc: "Trois étoiles sur la tête et un peu de sagesse. Il garde les traits de sa branche d'ado : les joues, le bandeau ou les lunettes.",
+        lines: ["Adulte, mais toujours partant pour une bataille de chatouilles.", "Je serai très sage. Le mardi, surtout."],
+        unlock: [['🔊', "Voix", "plus grave (un tout petit peu)"], ['🎭', "Mimiques", "salut classe, lunettes de soleil, pause café"], ['⭐', "Bonus", "deux anecdotes par jour"], ['🎁', "Cadeau", "le canapé lune et 500 🪙"]],
+        mim: [["👋 Salut classe", { mood: 'heureux', pose: 'salut', ms: 1600 }, "Bien le bonjour."],
+              ["😎 Lunettes de soleil", { scene: 'soleil', ms: 2600 }, "Trop cool pour toi. Non, je rigole."],
+              ["☕ Pause café", { scene: 'cafe', ms: 4600 }, "Un petit café et je suis à toi."]] },
+      cosmique: { nom: "Cosmique", st: 'rare', niv: "Forme rare · niveau 50 et un défi",
+        desc: "Un corps couleur nuit, des étoiles qui flottent autour de lui et un contour qui change de couleur. On dit qu'il vient à ceux qui aiment l'espace.",
+        lines: ["Je vois des étoiles. Non, pour de vrai, j'en ai sur la tête.", "L'espace ? On en reparle dans 36 niveaux."],
+        goal: ["Défi : apprendre 30 anecdotes sur l'espace", 9, 30, "9 / 30 anecdotes · niveau 14 / 50"],
+        unlock: [['🔊', "Voix", "avec un petit écho"], ['🎭', "Mimiques", "flotter, scintiller, regarder le ciel"], ['🎁', "Cadeau", "le plafond étoilé et 1 000 🪙"]],
+        mim: [["🪐 Flotter", { mood: 'curieux', pose: [['saut', 0], ['saut', 950]], ms: 2000 }, "Je flotte ! Enfin, je saute très lentement."],
+              ["✨ Scintiller", { mood: 'heureux', pose: 'celebrer', ms: 1800 }, "Bling ! Pardon, ça m'échappe."],
+              ["🔭 Regarder le ciel", { pose: 'etirer', ms: 1400 }, "Là-haut, c'est un peu chez moi."]] },
+      s1: { nom: "???", st: 'secret', niv: "Forme secrète",
+        desc: "Personne ne sait à quoi il ressemble. Enfin, lui, si, mais il ne dira rien.",
+        lines: ["Cent jours d'affilée… T'en es à 12. Je compte sur toi.", "Indice : ça brille et ça se mérite."],
+        goal: ["Défi : 100 jours d'affilée", 12, 100, "Ta série : 12 jours"],
+        unlock: [['🔒', "Récompense", "une surprise, évidemment"]] },
+      s2: { nom: "???", st: 'secret', niv: "Forme secrète",
+        desc: "Une forme réservée aux vrais gourmets. Il paraît qu'elle sent bon.",
+        lines: ["Indice : il porte un grand chapeau blanc. Oups, j'ai rien dit.", "Encore 132 plats. Même le brocoli ? Bon… d'accord."],
+        goal: ["Défi : goûter les 186 plats", 54, 186, "54 / 186 plats goûtés"],
+        unlock: [['🔒', "Récompense", "une surprise, évidemment"]] },
+      s3: { nom: "???", st: 'secret', niv: "Forme secrète",
+        desc: "On ne la voit qu'après beaucoup, beaucoup de câlins.",
+        lines: ["Un cœur, une antenne… j'en dis pas plus.", "Encore 21 câlins à découvrir. Je suis très disponible."],
+        goal: ["Défi : débloquer les 32 câlins", 11, 32, "11 / 32 câlins débloqués"],
+        unlock: [['🔒', "Récompense", "une surprise, évidemment"]] },
+    };
+
+    /* ---------- Dessins de l'arbre ---------- */
+    q('y-bebe').innerHTML = evo('bebe', { size: 58, mood: 'heureux' });
+    BRN.forEach(k => { q('y-' + k).innerHTML = evo(k, { size: 62, cls: 'locked' }) });
+    q('y-adulte').innerHTML = evo('adulte', { size: 72, cls: 'locked' });
+    q('y-cosmique').innerHTML = evo('cosmique', { size: 58, cls: 'locked' });
+    ['s1', 's2', 's3'].forEach(k => { q('y-' + k).innerHTML = evo(SIL[k].stage, silOpts(k, 58)) + '<span class="evolutions-q">?</span>' });
+    const NY = live(q('y-enfant'), 'enfant', { size: 104, mood: 'heureux' });
+    const TY = live(q('tav'), 'enfant', { size: 38, mood: 'heureux' });
+
+    q('dots').innerHTML = Array.from({ length: 16 }, (_, i) => {
+      const l = 10 + i;
+      return l === 25 ? '<i class="goal">✨</i>' : `<i class="${l < 14 ? 'ok' : l === 14 ? 'now' : ''}"></i>`;
+    }).join('');
+
+    const FORK = { gourmand: 'M143 0V8Q143 14 137 14H51Q45 14 45 20V30', sportif: 'M143 0V30', savant: 'M143 0V8Q143 14 149 14H235Q241 14 241 20V30' };
+    const MERGE = { gourmand: 'M45 0V10Q45 16 51 16H137Q143 16 143 22V30', sportif: 'M143 0V30', savant: 'M241 0V10Q241 16 235 16H149Q143 16 143 22V30' };
+    const paths = (P, lead) => [...BRN.filter(k => k !== lead), lead].map(k => `<path d="${P[k]}" class="${k === lead ? 'on' : ''}" style="--c:${COL[k]}"/>`).join('');
+    function render() {
+      const lead = leader();
+      BRN.forEach(k => {
+        all(`[data-pct="${k}"]`).forEach(n => { n.textContent = BR[k] + ' %' });
+        all(`[data-bar="${k}"]`).forEach(n => { n.style.width = BR[k] + '%' });
+      });
+      all('.evolutions-node.br').forEach(n => n.classList.toggle('lead', n.dataset.st === lead));
+      q('fork').innerHTML = paths(FORK, lead);
+      q('merge').innerHTML = paths(MERGE, lead);
+    }
+    render();
+
+    /* ---------- Yumi parle (bulle en bas) ---------- */
+    let toastT, lastSay = 0;
+    /* La bulle se pose loin de ce que tu viens de toucher */
+    function say(t, o = {}, src) {
+      const el = q('toast'), scr = el.parentElement.getBoundingClientRect(), r = src && src.getBoundingClientRect();
+      q('ttx').textContent = t;
+      el.classList.remove('on'); el.classList.toggle('top', !!r && r.top + r.height / 2 > scr.top + scr.height * .5);
+      void el.offsetWidth; el.classList.add('on');
+      act(TY, o); act(NY, o); lastSay = Date.now();
+      clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 3800);
+    }
+
+    const TRACK = ["Onze niveaux. Une anecdote, un quiz, une partie, un câlin… et on y arrive.", "Une anecdote, c'est +40 XP. Un quiz réussi, +30. Fais le calcul."];
+    let ti = 0;
+    q('track').onclick = () => say(TRACK[ti++ % TRACK.length], { mood: 'curieux', pose: 'saut' }, q('track'));
+
+    const CARDS = [
+      ["Je vais être encore plus beau. Si, si, c'est possible.", { mood: 'clin', pose: 'etirer' }],
+      ["Ma voix va muer. Je m'entraîne : « bonjouuur ».", { mood: 'heureux', pose: 'boing' }],
+      ["J'ai déjà répété mes grimaces devant le miroir.", { mood: 'agace', pose: [['pop', 0], ['pop', 400]] }],
+      ["Mon écharpe préférée m'ira encore ? Ouf.", { mood: 'heureux', pose: 'creux' }],
+      ["Un cadeau ? Pour moi ? Pour MOI ?", { mood: 'surpris', pose: 'celebrer', ms: 1800 }],
+    ];
+    all('.evolutions-card').forEach(b => { b.onclick = () => { const [t, o] = CARDS[+b.dataset.l]; say(t, o, b) } });
+
+    /* ---------- Simulation du penchant ---------- */
+    const SIM = {
+      gourmand: { mood: 'heureux', pose: 'boing', lines: ["Un nouveau plat ? Mes joues disent oui.", "Miam. Je sens que je m'arrondis.", "Varier, c'est la clé. La clé du frigo."] },
+      sportif: { mood: 'heureux', pose: 'saut', lines: ["Un match ! Je suis plus rapide que le ballon. Presque.", "Hop, hop ! Je transpire du slime.", "Encore un but et je demande un maillot."] },
+      savant: { mood: 'curieux', pose: 'pop', lines: ["Un quiz ! Mon cerveau fait des étincelles.", "Je sais un truc de plus. Je me sens grand.", "Encore une question, encore une !"] },
+    };
+    const simI = { gourmand: 0, sportif: 0, savant: 0 };
+    function nudge(k) {
+      const o = BRN.filter(x => x !== k), room = o.reduce((s, x) => s + (BR[x] - 4), 0), add = Math.min(4, room);
+      if (add <= 0) return 0;
+      let left = add;
+      o.forEach((x, i) => { const t = i === o.length - 1 ? left : Math.min(BR[x] - 4, Math.round(add * (BR[x] - 4) / room)); BR[x] -= t; left -= t });
+      BR[k] = 100 - o.reduce((s, x) => s + BR[x], 0);
+      return add;
+    }
+    all('[data-sim]').forEach(b => {
+      b.onclick = () => {
+        const k = b.dataset.sim, before = leader();
+        pop(b);
+        if (!nudge(k)) return say(`Plus ${NOM[k].toLowerCase()} que ça, c'est pas possible.`, { mood: 'clin', pose: 'pop' }, b);
+        render();
+        const now = leader(), s = SIM[k];
+        if (now !== before) say(`Oh ! Je penche côté ${NOM[now].toLowerCase()} maintenant. Tout se joue au niveau 25.`, { mood: 'surpris', pose: 'saut', ms: 1800 }, b);
+        else say(s.lines[simI[k]++ % s.lines.length], { mood: s.mood, pose: s.pose }, b);
+      };
+    });
+    q('reset').onclick = () => { Object.assign(BR, BR0); render(); say("Retour aux vrais chiffres : 62 % gourmand. Mon ventre approuve.", { mood: 'heureux', pose: 'boing' }, q('reset')) };
+
+    /* ---------- Fiche d'un stade ---------- */
+    const ORDER = ['bebe', 'enfant', 'gourmand', 'sportif', 'savant', 'adulte', 'cosmique', 's1', 's2', 's3'];
+    const STL = { past: "Passé ✓", cur: "Tu es ici", soon: "Aperçu", rare: "Forme rare", secret: "Secret" };
+    let cur = null, SY = null, li = 0, adv = null, killT;
+
+    function drawSheetYumi() {
+      kill(SY);
+      const host = q('shy');
+      if (SIL[cur]) SY = live(host, SIL[cur].stage, silOpts(cur, 124));
+      else if (cur === 'adulte') SY = live(host, 'adulte', { size: 124, mood: 'heureux', ...ADV[adv] });
+      else SY = live(host, cur, { size: 124, mood: 'heureux' });
+      q('shq').hidden = !SIL[cur];
+    }
+    function extra(k) {
+      const d = D[k];
+      if (k === 'enfant') return `<div class="evolutions-box"><div class="evolutions-xp"><span>Niveau 14</span><span class="muted">340 / 500 XP</span></div><div class="bar"><span style="width:68%;background:linear-gradient(90deg,var(--blue),var(--pink))"></span></div><small>Encore 11 niveaux avant l'ado. Ce qui rapporte de l'XP :</small><div class="evolutions-xps"><span>💡 Anecdote +40</span><span>✅ Quiz réussi +30</span><span>🍓 Plat préféré +15</span><span>🎮 Partie +10 à +25</span><span>🤗 Câlin +5</span><span>🧼 Soin +5</span></div></div>`;
+      if (k in BR) {
+        const lead = leader();
+        return `<div class="evolutions-box"><div class="evolutions-xp"><span>Penchant actuel</span><b style="color:${k === 'savant' ? '#B9A6FF' : COL[k]}">${BR[k]} %</b></div><div class="bar"><span style="width:${BR[k]}%;background:${COL[k]}"></span></div><small>Monte avec : ${d.raise}. ${k === lead ? "C'est la branche en tête." : `Il lui manque ${BR[lead] - BR[k]} points pour passer en tête.`}</small><button class="evolutions-cta small" data-ov="${k}">✨ Voir son moment d'évolution</button></div>`;
+      }
+      if (k === 'adulte') return `<div class="evolutions-sht">Selon sa branche d'ado</div><div class="evolutions-vars">${BRN.map(b => `<button class="evolutions-var${b === adv ? ' on' : ''}" data-v="${b}">${evo('adulte', { size: 50, ...ADV[b] })}<small>${NOM[b]}</small></button>`).join('')}</div>`;
+      if (d.goal) { const [t, a, m, s] = d.goal; return `<div class="evolutions-box"><b class="evolutions-goal">${t}</b><div class="bar"><span style="width:${Math.round(a / m * 100)}%;background:var(--violet)"></span></div><small>${s}</small></div>` }
+      if (k === 'bebe') return `<div class="evolutions-box"><b class="evolutions-goal">📸 Souvenir</b><small>Son tout premier « coucou ». Il fait semblant de ne pas s'en souvenir.</small></div>`;
+      return '';
+    }
+    function openSheet(k) {
+      clearTimeout(killT);
+      cur = k; li = 0;
+      const d = D[k];
+      if (k === 'adulte') adv = adv || leader();
+      const st = q('shst'); st.textContent = STL[d.st]; st.className = 'evolutions-stc ' + d.st;
+      drawSheetYumi();
+      q('shname').textContent = d.nom; q('shniv').textContent = d.niv;
+      q('shsay').textContent = d.lines[0];
+      q('shdesc').textContent = d.desc;
+      q('shextra').innerHTML = extra(k);
+      q('shut').textContent = d.st === 'past' || d.st === 'cur' ? "Ce qu'il a débloqué" : "Ce qu'il débloquera";
+      q('shul').innerHTML = d.unlock.map(([ic, t, s]) => `<div class="evolutions-ul"><span class="em">${ic}</span><div><b>${t}</b><small>${s}</small></div></div>`).join('');
+      q('shmimw').hidden = !d.mim;
+      q('shmim').innerHTML = (d.mim || []).map((m, i) => tile(m[0], 'data-m', i)).join('');
+      const i = ORDER.indexOf(k), n = ORDER.length, p = ORDER[(i + n - 1) % n], nx = ORDER[(i + 1) % n];
+      q('prev').textContent = '‹ ' + D[p].nom; q('prev').dataset.go = p; q('prev').setAttribute('aria-label', 'Stade précédent');
+      q('next').textContent = D[nx].nom + ' ›'; q('next').dataset.go = nx; q('next').setAttribute('aria-label', 'Stade suivant');
+      q('idx').textContent = `${i + 1} / ${n}`;
+      q('shbody').scrollTop = 0;
+      q('sheet').classList.add('on'); q('dim').classList.add('on'); q('sheet').setAttribute('aria-hidden', 'false');
+      const y = SY; setTimeout(() => act(y, SIL[k] ? { pose: 'pop', ms: 700 } : { pose: 'arrive', ms: 800 }), 140);
+    }
+    function closeSheet() {
+      q('sheet').classList.remove('on'); q('dim').classList.remove('on'); q('sheet').setAttribute('aria-hidden', 'true');
+      const y = SY; killT = setTimeout(() => kill(y), 420);
+    }
+    all('[data-st]').forEach(b => {
+      b.onclick = () => {
+        if (SIL[b.dataset.st]) pop(b, 'shake');
+        openSheet(b.dataset.st);
+      };
+    });
+    q('shclose').onclick = closeSheet;
+    q('dim').onclick = closeSheet;
+    q('shy').onclick = () => {
+      const d = D[cur]; li = (li + 1) % d.lines.length; q('shsay').textContent = d.lines[li];
+      act(SY, SIL[cur] ? { pose: 'secouer', ms: 1200 } : { mood: 'heureux', pose: 'saut', ms: 1200 });
+    };
+    q('sheet').addEventListener('click', (e) => {
+      const m = e.target.closest('[data-m]'), v = e.target.closest('[data-v]'), o = e.target.closest('[data-ov]'), g = e.target.closest('[data-go]');
+      if (m) { const mm = D[cur].mim[+m.dataset.m]; act(SY, mm[1]); q('shsay').textContent = mm[2]; pop(m) }
+      else if (v) {
+        adv = v.dataset.v; drawSheetYumi();
+        all('.evolutions-var').forEach(n => n.classList.toggle('on', n === v));
+        q('shsay').textContent = ADL[adv];
+        const y = SY; setTimeout(() => act(y, { mood: 'heureux', pose: 'celebrer', ms: 1700 }), 60);
+      }
+      else if (o) { const k = o.dataset.ov; closeSheet(); setTimeout(() => ovPlay(k), 260) }
+      else if (g) openSheet(g.dataset.go);
+    });
+
+    /* ---------- Le moment d'évolution ---------- */
+    const EVO = {
+      gourmand: { title: "Yumi est devenu Gourmand !", line: "Ces joues… elles sont à moi ? J'ai faim. De gloire. Et de gâteau.", voice: "Miam-bonjour ! Ma nouvelle voix est toute ronde.", tap: "Encore ! Je fête ça avec une part de gâteau.", gifts: ["🪙 +250", "🛋 Le pouf fraise", "🍰 Nouveau goût : les desserts"] },
+      sportif: { title: "Yumi est devenu Sportif !", line: "Un bandeau ! Je me sens capable de courir un marathon. Ou cent mètres.", voice: "Hop, salut ! Ma nouvelle voix a du ressort.", tap: "Victoire ! Je fais un tour d'honneur.", gifts: ["🪙 +250", "🏋️ Les haltères en mousse", "🥤 Nouveau goût : les smoothies"] },
+      savant: { title: "Yumi est devenu Savant !", line: "Des lunettes et une étoile qui pense. Pose-moi une question, vas-y.", voice: "Bonjour. Ma nouvelle voix est très… instruite.", tap: "Merci, merci. Je prépare un discours.", gifts: ["🪙 +250", "📚 La bibliothèque ronde", "🫖 Nouveau goût : les tisanes"] },
+    };
+    const ov = q('ov'), OV = { t: [], iv: 0, w: 0, y: null, k: 'gourmand' };
+    const ovStop = () => { OV.t.forEach(clearTimeout); OV.t = []; clearInterval(OV.iv) };
+    const at = (ms, fn) => OV.t.push(setTimeout(fn, ms));
+    function ovPlay(k) {
+      ovStop(); OV.k = k || leader();
+      ov.hidden = false; ov.classList.remove('flash', 'fast', 'burst', 'done'); void ov.offsetWidth; ov.scrollTop = 0;
+      q('skip').hidden = false;
+      kill(OV.y); OV.y = live(q('ovy'), 'enfant', { size: 136, mood: 'surpris' });
+      q('ovsay').textContent = "Hein ? Ça picote de partout…";
+      at(900, () => {
+        ov.classList.add('flash'); q('ovsay').textContent = "Yumi évolue…";
+        const r = ['warn', 'calm', 'joy', 'warn', 'calm']; let i = 0;
+        OV.iv = setInterval(() => setMood(OV.y, 'surpris', r[i++ % r.length]), 200);
+      });
+      at(1500, () => playPose(OV.y, 'secouer'));
+      at(2600, () => { ov.classList.add('fast'); q('ovsay').textContent = "Encore un peu…"; playPose(OV.y, 'secouer') });
+      at(3500, () => { clearInterval(OV.iv); ov.classList.add('burst') });
+      at(3780, reveal);
+    }
+    function reveal() {
+      ovStop();
+      const k = OV.k, e = EVO[k];
+      ov.classList.remove('flash', 'fast'); ov.classList.add('burst');
+      kill(OV.y); OV.y = live(q('ovy'), k, { size: 146, mood: 'heureux' });
+      playPose(OV.y, 'arrive'); at(260, () => playPose(OV.y, 'celebrer'));
+      q('ovsay').textContent = e.title; q('ovb').textContent = e.line;
+      q('ovchips').innerHTML = '<button class="evolutions-chip evolutions-voice" data-voice><span class="evolutions-wave"><i></i><i></i><i></i><i></i><i></i></span>Écouter sa voix</button>'
+        + '<div class="evolutions-mims">' + D[k].mim.map((m, i) => tile(m[0], 'data-om', i)).join('') + '</div>';
+      q('gifts').innerHTML = e.gifts.map(g => `<span>${g}</span>`).join('');
+      q('skip').hidden = true;
+      at(650, () => ov.classList.add('done'));
+    }
+    function ovClose() { ovStop(); clearTimeout(OV.w); ov.hidden = true; kill(OV.y); OV.y = null; q('ovy').innerHTML = '' }
+    ov.addEventListener('click', (e) => {
+      const vo = e.target.closest('[data-voice]'), om = e.target.closest('[data-om]');
+      if (vo) {
+        const w = vo.querySelector('.evolutions-wave'); pop(w, 'on');
+        clearTimeout(OV.w); OV.w = setTimeout(() => w.classList.remove('on'), 1800);
+        q('ovb').textContent = EVO[OV.k].voice; act(OV.y, { mood: 'heureux', pose: 'boing', ms: 1500 });
+      } else if (om) { const m = D[OV.k].mim[+om.dataset.om]; q('ovb').textContent = m[2]; act(OV.y, m[1]); pop(om) }
+    });
+    q('ovy').onclick = () => { act(OV.y, { mood: 'heureux', pose: 'celebrer', ms: 1700 }); q('ovb').textContent = EVO[OV.k].tap };
+    q('cta').onclick = () => ovPlay();
+    q('skip').onclick = reveal;
+    q('again').onclick = () => ovPlay(OV.k);
+    q('close').onclick = ovClose;
+    q('ovx').onclick = ovClose;
+
+    /* ---------- Un peu de vie ---------- */
+    setTimeout(() => act(NY, { mood: 'heureux', pose: 'salut', ms: 1600 }), 900);
+    const IDLE = [{ pose: 'pop', ms: 600 }, { mood: 'curieux', ms: 1400 }, { pose: 'boing', ms: 800 }, { mood: 'clin', ms: 900 }];
+    let idle = 0;
+    setInterval(() => { if (document.hidden || Date.now() - lastSay < 4500) return; act(NY, IDLE[idle++ % IDLE.length]) }, 7000);
+  })();</script>
+</section>

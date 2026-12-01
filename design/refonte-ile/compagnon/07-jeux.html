@@ -1,0 +1,633 @@
+<section class="shot" id="s-jeux">
+  <h2>7 · Jeux</h2>
+  <div class="phone"><div class="scr" id="jeux-scr"><div class="island"></div>
+    <div class="status"><span>8:42</span><span>●●● ▮</span></div>
+    <div class="body" id="jeux-body">
+      <div class="hdr"><span class="name">Jeux</span><span class="pill" id="jeux-coins">🪙 1&nbsp;240</span></div>
+
+      <div class="jx-yz">
+        <div class="jx-yh" id="jeux-yumi" role="button" tabindex="0" aria-label="Yumi, touche-le"></div>
+        <div class="jx-yr">
+          <div class="jx-say" id="jeux-say" aria-live="polite">On joue ? J'ai des fourmis dans la gelée.</div>
+          <div class="jx-m"><span id="jeux-niv">Niv. 14</span><span class="bar"><span id="jeux-xp"></span></span><span class="v" id="jeux-xpn">340 / 500</span></div>
+        </div>
+      </div>
+
+      <button class="jx-defi" id="jeux-defi">
+        <span class="jx-dh"><span class="jx-dtag" id="jeux-dtag">Défi du jour</span><span class="jx-dt">encore 15 h 18</span></span>
+        <span class="jx-dmain"><span class="jx-dem">🍓</span><span class="jx-dtx"><b id="jeux-dtitle">Attrape 12 fraises en une partie</b><small id="jeux-dsub">Dans Attrape-fraises · +60&nbsp;XP · 🪙&nbsp;50</small></span></span>
+        <span class="jx-dprog"><span class="bar"><span id="jeux-dbar"></span></span><span class="jx-dn" id="jeux-dn">0 / 12</span><span class="jx-dgo" id="jeux-dgo">Relever ›</span></span>
+      </button>
+
+      <div class="jx-week">
+        <span><b id="jeux-wparts">9</b><small>parties cette semaine</small></span>
+        <span><b id="jeux-wxp">+186</b><small>XP gagnés en jouant</small></span>
+        <span><b id="jeux-wun">6 / 15</b><small>jeux débloqués</small></span>
+      </div>
+
+      <div class="jx-chips" id="jeux-chips" role="tablist"></div>
+      <div class="jx-list" id="jeux-list"></div>
+      <p class="jx-foot">De nouveaux jeux se débloquent en montant de niveau, et certains se gagnent autrement. Jouer fatigue un peu Yumi : les jeux reposants l'aident à récupérer.</p>
+    </div>
+    <nav class="tabbar" data-tab="Jeux"></nav>
+
+    <!-- Fiche d'un jeu -->
+    <div class="jx-scrim" id="jeux-scrim"></div>
+    <div class="jx-sheet" id="jeux-sheet" role="dialog" aria-label="Fiche du jeu" aria-hidden="true">
+      <div class="jx-grab"></div>
+      <button class="jx-x jx-shx" id="jeux-shx" aria-label="Fermer">✕</button>
+      <div id="jeux-shb"></div>
+    </div>
+
+    <!-- Attrape-fraises, jouable -->
+    <div class="jx-game" id="jeux-game" role="dialog" aria-label="Attrape-fraises" hidden>
+      <div class="jx-gtop">
+        <button class="jx-x" id="jeux-gx" aria-label="Quitter la partie">✕</button>
+        <div class="jx-gst"><span class="jx-gs">Score <b id="jeux-gscore">0</b></span><span class="jx-gs">🍓 <b id="jeux-gfr">0</b><small>/ 12</small></span></div>
+        <div class="jx-gtime"><b id="jeux-gtime">20</b> s</div>
+      </div>
+      <div class="jx-gbar"><span id="jeux-gtbar"></span></div>
+      <div class="jx-field" id="jeux-field">
+        <div class="jx-combo" id="jeux-combo"></div>
+        <div class="jx-gsay" id="jeux-gsay"></div>
+        <div class="jx-count" id="jeux-count"></div>
+        <div class="jx-gy" id="jeux-gy"></div>
+        <div class="jx-ground"></div>
+      </div>
+      <div class="jx-ghint">Glisse le doigt, ou touche l’endroit où il doit aller.</div>
+
+      <div class="jx-intro" id="jeux-intro">
+        <div class="jx-in-y" id="jeux-iny"></div>
+        <b class="jx-in-t">Attrape-fraises</b>
+        <p class="jx-in-p">20 secondes pour remplir son ventre. Il ne sait pas viser, alors c'est toi qui le guides.</p>
+        <ul class="jx-rules">
+          <li><span>🍓</span>Fraise <b>+2</b> <small>son fruit préféré</small></li>
+          <li><span>🍒</span>Autres fruits <b>+1</b></li>
+          <li><span>🧁</span>Cupcake doré <b>+4</b> <small>rare</small></li>
+          <li><span>🥦</span>Brocoli <b class="neg">−3</b> <small>il déteste</small></li>
+          <li><span>🔥</span>5 prises d'affilée <b>×2</b></li>
+        </ul>
+        <button class="jx-big" id="jeux-start">C'est parti !</button>
+      </div>
+
+      <div class="jx-end" id="jeux-end" hidden>
+        <div class="jx-end-y" id="jeux-endy"></div>
+        <b class="jx-end-t" id="jeux-endt">Bien joué !</b>
+        <p class="jx-end-s" id="jeux-ends"></p>
+        <div class="jx-end-sc"><span><b id="jeux-esc">0</b><small>points</small></span><span><b id="jeux-efr">0</b><small>fraises</small></span><span><b id="jeux-ebr">0</b><small>brocolis avalés</small></span></div>
+        <div class="jx-end-rw" id="jeux-erw"></div>
+        <div class="jx-end-b"><button class="jx-ghost" id="jeux-done">Terminer</button><button class="jx-big" id="jeux-again">Rejouer</button></div>
+      </div>
+    </div>
+  </div></div>
+  <p class="cap">Quinze mini-jeux à débloquer avec les niveaux, chacun avec ses records et ses effets sur Yumi. Attrape-fraises se joue pour de vrai : il fait la tête quand tu lui fais avaler un brocoli.</p>
+
+  <style>
+    #s-jeux [hidden] { display: none !important }
+    #s-jeux .body > * { flex-shrink: 0 }
+    #s-jeux #jeux-coins.bump { animation: jeux-bump .45s var(--spring) }
+
+    /* Yumi en haut */
+    #s-jeux .jx-yz { position: sticky; top: 0; z-index: 3; margin: 0 -16px; padding: 4px 16px 10px; background: #000; display: flex; gap: 8px; align-items: flex-end; border-bottom: 1px solid rgba(255,255,255,.07) }
+    #s-jeux .jx-yh { width: 88px; flex: none; display: flex; justify-content: center; padding-top: 14px; cursor: pointer; outline: none; border-radius: 16px }
+    #s-jeux .jx-yh:focus-visible { box-shadow: 0 0 0 2px rgba(255,255,255,.55) }
+    #s-jeux .jx-yr { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px }
+    #s-jeux .jx-say { background: var(--card-hi); border-radius: 16px 16px 16px 5px; padding: 7px 11px; font-size: 12.5px; line-height: 1.3; height: 62px; display: flex; align-items: center; overflow: hidden }
+    #s-jeux .jx-say.new { animation: jeux-say .3s var(--spring) }
+    #s-jeux .jx-m { display: grid; grid-template-columns: 44px 1fr 56px; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap }
+    #s-jeux .jx-m .v { text-align: right; color: var(--fg); font-variant-numeric: tabular-nums }
+    #s-jeux .jx-m .bar span { background: linear-gradient(90deg, var(--blue), var(--pink)); transition: width .6s ease }
+
+    /* Défi du jour */
+    #s-jeux .jx-defi { display: flex; flex-direction: column; gap: 9px; width: 100%; margin-top: 12px; padding: 11px 12px 12px; border-radius: 18px; text-align: left; background: rgba(255,93,108,.1); border: 1px solid rgba(255,93,108,.32) }
+    #s-jeux .jx-dh { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700 }
+    #s-jeux .jx-dtag { text-transform: uppercase; letter-spacing: .06em; color: #FFB0B8 }
+    #s-jeux .jx-dt { color: var(--muted) }
+    #s-jeux .jx-dmain { display: flex; gap: 10px; align-items: center }
+    #s-jeux .jx-dem { width: 40px; height: 40px; border-radius: 13px; background: rgba(255,93,108,.18); display: grid; place-items: center; font-size: 22px; flex: none }
+    #s-jeux .jx-dtx b { display: block; font-size: 14px; line-height: 1.25 }
+    #s-jeux .jx-dtx small { display: block; font-size: 12px; color: #D9C2C6; margin-top: 2px }
+    #s-jeux .jx-dprog { display: flex; align-items: center; gap: 9px }
+    #s-jeux .jx-dprog .bar { flex: 1 }
+    #s-jeux .jx-dprog .bar span { background: var(--red); transition: width .6s ease }
+    #s-jeux .jx-dn { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap }
+    #s-jeux .jx-dgo { font-size: 12.5px; font-weight: 700; background: #F4F5F8; color: #0B0C12; border-radius: 99px; padding: 0 13px; height: 36px; display: inline-flex; align-items: center; flex: none }
+    #s-jeux .jx-defi.ok { background: rgba(61,220,151,.1); border-color: rgba(61,220,151,.34) }
+    #s-jeux .jx-defi.ok .jx-dtag { color: #9BF0C8 }
+    #s-jeux .jx-defi.ok .jx-dem { background: rgba(61,220,151,.18) }
+    #s-jeux .jx-defi.ok .jx-dprog .bar span { background: var(--green) }
+    #s-jeux .jx-defi.ok .jx-dtx small { color: #B4DCC9 }
+
+    /* Semaine */
+    #s-jeux .jx-week { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px }
+    #s-jeux .jx-week span { background: var(--card); border-radius: 14px; padding: 8px 9px }
+    #s-jeux .jx-week b { display: block; font: 800 17px var(--round); font-variant-numeric: tabular-nums }
+    #s-jeux .jx-week small { display: block; font-size: 11px; color: var(--muted); line-height: 1.25; margin-top: 1px }
+    #s-jeux .jx-week b.bump { animation: jeux-bump .45s var(--spring) }
+
+    /* Filtres */
+    #s-jeux .jx-chips { display: flex; gap: 6px; overflow-x: auto; margin: 14px -16px 10px; padding: 0 16px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 26px), transparent) }
+    #s-jeux .jx-chips::-webkit-scrollbar { display: none }
+    #s-jeux .jx-chip { flex: none; height: 36px; display: inline-flex; align-items: center; gap: 5px; padding: 0 12px; border-radius: 99px; background: var(--card); font-size: 12.5px; font-weight: 600 }
+    #s-jeux .jx-chip small { font-size: 11px; color: var(--muted); font-weight: 700 }
+    #s-jeux .jx-chip.on { background: #F4F5F8; color: #0B0C12 }
+    #s-jeux .jx-chip.on small { color: #4A4E60 }
+
+    /* Catalogue */
+    #s-jeux .jx-list { display: flex; flex-direction: column; gap: 7px }
+    #s-jeux .jx-sub { font: 700 14px var(--round); margin: 8px 0 1px; display: flex; justify-content: space-between; align-items: baseline }
+    #s-jeux .jx-sub small { font: 600 12px var(--font); color: var(--muted) }
+    #s-jeux .jx-g { display: grid; grid-template-columns: 46px 1fr auto; gap: 6px 10px; align-items: center; width: 100%; background: var(--card); border-radius: 18px; padding: 10px 11px 10px 10px; text-align: left; border: 1.5px solid transparent; transition: transform .15s }
+    #s-jeux .jx-g:active { transform: scale(.97) }
+    #s-jeux .jx-g.star { border-color: rgba(255,93,108,.5) }
+    #s-jeux .jx-ic { grid-row: span 2; align-self: start; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 24px }
+    #s-jeux .jx-tx { min-width: 0 }
+    #s-jeux .jx-tx b { display: block; font-size: 14px; line-height: 1.2 }
+    #s-jeux .jx-tx small { display: block; font-size: 12px; line-height: 1.3; color: var(--muted); margin-top: 2px }
+    #s-jeux .jx-act { align-self: start; height: 36px; min-width: 62px; padding: 0 12px; border-radius: 99px; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.14); white-space: nowrap }
+    #s-jeux .jx-g.star .jx-act { background: #F4F5F8; color: #0B0C12 }
+    #s-jeux .jx-tags { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; align-items: center }
+    #s-jeux .jx-tag { font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 99px; background: rgba(255,255,255,.07); white-space: nowrap }
+    #s-jeux .jx-tag.h { color: #FFC2EC }
+    #s-jeux .jx-tag.s { color: #B9C6FF }
+    #s-jeux .jx-tag.s.up { color: #9BF0C8 }
+    #s-jeux .jx-tag.x { color: #FFD37A }
+    #s-jeux .jx-tag.c { color: #FFE2A8 }
+    #s-jeux .jx-rec { grid-column: 3; justify-self: center; align-self: end; font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; text-align: center; line-height: 1.2 }
+    #s-jeux .jx-rec b { color: var(--fg) }
+    #s-jeux .jx-g.lock { background: rgba(255,255,255,.035); border: 1.5px dashed rgba(255,255,255,.18) }
+    #s-jeux .jx-g.lock .jx-ic { filter: grayscale(1); opacity: .55; background: rgba(255,255,255,.06) !important }
+    #s-jeux .jx-g.lock .jx-act { background: transparent; border: 1px solid rgba(255,255,255,.2); color: #C9CCDA; font-size: 12px }
+    #s-jeux .jx-g.soon .jx-act { border-color: rgba(255,181,71,.55); color: var(--amber) }
+    #s-jeux .jx-g.shake { animation: jeux-shake .4s }
+    #s-jeux .jx-g.flash { animation: jeux-flash 1.2s }
+    #s-jeux .jx-foot { color: var(--muted); font-size: 12px; line-height: 1.45; text-align: center; margin: 14px 4px 18px }
+    #s-jeux .jx-empty { text-align: center; color: var(--muted); font-size: 12.5px; padding: 16px 0; margin: 0 }
+
+    /* Fiche */
+    #s-jeux .jx-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 8 }
+    #s-jeux .jx-scrim.on { opacity: 1; pointer-events: auto }
+    #s-jeux .jx-sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 84%; overflow-y: auto; scrollbar-width: none; z-index: 9; background: #15171F; border-radius: 28px 28px 0 0; padding: 8px 18px 28px; transform: translateY(105%); transition: transform .38s var(--spring) }
+    #s-jeux .jx-sheet::-webkit-scrollbar { display: none }
+    #s-jeux .jx-sheet.on { transform: none }
+    #s-jeux .jx-grab { width: 38px; height: 5px; border-radius: 9px; background: rgba(255,255,255,.2); margin: 0 auto 6px }
+    #s-jeux .jx-x { width: 36px; height: 36px; border-radius: 99px; background: rgba(255,255,255,.1); font-size: 14px; font-weight: 700; display: grid; place-items: center; flex: none }
+    #s-jeux .jx-shx { position: absolute; top: 12px; right: 14px }
+    #s-jeux .jx-sh-h { display: flex; gap: 12px; align-items: center; padding-right: 40px; margin-top: 4px }
+    #s-jeux .jx-sh-h .jx-ic { width: 56px; height: 56px; font-size: 30px; border-radius: 17px; grid-row: auto }
+    #s-jeux .jx-sh-h b { font: 800 19px var(--round); display: block }
+    #s-jeux .jx-sh-h small { font-size: 12px; color: var(--muted) }
+    #s-jeux .jx-sh-d { font-size: 13.5px; line-height: 1.45; margin: 12px 0 0 }
+    #s-jeux .jx-sh-y { display: flex; gap: 8px; align-items: flex-end; margin-top: 12px }
+    #s-jeux .jx-sh-y .yumi { flex: none }
+    #s-jeux .jx-sh-y .b { font-size: 13px }
+    #s-jeux .jx-sh-sec { font: 700 13px var(--round); margin: 16px 0 7px; color: var(--fg) }
+    #s-jeux .jx-sh-rules { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px }
+    #s-jeux .jx-sh-rules li { font-size: 12.5px; line-height: 1.4; display: flex; gap: 8px }
+    #s-jeux .jx-sh-rules li::before { content: "•"; color: var(--muted) }
+    #s-jeux .jx-sh-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px }
+    #s-jeux .jx-sh-grid span { background: var(--card); border-radius: 13px; padding: 8px 10px; font-size: 11px; color: var(--muted); font-weight: 600 }
+    #s-jeux .jx-sh-grid b { display: block; color: var(--fg); font-size: 14px; margin-top: 2px }
+    #s-jeux .jx-sh-recs { display: flex; gap: 6px }
+    #s-jeux .jx-sh-recs span { flex: 1; text-align: center; background: var(--card); border-radius: 12px; padding: 7px 0; font-size: 11px; color: var(--muted); font-weight: 600 }
+    #s-jeux .jx-sh-recs b { display: block; font: 800 15px var(--round); color: var(--fg) }
+    #s-jeux .jx-sh-recs span:first-child b { color: var(--amber) }
+    #s-jeux .jx-sh-lock { background: rgba(255,181,71,.08); border: 1px solid rgba(255,181,71,.3); border-radius: 15px; padding: 11px 12px; margin-top: 14px }
+    #s-jeux .jx-sh-lock b { font-size: 13.5px; display: block }
+    #s-jeux .jx-sh-lock small { font-size: 12px; color: #DCCBB0; display: block; margin: 3px 0 8px }
+    #s-jeux .jx-sh-lock .bar span { background: var(--amber) }
+    #s-jeux .jx-sh-note { font-size: 12px; color: var(--muted); text-align: center; margin: 10px 0 0; min-height: 16px }
+    #s-jeux .jx-big { height: 46px; border-radius: 99px; background: #F4F5F8; color: #0B0C12; font: 800 15px var(--round); padding: 0 22px }
+    #s-jeux .jx-big:active, #s-jeux .jx-ghost:active { transform: scale(.96) }
+    #s-jeux .jx-ghost { height: 46px; border-radius: 99px; border: 1.5px solid rgba(255,255,255,.22); font: 700 14px var(--round); padding: 0 18px }
+    #s-jeux .jx-sheet .jx-big, #s-jeux .jx-sheet .jx-ghost { width: 100%; margin-top: 16px }
+    #s-jeux .jx-ghost.ok { border-color: rgba(61,220,151,.6); color: #9BF0C8 }
+
+    /* Partie */
+    #s-jeux .jx-game { position: absolute; inset: 0; z-index: 12; background: #07080D; display: flex; flex-direction: column; padding: 50px 14px 22px }
+    #s-jeux .jx-gtop { display: flex; align-items: center; gap: 8px }
+    #s-jeux .jx-gst { flex: 1; display: flex; gap: 6px; justify-content: center }
+    #s-jeux .jx-gs { background: var(--card); border-radius: 99px; height: 36px; padding: 0 12px; display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: #C9CCDA }
+    #s-jeux .jx-gs b { color: var(--fg); font: 800 16px var(--round); font-variant-numeric: tabular-nums; min-width: 18px; text-align: center }
+    #s-jeux .jx-gs small { font-size: 11px; color: var(--muted) }
+    #s-jeux .jx-gs.hit { animation: jeux-bump .35s var(--spring) }
+    #s-jeux .jx-gtime { width: 56px; text-align: right; font-size: 12px; color: var(--muted); font-weight: 600 }
+    #s-jeux .jx-gtime b { font: 800 20px var(--round); color: var(--fg); font-variant-numeric: tabular-nums }
+    #s-jeux .jx-gtime.low b { color: var(--red) }
+    #s-jeux .jx-gbar { height: 5px; border-radius: 9px; background: rgba(255,255,255,.08); margin: 10px 0 8px; overflow: hidden }
+    #s-jeux .jx-gbar span { display: block; height: 100%; width: 100%; background: var(--green); border-radius: 9px }
+    #s-jeux .jx-field { flex: 1; position: relative; overflow: hidden; border-radius: 22px; background: linear-gradient(180deg, #121527 0%, #0C0E19 70%, #101320 100%); touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none }
+    #s-jeux .jx-ground { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: rgba(255,255,255,.05) }
+    #s-jeux .jx-gy { position: absolute; left: 0; bottom: 6px; width: 70px; display: flex; justify-content: center; will-change: transform; z-index: 2 }
+    #s-jeux .jx-fall { position: absolute; left: 0; top: 0; font-size: 28px; line-height: 32px; width: 32px; text-align: center; will-change: transform; pointer-events: none }
+    #s-jeux .jx-fl { position: absolute; z-index: 3; font: 800 15px var(--round); pointer-events: none; animation: jeux-rise .8s ease-out forwards; color: var(--fg); background: rgba(20,22,32,.85); border-radius: 99px; padding: 2px 8px }
+    #s-jeux .jx-fl.neg { color: #FF9AA4 }
+    #s-jeux .jx-fl.gold { color: var(--amber) }
+    #s-jeux .jx-combo { position: absolute; top: 10px; left: 50%; translate: -50%; font: 800 13px var(--round); color: var(--amber); background: rgba(255,181,71,.12); border: 1px solid rgba(255,181,71,.4); border-radius: 99px; padding: 5px 12px; opacity: 0; transition: opacity .2s; z-index: 3; white-space: nowrap }
+    #s-jeux .jx-combo.on { opacity: 1 }
+    #s-jeux .jx-gsay { position: absolute; bottom: 78px; left: 50%; translate: -50%; background: var(--card-hi); border-radius: 14px; padding: 6px 11px; font-size: 12.5px; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .2s; z-index: 3; pointer-events: none }
+    #s-jeux .jx-gsay.on { opacity: 1 }
+    #s-jeux .jx-count { position: absolute; inset: 0; display: grid; place-items: center; font: 800 64px var(--round); pointer-events: none; z-index: 4 }
+    #s-jeux .jx-count span { animation: jeux-count .8s ease-out forwards }
+    #s-jeux .jx-ghint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 9px }
+    #s-jeux .jx-intro, #s-jeux .jx-end { position: absolute; inset: 0; z-index: 6; background: rgba(7,8,13,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 50px 22px 30px; text-align: center }
+    #s-jeux .jx-in-t, #s-jeux .jx-end-t { font: 800 24px var(--round); margin-top: 6px }
+    #s-jeux .jx-in-p, #s-jeux .jx-end-s { font-size: 13.5px; line-height: 1.45; color: #C9CCDA; margin: 6px 0 14px }
+    #s-jeux .jx-rules { list-style: none; margin: 0 0 20px; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 6px }
+    #s-jeux .jx-rules li { display: flex; align-items: center; gap: 9px; background: var(--card); border-radius: 13px; padding: 7px 11px; font-size: 13px; text-align: left }
+    #s-jeux .jx-rules li span { font-size: 19px; width: 24px; text-align: center }
+    #s-jeux .jx-rules li b { margin-left: auto; font-variant-numeric: tabular-nums }
+    #s-jeux .jx-rules li b.neg { color: #FF9AA4 }
+    #s-jeux .jx-rules li small { font-size: 11px; color: var(--muted); order: 3; width: 74px; text-align: right }
+    #s-jeux .jx-end-sc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; width: 100% }
+    #s-jeux .jx-end-sc span { background: var(--card); border-radius: 14px; padding: 9px 4px; font-size: 11px; color: var(--muted); font-weight: 600 }
+    #s-jeux .jx-end-sc b { display: block; font: 800 22px var(--round); color: var(--fg) }
+    #s-jeux .jx-end-rw { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 14px 0 18px }
+    #s-jeux .jx-end-rw span { font-size: 12.5px; font-weight: 700; background: rgba(255,255,255,.08); border-radius: 99px; padding: 6px 11px; animation: jeux-say .4s var(--spring) both }
+    #s-jeux .jx-end-rw span.defi { background: rgba(61,220,151,.14); color: #9BF0C8 }
+    #s-jeux .jx-end-rw span.rec { background: rgba(255,181,71,.14); color: var(--amber) }
+    #s-jeux .jx-end-b { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; width: 100% }
+
+    @keyframes jeux-say { from { transform: scale(.94); opacity: .4 } }
+    @keyframes jeux-bump { 50% { transform: scale(1.15) } }
+    @keyframes jeux-shake { 20%, 60% { transform: translateX(-5px) } 40%, 80% { transform: translateX(5px) } }
+    @keyframes jeux-flash { 0%, 60% { border-color: var(--green) } }
+    @keyframes jeux-rise { to { transform: translateY(-38px); opacity: 0 } }
+    @keyframes jeux-count { from { transform: scale(1.5); opacity: 0 } 30% { transform: scale(1); opacity: 1 } to { opacity: 0 } }
+  </style>
+
+  <script>(() => {
+    const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'), pick = (a) => a[Math.floor(Math.random() * a.length)];
+    const S = { niv: WORLD.niveau, xp: WORLD.xp, coins: WORLD.pieces, filter: 'tous', defi: 0, defiOk: false, parts: 9, wxp: 186, open: null };
+    const DEFI = 12;
+
+    /* ---------- Les 15 jeux ----------
+       h : humeur gagnée, s : sommeil perdu (négatif = il se repose), xp, c : pièces, best : record. */
+    const GAMES = [
+      { id: 'fraises', em: '🍓', bg: 'rgba(255,93,108,.18)', nom: 'Attrape-fraises', desc: 'Guide-le sous les fruits qui tombent. Surtout pas le brocoli.',
+        h: 8, s: 4, xp: '+10 à 25', c: '5 à 15', best: 23, unit: 'pts', recs: [23, 21, 19], played: 31, star: true, tags: ['humeur', 'xp', 'pieces'],
+        rules: ['20 secondes, des fruits qui tombent de plus en plus vite.', 'Fraise +2, autres fruits +1, cupcake doré +4.', 'Brocoli −3 et Yumi boude. Cinq prises d’affilée doublent les points.'],
+        line: ['La fraise, c’est mon fruit préféré. Je suis motivé à 200 %.', 'heureux'] },
+      { id: 'memo', em: '🃏', bg: 'rgba(139,108,255,.2)', nom: 'Mémo-bouilles', desc: 'Retrouve les paires de ses têtes, de « surpris » à « agacé ».',
+        h: 6, s: 2, xp: '+10 à 20', c: '4 à 10', best: '18 coups', recs: ['18', '20', '24'], recU: 'coups', played: 12, tags: ['humeur', 'xp', 'calme'],
+        rules: ['Vingt cartes retournées, dix expressions de Yumi.', 'Moins tu fais de coups, plus tu gagnes.', 'Chaque nouvelle tête débloquée ajoute une paire.'],
+        line: ['J’ai fait toutes ces têtes exprès. Même la moche.', 'clin'] },
+      { id: 'duel', em: '🧠', bg: 'rgba(91,140,255,.2)', nom: 'Duel du savoir', desc: 'Dix questions sur tes 47 anecdotes. Il répond aussi, et il triche.',
+        h: 4, s: 2, xp: '+30 si gagné', c: '10', best: '9 / 10', recs: ['9', '8', '8'], recU: '/ 10', played: 8, tags: ['xp'],
+        rules: ['Dix questions tirées des anecdotes que tu as apprises.', 'Tu joues contre Yumi : le premier qui buzze répond.', 'Gagner le duel compte comme un quiz réussi : +30 XP.'],
+        line: ['Je connais toutes tes anecdotes. Enfin, presque toutes.', 'reflechi', 'think'] },
+      { id: 'bulles', em: '🫧', bg: 'rgba(63,224,255,.16)', nom: 'Pop-bulles', desc: 'Il souffle des bulles de savon, tu les éclates avant qu’elles s’envolent.',
+        h: 10, s: 1, xp: '+10 à 15', c: '3 à 8', best: 412, unit: 'pts', recs: [412, 388, 351], played: 44, tags: ['humeur', 'calme'],
+        rules: ['Touche les bulles avant qu’elles atteignent le haut.', 'Les grosses valent moins que les petites.', 'Une bulle dorée de temps en temps : ne la rate pas.'],
+        line: ['Pop ! Pop ! Pardon, je m’entraîne.', 'heureux', 'joy'] },
+      { id: 'cache', em: '🙈', bg: 'rgba(61,220,151,.16)', nom: 'Coucou-caché', desc: 'Il se planque dans la pièce. Trouve-le en cinq essais maximum.',
+        h: 9, s: 3, xp: '+10 à 20', c: '5 à 12', best: '2 essais', recs: ['2', '2', '3'], recU: 'essais', played: 17, tags: ['humeur', 'pieces'],
+        rules: ['Yumi se cache derrière un meuble de sa chambre.', 'À chaque essai raté, il glousse un peu plus fort.', 'Plus tu as de meubles, plus il a de cachettes.'],
+        line: ['Je suis tout noir. La nuit, je suis imbattable.', 'clin'] },
+      { id: 'tete', em: '🎭', bg: 'rgba(245,138,217,.18)', nom: 'Devine ma tête', desc: 'Il fait une tête, tu devines ce qu’il ressent. De plus en plus vite.',
+        h: 7, s: 2, xp: '+10 à 25', c: '5 à 10', best: '14 de suite', recs: ['14', '11', '9'], recU: 'd’affilée', played: 22, tags: ['xp', 'humeur'],
+        rules: ['Une expression, trois réponses possibles.', 'Chaque bonne réponse accélère le rythme.', 'Une erreur et la série s’arrête.'],
+        line: ['Devine ma tête, là. Indice : je suis content.', 'curieux'] },
+
+      { id: 'rythme', em: '🎧', bg: 'rgba(176,123,255,.2)', nom: 'Boum-boum', desc: 'Il met son casque : tape en rythme sur ses rebonds.', lvl: 16, h: 9, s: 3, xp: '+10 à 25', c: '5 à 15', tags: ['humeur', 'xp'],
+        line: ['Niveau 16 et je te montre mes pas de danse. Prépare-toi.', 'heureux', 'joy'], scene: 'casque' },
+      { id: 'nuages', em: '☁️', bg: 'rgba(91,140,255,.18)', nom: 'Saute-nuages', desc: 'Rebondis de nuage en nuage sans tomber dans la flaque.', lvl: 18, h: 8, s: 5, xp: '+15 à 25', c: '5 à 15', tags: ['xp', 'pieces'],
+        line: ['Je rebondis très bien. C’est même ma spécialité.', 'surpris'] },
+      { id: 'rush', em: '🍳', bg: 'rgba(255,181,71,.18)', nom: 'Coup de feu', desc: 'Les voisins commandent, tu cuisines avant qu’ils râlent.', lvl: 20, h: 6, s: 5, xp: '+15 à 25', c: '10 à 20', tags: ['pieces', 'xp'],
+        line: ['Un restaurant à mon nom. Enfin.', 'heureux', 'warn'] },
+      { id: 'gribouille', em: '🎨', bg: 'rgba(245,138,217,.16)', nom: 'Gribouillis', desc: 'Il dessine (mal), tu devines. Puis c’est ton tour, et lui devine.', lvl: 22, h: 10, s: 2, xp: '+10 à 20', c: '5 à 10', tags: ['humeur', 'calme'],
+        line: ['J’ai déjà dessiné un chat. Bon, on aurait dit une patate.', 'reflechi', 'think'] },
+      { id: 'range', em: '🧺', bg: 'rgba(61,220,151,.16)', nom: 'Range-placard', desc: 'Empile les courses dans le placard sans que tout dégringole.', lvl: 25, evo: true, h: 5, s: 3, xp: '+15 à 25', c: '10 à 20', tags: ['xp', 'pieces'],
+        line: ['Il arrive avec mon évolution. Je serai grand, je rangerai. Peut-être.', 'clin'] },
+      { id: 'chaussettes', em: '🧦', bg: 'rgba(255,93,108,.16)', nom: 'Chaussettes perdues', desc: 'Retrouve les paires dans la machine à laver qui tourne.', lvl: 28, h: 7, s: 3, xp: '+10 à 20', c: '5 à 15', tags: ['humeur'],
+        line: ['Je n’ai pas de pieds. Je ne comprends pas ce jeu. J’adore.', 'curieux'] },
+      { id: 'moutons', em: '🐑', bg: 'rgba(139,108,255,.18)', nom: 'Compte-moutons', desc: 'Le soir, aide-le à s’endormir en comptant tout doucement.', lvl: 32, h: 4, s: -12, xp: '+10', c: '3', tags: ['calme'],
+        line: ['Un mouton, deux moutons… Zzz…', 'sommeil'], scene: 'dodo' },
+      { id: 'glisse', em: '🛷', bg: 'rgba(63,224,255,.14)', nom: 'Grande glissade', desc: 'Dévale la pente, ramasse les étoiles, évite les cailloux.', cond: 'Série de 30 jours', condN: [12, 30], h: 10, s: 5, xp: '+15 à 25', c: '10 à 20', tags: ['humeur', 'pieces'],
+        line: ['Tiens ta série jusqu’à 30 jours et on glisse ensemble.', 'heureux'] },
+      { id: 'etoiles', em: '✨', bg: 'rgba(255,181,71,.16)', nom: 'Constellations', desc: 'Relie les étoiles pour redessiner vos plus beaux souvenirs.', lvl: 50, evo: true, h: 8, s: -4, xp: '+20 à 30', c: '10 à 20', tags: ['calme', 'xp'],
+        line: ['Niveau 50, je deviens adulte et je lis les étoiles.', 'reflechi', 'joy'] },
+    ];
+    const isOn = (g) => !g.lvl && !g.cond;
+    const ON = GAMES.filter(isOn).length;
+
+    /* ---------- Yumi en haut ---------- */
+    const Y = liveEvo($('jeux-yumi'), 'enfant', { size: 80, mood: 'heureux' });
+    const sayEl = $('jeux-say');
+    let backT;
+    function say(t, mood = 'heureux', rim = 'calm', pose) {
+      sayEl.textContent = t; sayEl.classList.remove('new'); void sayEl.offsetWidth; sayEl.classList.add('new');
+      clearTimeout(backT); Y._blob.setScene(null); setMood(Y, mood, rim); if (pose) playPose(Y, pose);
+      backT = setTimeout(() => { Y._blob.setScene(null); setMood(Y, 'heureux', 'calm') }, 3200);
+    }
+    function scene(name, t, mood) { say(t, mood); Y._blob.setScene(name) }
+    const TAPS = [
+      ['Si tu bats ton record, je fais la danse de la gelée.', 'heureux', 'joy', 'celebrer'],
+      ['Le brocoli qui tombe du ciel, c’est mon pire cauchemar.', 'inquiet', 'warn', 'secouer'],
+      ['Six jeux débloqués, neuf à venir. Je dis ça, je ne dis rien.', 'clin', 'calm', 'pop'],
+      ['Jouer me fatigue un peu. Mais ça vaut le coup !', 'heureux', 'calm', 'etirer'],
+      ['Au Duel du savoir, je triche. Non, je n’ai rien dit.', 'clin', 'think', 'creux'],
+      ['Hé ! On ne tapote pas le champion.', 'agace', 'calm', 'ecraser'],
+    ];
+    let tapN = 0;
+    const tapY = () => { const t = TAPS[tapN++ % TAPS.length]; say(t[0], t[1], t[2], t[3]) };
+    $('jeux-yumi').addEventListener('click', tapY);
+    $('jeux-yumi').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tapY() } });
+
+    function paint() {
+      $('jeux-niv').textContent = 'Niv. ' + S.niv;
+      $('jeux-xp').style.width = (S.xp / WORLD.xpMax * 100) + '%';
+      $('jeux-xpn').textContent = `${S.xp} / ${WORLD.xpMax}`;
+      $('jeux-coins').textContent = '🪙 ' + fmt(S.coins);
+      $('jeux-dbar').style.width = Math.min(100, S.defi / DEFI * 100) + '%';
+      $('jeux-dn').textContent = `${Math.min(S.defi, DEFI)} / ${DEFI}`;
+      $('jeux-defi').classList.toggle('ok', S.defiOk);
+      $('jeux-dtag').textContent = S.defiOk ? 'Défi du jour · réussi' : 'Défi du jour';
+      $('jeux-dgo').textContent = S.defiOk ? 'Bravo ✓' : 'Relever ›';
+      $('jeux-dsub').textContent = S.defiOk ? '+60 XP et 🪙 50 empochés. Le prochain demain.' : 'Dans Attrape-fraises · +60\u00a0XP · 🪙\u00a050';
+      $('jeux-wparts').textContent = S.parts;
+      $('jeux-wxp').textContent = '+' + S.wxp;
+      $('jeux-wun').textContent = `${ON} / ${GAMES.length}`;
+    }
+    const bump = (el) => { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump') };
+    function gainXP(n) {
+      S.xp += n;
+      if (S.xp >= WORLD.xpMax) { S.xp -= WORLD.xpMax; S.niv++; setTimeout(() => say(`Niveau ${S.niv} ! Ta récompense t’attend dans le Carnet.`, 'heureux', 'joy', 'celebrer'), 900) }
+    }
+
+    /* ---------- Filtres et liste ---------- */
+    const FILTERS = [
+      ['tous', 'Tous', () => true],
+      ['on', 'Débloqués', isOn],
+      ['lock', 'À débloquer', (g) => !isOn(g)],
+      ['humeur', '😊 Humeur', (g) => g.tags.includes('humeur')],
+      ['xp', '⭐ XP', (g) => g.tags.includes('xp')],
+      ['pieces', '🪙 Pièces', (g) => g.tags.includes('pieces')],
+      ['calme', '🌙 Reposants', (g) => g.tags.includes('calme')],
+    ];
+    const FLINES = {
+      tous: ['Tout le catalogue. Il y a de quoi faire, hein ?', 'heureux'],
+      on: ['Les six qu’on a déjà. Choisis, j’ai la pêche !', 'heureux'],
+      lock: ['Ceux-là, il faut les mériter. Monte de niveau !', 'curieux'],
+      humeur: ['Ceux-là me rendent tout guilleret.', 'heureux'],
+      xp: ['Pour grandir plus vite. Je veux être grand.', 'concentre'],
+      pieces: ['Les jeux qui rapportent. On pense au placard.', 'clin'],
+      calme: ['Les jeux qui ne me fatiguent pas. Mes préférés le soir.', 'sommeil'],
+    };
+    const chips = $('jeux-chips');
+    chips.innerHTML = FILTERS.map(([id, label, f]) => `<button class="jx-chip${id === S.filter ? ' on' : ''}" role="tab" aria-selected="${id === S.filter}" data-f="${id}" id="jeux-f-${id}">${label} <small>${GAMES.filter(f).length}</small></button>`).join('');
+    chips.addEventListener('click', (e) => {
+      const b = e.target.closest('.jx-chip'); if (!b) return;
+      S.filter = b.dataset.f;
+      chips.querySelectorAll('.jx-chip').forEach(c => { c.classList.toggle('on', c === b); c.setAttribute('aria-selected', c === b) });
+      const l = FLINES[S.filter]; say(l[0], l[1], 'calm', 'pop'); render();
+    });
+
+    const sleepTag = (g) => g.s < 0 ? `<span class="jx-tag s up">💤 +${-g.s}</span>` : `<span class="jx-tag s">💤 −${g.s}</span>`;
+    const lockLabel = (g) => g.cond ? '🔒 Série 30 j' : `🔒 Niv. ${g.lvl}`;
+    function card(g) {
+      const on = isOn(g), soon = g.lvl === 16;
+      const rec = on ? `<span class="jx-rec">Record<br><b id="jeux-rec-${g.id}">${g.best}</b></span>` : `<span class="jx-rec">${g.evo ? 'Évolution' : soon ? 'Le prochain' : ''}</span>`;
+      return `<button class="jx-g${on ? '' : ' lock'}${g.star ? ' star' : ''}${soon ? ' soon' : ''}" data-id="${g.id}" id="jeux-g-${g.id}">
+        <span class="jx-ic" style="background:${g.bg}">${g.em}</span>
+        <span class="jx-tx"><b>${g.nom}</b><small>${g.desc}</small></span>
+        <span class="jx-act">${on ? (g.star ? 'Jouer' : 'Voir') : lockLabel(g)}</span>
+        <span class="jx-tags"><span class="jx-tag h">😊 +${g.h}</span>${sleepTag(g)}<span class="jx-tag x">⭐ ${g.xp.replace('+', '')}</span><span class="jx-tag c">🪙 ${g.c}</span></span>${rec}
+      </button>`;
+    }
+    function render() {
+      const f = FILTERS.find(x => x[0] === S.filter)[2], list = GAMES.filter(f);
+      const on = list.filter(isOn), off = list.filter(g => !isOn(g));
+      let h = '';
+      if (on.length) h += `<div class="jx-sub">Débloqués <small>${on.length} jeu${on.length > 1 ? 'x' : ''}</small></div>` + on.map(card).join('');
+      if (off.length) h += `<div class="jx-sub">À débloquer <small>${off.length} jeu${off.length > 1 ? 'x' : ''}</small></div>` + off.map(card).join('');
+      $('jeux-list').innerHTML = h || '<p class="jx-empty">Aucun jeu ici pour l’instant.</p>';
+    }
+    $('jeux-list').addEventListener('click', (e) => {
+      const b = e.target.closest('.jx-g'); if (!b) return;
+      const g = GAMES.find(x => x.id === b.dataset.id);
+      if (g.id === 'fraises' && e.target.closest('.jx-act')) { openGame(); return }
+      if (!isOn(g)) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake') }
+      openSheet(g);
+    });
+
+    /* ---------- Fiche d'un jeu ---------- */
+    const sheet = $('jeux-sheet'), scrim = $('jeux-scrim'), notify = new Set();
+    function openSheet(g) {
+      S.open = g; const on = isOn(g);
+      const [line, mood = 'heureux', rim = 'calm'] = g.line;
+      if (g.scene) scene(g.scene, line, mood); else say(line, mood, rim, on ? 'saut' : 'creux');
+      let h = `<div class="jx-sh-h"><span class="jx-ic" style="background:${g.bg}">${g.em}</span><div><b>${g.nom}</b><small>${on ? `${g.played} parties jouées` : g.cond ? 'Se gagne avec la série' : `Se débloque au niveau ${g.lvl}`}</small></div></div>
+        <p class="jx-sh-d">${g.desc}</p>
+        <div class="jx-sh-y">${evo('enfant', { size: 44, mood, rim: on ? rim : 'calm', cls: on ? '' : 'locked' })}<div class="b">${line}</div></div>
+        <div class="jx-sh-sec">Ce que ça lui fait</div>
+        <div class="jx-sh-grid"><span>Humeur<b>+${g.h}</b></span><span>Sommeil<b>${g.s < 0 ? '+' + (-g.s) + ' (repos)' : '−' + g.s}</b></span><span>Expérience<b>${g.xp} XP</b></span><span>Pièces<b>🪙 ${g.c}</b></span></div>`;
+      if (on) {
+        const u = g.recU || g.unit || '';
+        h += `<div class="jx-sh-sec">Tes trois meilleurs scores</div><div class="jx-sh-recs">${g.recs.map((r, i) => `<span><b>${['🥇', '🥈', '🥉'][i]} ${r}</b>${u}</span>`).join('')}</div>
+          <div class="jx-sh-sec">Comment on joue</div><ul class="jx-sh-rules">${g.rules.map(r => `<li>${r}</li>`).join('')}</ul>
+          <button class="jx-big" id="jeux-shplay">Jouer</button><p class="jx-sh-note" id="jeux-shnote"></p>`;
+      } else {
+        const [a, b] = g.cond ? g.condN : [S.niv, g.lvl], left = b - a;
+        h += `<div class="jx-sh-lock"><b>${g.cond ? `Série de 30 jours · plus que ${left} jours` : `Niveau ${g.lvl} · plus que ${left} niveau${left > 1 ? 'x' : ''}`}</b>
+          <small>${g.cond ? 'Ta série en est à 12 jours. Reviens chaque jour pour la faire grimper.' : g.evo ? (g.lvl === 25 ? 'Il arrive avec son évolution en Ado.' : 'Il arrive avec son évolution en Adulte.') : 'C’est la récompense de ce niveau. Joue, apprends des anecdotes, prends soin de lui.'}</small>
+          <span class="bar"><span style="width:${a / b * 100}%"></span></span></div>
+          <button class="jx-ghost${notify.has(g.id) ? ' ok' : ''}" id="jeux-shnotif">${notify.has(g.id) ? 'On te préviendra ✓' : 'Me prévenir quand il arrive'}</button>`;
+      }
+      $('jeux-shb').innerHTML = h;
+      sheet.scrollTop = 0; sheet.classList.add('on'); scrim.classList.add('on'); sheet.setAttribute('aria-hidden', 'false');
+    }
+    function closeSheet() { sheet.classList.remove('on'); scrim.classList.remove('on'); sheet.setAttribute('aria-hidden', 'true'); if (S.open && S.open.scene) Y._blob.setScene(null); S.open = null }
+    $('jeux-shx').addEventListener('click', closeSheet);
+    scrim.addEventListener('click', closeSheet);
+    $('jeux-shb').addEventListener('click', (e) => {
+      const g = S.open; if (!g) return;
+      if (e.target.id === 'jeux-shplay') {
+        if (g.id === 'fraises') { closeSheet(); openGame(); return }
+        $('jeux-shnote').textContent = 'Dans cette maquette, seul Attrape-fraises se joue pour de vrai.';
+        say(pick(['Celui-là, c’est pour la vraie app. Mais je m’échauffe quand même.', 'Patience ! En attendant, les fraises t’attendent.']), 'clin', 'calm', 'boing');
+      }
+      if (e.target.id === 'jeux-shnotif') {
+        const b = e.target, on = !notify.has(g.id);
+        on ? notify.add(g.id) : notify.delete(g.id);
+        b.classList.toggle('ok', on); b.textContent = on ? 'On te préviendra ✓' : 'Me prévenir quand il arrive';
+        say(on ? 'Noté. Je te fais signe dès qu’il arrive.' : 'D’accord, je garde la surprise.', on ? 'heureux' : 'curieux', 'calm', on ? 'salut' : 'pop');
+      }
+    });
+
+    $('jeux-defi').addEventListener('click', () => {
+      if (S.defiOk) { say('Défi bouclé. Reviens demain, j’en aurai un autre.', 'heureux', 'done', 'salut'); return }
+      openGame();
+    });
+
+    /* ---------- Attrape-fraises ---------- */
+    const game = $('jeux-game'), field = $('jeux-field'), gyHost = $('jeux-gy');
+    let GY, IY, EY, G = null, raf = 0, cdIv = 0, cdT = 0;
+    const FALL = [['🍓', 2, 'fraise', 36], ['🍒', 1, '', 10], ['🍌', 1, '', 9], ['🍇', 1, '', 9], ['🍑', 1, '', 7], ['🧁', 4, 'gold', 5], ['🥦', -3, 'brocoli', 24]];
+    const FW = FALL.reduce((s, f) => s + f[3], 0);
+    const pickFall = () => { let r = Math.random() * FW; for (const f of FALL) { if ((r -= f[3]) < 0) return f } return FALL[0] };
+
+    function openGame() {
+      if (!GY) {
+        GY = liveEvo(gyHost, 'enfant', { size: 62, mood: 'concentre' });
+        IY = liveEvo($('jeux-iny'), 'enfant', { size: 84, mood: 'heureux', rim: 'joy' });
+        EY = liveEvo($('jeux-endy'), 'enfant', { size: 84, mood: 'heureux' });
+      }
+      closeSheet();
+      game.hidden = false; $('jeux-intro').hidden = false; $('jeux-end').hidden = true;
+      reset(); playPose(IY, 'salut');
+      say('Mode fraises activé. Je suis prêt !', 'concentre', 'work');
+    }
+    function reset() {
+      cancelAnimationFrame(raf); clearInterval(cdIv); clearTimeout(cdT); $('jeux-count').innerHTML = '';
+      field.querySelectorAll('.jx-fall, .jx-fl').forEach(n => n.remove());
+      const W = field.clientWidth || 290;
+      G = { run: false, t: 20, score: 0, fr: 0, br: 0, combo: 0, items: [], spawn: .4, yx: W / 2, tx: W / 2, last: 0 };
+      $('jeux-gscore').textContent = 0; $('jeux-gfr').textContent = 0; $('jeux-gtime').textContent = 20;
+      $('jeux-gtime').parentElement.classList.remove('low');
+      $('jeux-gtbar').style.width = '100%'; $('jeux-combo').classList.remove('on');
+      placeY();
+      if (GY) { GY._blob.setScene(null); setMood(GY, 'concentre', 'calm') }
+    }
+    function placeY() { gyHost.style.transform = `translateX(${G.yx - 35}px)` }
+    function countdown() {
+      $('jeux-intro').hidden = true; $('jeux-end').hidden = true;
+      const c = $('jeux-count'); let n = 3;
+      const show = (t) => { c.innerHTML = `<span>${t}</span>` };
+      show(n);
+      clearInterval(cdIv);
+      cdIv = setInterval(() => {
+        n--; if (game.hidden) { clearInterval(cdIv); c.innerHTML = ''; return }
+        if (n > 0) show(n);
+        else { clearInterval(cdIv); show('Go !'); clearTimeout(cdT); cdT = setTimeout(() => { c.innerHTML = '' }, 700); start() }
+      }, 650);
+    }
+    function start() { G.run = true; G.last = performance.now(); raf = requestAnimationFrame(loop) }
+
+    let gsayT;
+    function gsay(t) { const el = $('jeux-gsay'); el.textContent = t; el.classList.add('on'); clearTimeout(gsayT); gsayT = setTimeout(() => el.classList.remove('on'), 900) }
+    function floatTxt(x, y, t, cls) {
+      const el = document.createElement('div'); el.className = 'jx-fl ' + (cls || ''); el.textContent = t;
+      el.style.left = (x - 14) + 'px'; el.style.top = (y - 10) + 'px'; field.appendChild(el); setTimeout(() => el.remove(), 820);
+    }
+    const hit = (id) => { const el = $(id).parentElement; el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit') };
+    let faceT;
+    function face(m, rim, ms = 600) { clearTimeout(faceT); setMood(GY, m, rim); faceT = setTimeout(() => setMood(GY, 'concentre', 'calm'), ms) }
+
+    function loop(now) {
+      if (!G.run) return;
+      const dt = Math.min(.04, (now - G.last) / 1000); G.last = now;
+      const W = field.clientWidth, H = field.clientHeight, prog = 1 - G.t / 20;
+      G.t -= dt;
+      const tl = Math.max(0, Math.ceil(G.t));
+      $('jeux-gtime').textContent = tl; $('jeux-gtime').parentElement.classList.toggle('low', G.t <= 5);
+      $('jeux-gtbar').style.width = Math.max(0, G.t / 20 * 100) + '%';
+      $('jeux-gtbar').style.background = G.t <= 5 ? 'var(--red)' : G.t <= 10 ? 'var(--amber)' : 'var(--green)';
+
+      // Yumi suit le doigt, en penchant
+      G.tx = Math.max(30, Math.min(W - 30, G.tx));
+      const d = G.tx - G.yx; G.yx += d * Math.min(1, dt * 11); placeY();
+      GY._blob.tl = Math.max(-10, Math.min(10, d * .12));
+
+      // apparitions
+      G.spawn -= dt;
+      if (G.spawn <= 0 && G.t > .6) {
+        G.spawn = .62 - .26 * prog + Math.random() * .12;
+        const f = pickFall(), el = document.createElement('div');
+        el.className = 'jx-fall'; el.textContent = f[0]; field.appendChild(el);
+        G.items.push({ el, f, x: 10 + Math.random() * (W - 52), y: -34, vy: 150 + 130 * prog + Math.random() * 40, r: (Math.random() - .5) * 40 });
+      }
+      // chute et prises
+      const top = H - 62;
+      for (const it of G.items) {
+        it.y += it.vy * dt; it.el.style.transform = `translate(${it.x}px, ${it.y}px) rotate(${it.r * it.y / 100}deg)`;
+        const cx = it.x + 16;
+        if (!it.done && it.y + 26 >= top && it.y < top + 30 && Math.abs(cx - G.yx) < 36) {
+          it.done = true; it.el.remove();
+          const [, pts, kind] = it.f;
+          if (pts < 0) {
+            G.score = Math.max(0, G.score + pts); G.combo = 0; G.br++;
+            floatTxt(cx, top - 10, '−3', 'neg'); gsay(pick(['Beurk !', 'Pas le brocoli !', 'Trahison !', 'Bleuh…']));
+            face('agace', 'error', 900); playPose(GY, 'secouer');
+          } else {
+            G.combo++; const mult = G.combo >= 5 ? 2 : 1, gain = pts * mult;
+            G.score += gain; if (kind === 'fraise') { G.fr++; hit('jeux-gfr') }
+            floatTxt(cx, top - 10, '+' + gain, kind === 'gold' ? 'gold' : '');
+            if (kind === 'gold') { gsay('Un cupcake doré !'); face('surpris', 'joy', 700); playPose(GY, 'saut') }
+            else if (kind === 'fraise' && Math.random() < .3) { gsay(pick(['Miam !', 'Fraise !', 'Encore !', 'Délicieux !'])); face('heureux', 'joy') }
+            else { face('heureux', 'calm', 400); playPose(GY, 'creux') }
+            if (G.combo === 5) gsay('Combo ×2 !');
+          }
+          $('jeux-gscore').textContent = G.score; $('jeux-gfr').textContent = G.fr; hit('jeux-gscore');
+          const c = $('jeux-combo'); c.textContent = `🔥 ${G.combo} d’affilée · ×2`; c.classList.toggle('on', G.combo >= 5);
+        } else if (!it.done && it.y > H) {
+          it.done = true; it.el.remove();
+          if (it.f[1] > 0) { G.combo = 0; $('jeux-combo').classList.remove('on') }
+        }
+      }
+      G.items = G.items.filter(i => !i.done);
+      if (G.t <= 0) { end(); return }
+      raf = requestAnimationFrame(loop);
+    }
+
+    function end() {
+      G.run = false; cancelAnimationFrame(raf); GY._blob.tl = 0;
+      G.items.forEach(i => i.el.remove()); G.items = [];
+      const g = GAMES[0], rec = G.score > g.best, xp = Math.min(25, 10 + Math.floor(G.score / 4)), coins = Math.min(15, 5 + Math.floor(G.score / 4));
+      const defiNow = !S.defiOk && G.fr >= DEFI;
+      S.defi = Math.max(S.defi, G.fr);
+      if (rec) { g.best = G.score; g.recs = [G.score, ...g.recs].slice(0, 3) }
+      g.played++; S.parts++; S.wxp += xp;
+      gainXP(xp); S.coins += coins;
+      if (defiNow) { S.defiOk = true; gainXP(60); S.coins += 50; S.wxp += 60 }
+
+      $('jeux-esc').textContent = G.score; $('jeux-efr').textContent = G.fr; $('jeux-ebr').textContent = G.br;
+      const [t, s, m, rim, pose] = rec ? ['Nouveau record !', `Tu as battu ton ancien record. Il est fier de toi, ça se voit.`, 'heureux', 'joy', 'celebrer']
+        : G.score >= 15 ? ['Bien joué !', `Plus que ${g.best - G.score + 1} point${g.best - G.score + 1 > 1 ? 's' : ''} pour battre le record de ${g.best}.`, 'heureux', 'calm', 'saut']
+        : G.br >= 3 ? ['Trop de brocoli…', 'Il a le ventre tout vert. On en refait une, plus prudente ?', 'agace', 'warn', 'secouer']
+        : ['Pas mal !', 'Il a encore un petit creux. Une autre ?', 'curieux', 'calm', 'boing'];
+      $('jeux-endt').textContent = t; $('jeux-ends').textContent = s;
+      setMood(EY, m, rim); setTimeout(() => playPose(EY, pose), 250);
+      const rw = [`⭐ +${xp} XP`, `🪙 +${coins}`, `😊 Humeur +${g.h}`, `💤 Sommeil −${g.s}`];
+      $('jeux-erw').innerHTML = (rec ? '<span class="rec">🏆 Record : ' + G.score + '</span>' : '') + rw.map((r, i) => `<span style="animation-delay:${.1 + i * .08}s">${r}</span>`).join('')
+        + (defiNow ? '<span class="defi" style="animation-delay:.45s">Défi du jour réussi · +60 XP · 🪙 50</span>' : !S.defiOk ? `<span style="animation-delay:.45s">Défi : ${G.fr} / ${DEFI} fraises</span>` : '');
+      $('jeux-end').hidden = false;
+      paint(); bump($('jeux-coins')); bump($('jeux-wparts'));
+      const card = $('jeux-rec-fraises'); if (card) card.textContent = g.best;
+    }
+    function closeGame(mode) {
+      const early = mode === 'early';
+      if (G) { G.run = false; cancelAnimationFrame(raf); GY._blob.tl = 0 }
+      clearInterval(cdIv); clearTimeout(cdT);
+      field.querySelectorAll('.jx-fall, .jx-fl').forEach(n => n.remove()); if (G) G.items = [];
+      game.hidden = true; $('jeux-count').innerHTML = '';
+      if (mode === 'skip') say('Une autre fois, alors. Les fraises ne vont pas s’envoler.', 'curieux', 'calm', 'creux');
+      else if (early) say('Déjà ? Je commençais tout juste à m’échauffer.', 'inquiet', 'calm', 'creux');
+      else if (S.defiOk && $('jeux-erw').querySelector('.defi')) { say('Défi réussi ! Tu es mon héros du jour.', 'heureux', 'done', 'celebrer'); const d = $('jeux-defi'); d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }) }
+      else say(pick(['Merci pour la partie ! J’ai le ventre content.', 'On rejoue tout à l’heure ? Là, je digère.']), 'heureux', 'calm', 'salut');
+      const c = $('jeux-g-fraises'); if (c) { c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash') }
+      paint();
+    }
+    $('jeux-start').addEventListener('click', countdown);
+    $('jeux-again').addEventListener('click', () => { reset(); countdown() });
+    $('jeux-done').addEventListener('click', () => closeGame());
+    const quitMode = () => !$('jeux-intro').hidden ? 'skip' : $('jeux-end').hidden ? 'early' : undefined;
+    $('jeux-gx').addEventListener('click', () => closeGame(quitMode()));
+
+    // Contrôles : glisser, toucher à gauche ou à droite, flèches du clavier
+    let down = false;
+    const toX = (e) => { const r = field.getBoundingClientRect(); return (e.clientX - r.left) * (field.clientWidth / r.width) };
+    field.addEventListener('pointerdown', (e) => { down = true; field.setPointerCapture(e.pointerId); if (G) G.tx = toX(e) });
+    field.addEventListener('pointermove', (e) => { if (G && (down || e.pointerType === 'mouse')) G.tx = toX(e) });
+    field.addEventListener('pointerup', () => { down = false });
+    field.addEventListener('pointercancel', () => { down = false });
+    addEventListener('keydown', (e) => {
+      if (game.hidden || !G) return;
+      if (e.key === 'ArrowLeft') { G.tx -= 46; e.preventDefault() }
+      if (e.key === 'ArrowRight') { G.tx += 46; e.preventDefault() }
+      if (e.key === 'Escape') closeGame(quitMode());
+    });
+
+    render(); paint();
+  })();</script>
+</section>
