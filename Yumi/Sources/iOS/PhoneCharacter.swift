@@ -30,8 +30,9 @@ final class PhoneCharacter {
     /// The launch sequence already greeted: the first screen only sets him up.
     func greetedAtLaunch() {
         guard !greeted else { return }
+        // The companion wears none of the Mac's costumes: the wardrobe comes with its own pieces
         greeted = true
-        engine.setLook(accent: .current(), costume: .current())
+        engine.setLook(accent: .current(), costume: .none)
         engine.setState(asleep ? .sleeping : .idle, force: true)
         habitLater()
     }
@@ -40,7 +41,7 @@ final class PhoneCharacter {
     func appear() {
         guard !greeted else { return }
         greeted = true
-        engine.setLook(accent: .current(), costume: .current())
+        engine.setLook(accent: .current(), costume: .none)
         engine.setState(asleep ? .sleeping : .idle, force: true)
         if !asleep { engine.greet() }
         habitLater()

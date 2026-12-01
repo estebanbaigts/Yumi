@@ -42,19 +42,30 @@ struct PhoneRootView: View {
     @Bindable var phone: Phone
 
     var body: some View {
-        TabView(selection: $phone.tab) {
-            ForEach(PhoneTab.allCases) { tab in
-                Tab(tab.title, systemImage: tab.symbol, value: tab) {
-                    screen(tab)
+        ZStack {
+            TabView(selection: $phone.tab) {
+                ForEach(PhoneTab.allCases) { tab in
+                    Tab(tab.title, systemImage: tab.symbol, value: tab) {
+                        screen(tab)
+                    }
                 }
             }
+            .tint(PhoneTheme.violet)
+            // He evolved: a moment of his own, over every tab
+            if let change = phone.companion.evolving {
+                PhoneEvolutionMoment(change: change) { phone.companion.endEvolution() }
+                    .id(change.id)
+                    .transition(.opacity)
+                    .zIndex(1)
+            }
         }
-        .tint(PhoneTheme.violet)
+        .animation(.easeInOut(duration: 0.3), value: phone.companion.evolving)
     }
 
     @ViewBuilder private func screen(_ tab: PhoneTab) -> some View {
         switch tab {
         case .yumi: PhoneHomeView(phone: phone)
+        case .carnet: PhoneJournalView(phone: phone)
         default: PhoneSoonTab(tab: tab)
         }
     }

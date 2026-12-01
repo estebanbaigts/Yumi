@@ -67,18 +67,27 @@ extension View {
     }
 }
 
-/// A Yumi of his own for a sheet: no greeting, no sound, only the state he shows.
+/// A Yumi of his own for a sheet: no greeting, no sound, only the state he shows. `growth`: how
+/// grown-up he looks (the Carnet draws each stage with one); nil keeps his usual look. `paused`
+/// holds him still (a stage not reached yet).
 struct PhoneMiniYumi: View {
     var state: BotState
     var mood: YumiMood? = nil
+    var growth: YumiGrowth? = nil
+    var paused = false
     @State private var engine = BotEngine()
 
     var body: some View {
-        YumiStage(engine: engine, followsPointer: false)
+        YumiStage(engine: engine, paused: paused, followsPointer: false)
             .onAppear {
-                engine.setLook(accent: .current(), costume: .current())
+                // The companion wears no costume of the Mac (the wardrobe comes later)
+                engine.setLook(accent: .current(), costume: .none)
+                if let growth { engine.setGrowth(growth) }
                 engine.setState(state, force: true)
                 if let mood { engine.setMood(mood) }
+            }
+            .onChange(of: growth) { _, growth in
+                if let growth { engine.setGrowth(growth) }
             }
             .accessibilityHidden(true)
     }

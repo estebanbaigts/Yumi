@@ -32,6 +32,11 @@ enum YumiRimTone: String, CaseIterable, Sendable {
     case calm, work, think, warn, error, done, joy
 }
 
+/// How grown-up Yumi looks (the iPhone companion). The Mac always shows .child, his usual look.
+enum YumiGrowth: String, CaseIterable, Sendable {
+    case baby, child, teenGourmand, teenSportif, teenSavant, adultGourmand, adultSportif, adultSavant
+}
+
 extension Notification.Name {
     /// Posted by the character after three taps in a row: he is dizzy.
     static let botDizzy = AppIdentity.notification("botDizzy")

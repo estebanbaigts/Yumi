@@ -11,6 +11,8 @@ final class PhoneCompanion {
     let catalog: Catalog
     /// The last thing worth a toast (« +15 XP », « Niveau 4 ! »), with an id so that each pops.
     private(set) var toast: PhoneToast?
+    /// The evolution to celebrate full screen (`PhoneEvolutionMoment`), until the person closes it.
+    private(set) var evolving: PhoneEvolving?
 
     @ObservationIgnored private let store: CompanionStore?
     @ObservationIgnored private var random = SystemRandomNumberGenerator()
@@ -120,6 +122,60 @@ final class PhoneCompanion {
         return right
     }
 
+    // MARK: - Evolution
+
+    /// How a stage of the game looks on the character.
+    static func growth(_ stage: Stage) -> YumiGrowth {
+        switch stage {
+        case .baby: .baby
+        case .child: .child
+        case .teen(.gourmand): .teenGourmand
+        case .teen(.sportif): .teenSportif
+        case .teen(.savant): .teenSavant
+        case .adult(.gourmand): .adultGourmand
+        case .adult(.sportif): .adultSportif
+        case .adult(.savant): .adultSavant
+        }
+    }
+
+    /// The stage he grew from to reach `stage`.
+    static func previous(of stage: Stage) -> Stage {
+        switch stage {
+        case .baby, .child: .baby
+        case .teen: .child
+        case .adult(let branch): .teen(branch)
+        }
+    }
+
+    /// The stage after `stage`, the branch he leans to for the teen.
+    func next(after stage: Stage) -> Stage {
+        switch stage {
+        case .baby: .child
+        case .child: .teen(state.evolution.leaning)
+        case .teen(let branch), .adult(let branch): .adult(branch)
+        }
+    }
+
+    /// True once he evolved at least once.
+    var hasEvolved: Bool { state.evolution.stage != .baby }
+
+    /// The Carnet's « Revoir mon évolution »: his last evolution, played again.
+    func replayEvolution() {
+        let stage = state.evolution.stage
+        guard stage != .baby else { return }
+        evolving = PhoneEvolving(from: Self.previous(of: stage), to: stage, id: (evolving?.id ?? 0) + 1)
+    }
+
+    #if DEBUG
+    /// The next evolution, played without changing the game, to check the moment.
+    func previewEvolution() {
+        let stage = state.evolution.stage
+        evolving = PhoneEvolving(from: stage, to: next(after: stage), id: (evolving?.id ?? 0) + 1)
+    }
+    #endif
+
+    func endEvolution() { evolving = nil }
+
     private func act(_ action: (inout Companion) -> [CompanionEvent]) {
         let events = action(&state)
         handle(events, quiet: true)
@@ -192,7 +248,8 @@ final class PhoneCompanion {
                 character?.react(pose: .celebrate, emote: .proud, mood: .happy, sound: "proud", line: loc("Niveau \(level) ! Je grandis !"))
             case .reward(let reward):
                 if let line = rewardLine(reward) { big = (big.map { $0 + " " } ?? "") + line }
-            case .evolved:
+            case .evolved(let stage):
+                evolving = PhoneEvolving(from: Self.previous(of: stage), to: stage, id: (evolving?.id ?? 0) + 1)
                 character?.react(pose: .celebrate, emote: .love, mood: .happy, sound: "love", line: loc("Regarde-moi, j'ai changé !"))
             case .discovered(_, let taste):
                 switch taste {
@@ -213,6 +270,7 @@ final class PhoneCompanion {
         let parts = [xp > 0 ? loc("+\(xp) XP") : nil, coins > 0 ? loc("+\(coins) pièces") : nil].compactMap { $0 }
         if let big { show(big, major: true) } else if !parts.isEmpty { show(parts.joined(separator: " · "), major: false) }
         character?.reflect(asleep: state.asleep, mood: restingMood)
+        character?.engine.setGrowth(Self.growth(state.evolution.stage))
         character?.setLines(lines, quiet: quiet)
     }
 
@@ -269,6 +327,13 @@ final class PhoneCompanion {
     private func show(_ text: String, major: Bool) {
         toast = PhoneToast(text: text, major: major, id: (toast?.id ?? 0) + 1)
     }
+}
+
+/// An evolution to celebrate: the look he leaves and the one he takes.
+struct PhoneEvolving: Equatable, Identifiable {
+    var from: Stage
+    var to: Stage
+    var id: Int
 }
 
 struct PhoneToast: Equatable {

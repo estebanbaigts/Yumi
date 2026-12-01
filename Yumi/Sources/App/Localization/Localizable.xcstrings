@@ -19264,6 +19264,546 @@
           }
         }
       }
+    },
+    "Ado": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teen"
+          }
+        }
+      }
+    },
+    "Aperçu de l'évolution": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evolution preview"
+          }
+        }
+      }
+    },
+    "Au niveau %lld, il devient ado. Sa branche dépend de la façon dont tu t'occupes de lui d'ici là : tout peut encore changer.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At level %lld, he becomes a teen. His branch depends on how you look after him until then: everything can still change."
+          }
+        }
+      }
+    },
+    "Au niveau %lld, il est devenu un ado %@. Il gardera sa branche une fois adulte.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At level %1$lld, he became a %2$@ teen. He will keep his branch as an adult."
+          }
+        }
+      }
+    },
+    "Choisie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chosen"
+          }
+        }
+      }
+    },
+    "Comment gagner de l'XP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to earn XP"
+          }
+        }
+      }
+    },
+    "En tête": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leading"
+          }
+        }
+      }
+    },
+    "Gourmand pour de bon, et maintenant des étoiles brillent autour de lui.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A foodie for good, and now stars shine around him."
+          }
+        }
+      }
+    },
+    "Sportif pour de bon, et maintenant des étoiles brillent autour de lui.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sporty for good, and now stars shine around him."
+          }
+        }
+      }
+    },
+    "Savant pour de bon, et maintenant des étoiles brillent autour de lui.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brainy for good, and now stars shine around him."
+          }
+        }
+      }
+    },
+    "Il se passe quelque chose…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something is happening…"
+          }
+        }
+      }
+    },
+    "Le chemin des niveaux": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The path of levels"
+          }
+        }
+      }
+    },
+    "Le début de l'aventure": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The start of the adventure"
+          }
+        }
+      }
+    },
+    "Lire l'anecdote du jour": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read the fact of the day"
+          }
+        }
+      }
+    },
+    "Monte avec : les anecdotes et les quiz": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grows with: facts and quizzes"
+          }
+        }
+      }
+    },
+    "Monte avec : les jeux": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grows with: games"
+          }
+        }
+      }
+    },
+    "Monte avec : les plats variés": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grows with: a variety of dishes"
+          }
+        }
+      }
+    },
+    "Niveau %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %lld"
+          }
+        }
+      }
+    },
+    "Obtenu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obtained"
+          }
+        }
+      }
+    },
+    "Plus grand et plus curieux : il a hâte d'apprendre plein de choses avec toi.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bigger and more curious: he can't wait to learn lots of things with you."
+          }
+        }
+      }
+    },
+    "Prends bien soin de lui.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take good care of him."
+          }
+        }
+      }
+    },
+    "Revoir mon évolution": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Watch my evolution again"
+          }
+        }
+      }
+    },
+    "Réussir le quiz du lendemain": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pass the next day's quiz"
+          }
+        }
+      }
+    },
+    "Sa branche dépend de toi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "His branch depends on you"
+          }
+        }
+      }
+    },
+    "Sa branche est choisie": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "His branch is chosen"
+          }
+        }
+      }
+    },
+    "Statistiques": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistics"
+          }
+        }
+      }
+    },
+    "Tous ces jeux l'ont rendu sportif. Il a même mis son bandeau !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All those games made him sporty. He even put on his headband!"
+          }
+        }
+      }
+    },
+    "Tous ces plats variés l'ont rendu gourmand. Regarde ses bonnes joues !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All those different dishes made him a foodie. Look at his chubby cheeks!"
+          }
+        }
+      }
+    },
+    "Toutes ces anecdotes l'ont rendu savant. Regarde ses lunettes !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All those facts made him brainy. Look at his glasses!"
+          }
+        }
+      }
+    },
+    "Trop bien !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "So cool!"
+          }
+        }
+      }
+    },
+    "Tu es ici": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You are here"
+          }
+        }
+      }
+    },
+    "Un autre plat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another dish"
+          }
+        }
+      }
+    },
+    "Un câlin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A hug"
+          }
+        }
+      }
+    },
+    "Un plat qu'il adore": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A dish he loves"
+          }
+        }
+      }
+    },
+    "Un soin": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some care"
+          }
+        }
+      }
+    },
+    "Une envie satisfaite": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A craving fulfilled"
+          }
+        }
+      }
+    },
+    "Une partie de jeu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A game played"
+          }
+        }
+      }
+    },
+    "Une tenue": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An outfit"
+          }
+        }
+      }
+    },
+    "%@ est devenu un ado %@ !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is now a %2$@ teen!"
+          }
+        }
+      }
+    },
+    "%@ est devenu un adulte %@ !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is now a %2$@ adult!"
+          }
+        }
+      }
+    },
+    "%@ est devenu un enfant !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is now a child!"
+          }
+        }
+      }
+    },
+    "%@ est tout neuf !": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is brand new!"
+          }
+        }
+      }
+    },
+    "+%lld à %lld XP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%1$lld to %2$lld XP"
+          }
+        }
+      }
+    },
+    "anecdotes lues": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "facts read"
+          }
+        }
+      }
+    },
+    "encore 1 niveau": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 level to go"
+          }
+        }
+      }
+    },
+    "encore %lld niveaux": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld levels to go"
+          }
+        }
+      }
+    },
+    "encore %lld XP": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld XP to go"
+          }
+        }
+      }
+    },
+    "jours d'affilée, son record": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days in a row, his record"
+          }
+        }
+      }
+    },
+    "plats goûtés": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dishes tasted"
+          }
+        }
+      }
+    },
+    "quiz réussis": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "quizzes passed"
+          }
+        }
+      }
+    },
+    "Évolution : %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evolution: %@"
+          }
+        }
+      }
+    },
+    "Évolution": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evolution"
+          }
+        }
+      }
+    },
+    "Évolutions": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evolutions"
+          }
+        }
+      }
+    },
+    "✓ Passé": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✓ Done"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
