@@ -35,7 +35,7 @@ struct PhoneRootView: View {
             TabView(selection: $phone.tab) {
                 ForEach(PhoneTab.allCases) { tab in
                     Tab(tab.title, systemImage: tab.symbol, value: tab) {
-                        screen(tab)
+                        screen(tab).environment(\.phoneTabShown, phone.tab == tab)
                     }
                 }
             }

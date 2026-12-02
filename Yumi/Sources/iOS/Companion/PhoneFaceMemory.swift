@@ -218,14 +218,14 @@ struct PhoneFaceMemory: View {
         started = Date()
         ended = nil
         phase = .playing
-        SoundEngine.shared.play("greet")
+        SoundEngine.shared.play("go")
     }
 
     private func turn(_ index: Int) {
         guard phase == .playing, !waiting, cards.indices.contains(index),
               !cards[index].up, !cards[index].matched, turned.count < 2 else { return }
         withAnimation(flip) { cards[index].up = true }
-        SoundEngine.shared.play("tick")
+        SoundEngine.shared.play("flip")
         turned.append(index)
         guard turned.count == 2 else { return }
         moves += 1
@@ -235,16 +235,17 @@ struct PhoneFaceMemory: View {
                 cards[a].matched = true
                 cards[b].matched = true
             }
+            SoundEngine.shared.play("match")
             turned = []
             if cards.allSatisfy(\.matched) {
                 ended = Date()
-                SoundEngine.shared.play("finish")
+                SoundEngine.shared.play("win")
                 Task { @MainActor in
                     try? await Task.sleep(for: .seconds(0.7))
                     phase = .over
                 }
             } else {
-                SoundEngine.shared.play("pop")
+                SoundEngine.shared.play("nomatch")
             }
         } else {
             waiting = true
@@ -325,7 +326,7 @@ private struct PhoneMemoryCardView: View {
             // The face
             ZStack {
                 shape.fill(card.face.tint.opacity(card.matched ? 0.24 : 0.16))
-                PhoneMiniYumi(state: card.face.state, mood: card.face.mood, growth: growth, paused: !shown)
+                PhoneYumiPicture(state: card.face.state, mood: card.face.mood, growth: growth)
                     .padding(u(8))
             }
             .overlay(shape.strokeBorder(card.face.tint.opacity(card.matched ? 0.8 : 0.4), lineWidth: card.matched ? 2 : 1))

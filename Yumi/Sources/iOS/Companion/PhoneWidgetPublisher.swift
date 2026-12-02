@@ -113,7 +113,7 @@ enum PhoneWidgetPublisher {
 
 /// One still picture of Yumi: the engine is run for a moment so that the mood and the light have
 /// settled, then drawn once.
-private struct StillYumi: View {
+struct StillYumi: View {
     let mood: YumiMood?
     let state: BotState
     let lit: Bool

@@ -248,7 +248,7 @@ struct PhoneStageYumi: View {
     var size: CGFloat
 
     var body: some View {
-        PhoneMiniYumi(state: .idle, growth: PhoneCompanion.growth(stage), paused: future)
+        PhoneYumiPicture(growth: PhoneCompanion.growth(stage))
             .frame(width: size, height: size)
             .colorMultiply(future ? Color(white: 0.3) : .white)
             .opacity(future ? 0.55 : 1)

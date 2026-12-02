@@ -180,8 +180,8 @@ private struct PhoneWardrobeTile: View {
     var body: some View {
         VStack(spacing: u(3)) {
             // Still: a whole grid of them stays light
-            PhoneMiniYumi(state: .idle, growth: PhoneCompanion.growth(state.evolution.stage),
-                          outfit: PhoneCompanion.outfit(of: [item]), paused: true)
+            PhoneYumiPicture(growth: PhoneCompanion.growth(state.evolution.stage),
+                             outfit: PhoneCompanion.outfit(of: [item]))
                 .frame(width: u(62), height: u(62))
             Text(game.text(item.name))
                 .font(.system(size: u(11), weight: .semibold)).lineLimit(2).multilineTextAlignment(.center)

@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The drawers of the home screen's buttons.
 enum PhoneDrawer: String, Identifiable {
-    case food, hug, care
+    case food, hug, care, sleep
     var id: String { rawValue }
 }
 
@@ -17,6 +17,7 @@ struct PhoneDrawerView: View {
                 case .food: PhoneFoodDrawer(game: game)
                 case .hug: PhoneHugDrawer(game: game)
                 case .care: PhoneCareDrawer(game: game)
+                case .sleep: PhoneSleepDrawer(game: game)
                 }
             }
             .scrollContentBackground(.hidden)
@@ -30,6 +31,7 @@ struct PhoneDrawerView: View {
         case .food: loc("Manger")
         case .hug: loc("Câlin")
         case .care: loc("Soins")
+        case .sleep: loc("Dodo")
         }
     }
 }
@@ -215,5 +217,40 @@ private struct PhoneCareDrawer: View {
         case .bandage: loc("Santé +10")
         case .medicine: loc("Santé +30")
         }
+    }
+}
+
+// MARK: - Sleep
+
+/// Bedtime: a lullaby, a story or the night light.
+private struct PhoneSleepDrawer: View {
+    let game: PhoneCompanion
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(spacing: u(8)) {
+            ForEach(PhoneSleepMode.allCases) { mode in
+                Button {
+                    game.sleep(mode)
+                    dismiss()
+                } label: {
+                    HStack(spacing: u(12)) {
+                        Text(mode.emoji).font(.system(size: u(26)))
+                            .frame(width: u(46), height: u(46))
+                            .background(PhoneTheme.blue.opacity(0.18), in: RoundedRectangle(cornerRadius: u(12), style: .continuous))
+                        VStack(alignment: .leading, spacing: u(2)) {
+                            Text(mode.title).font(.system(size: u(14), weight: .semibold))
+                            Text(mode.detail).font(.system(size: u(11))).foregroundStyle(PhoneTheme.soft)
+                        }
+                        Spacer()
+                    }
+                    .padding(u(10))
+                    .background(.white.opacity(0.06), in: RoundedRectangle(cornerRadius: u(14), style: .continuous))
+                }
+                .buttonStyle(PhonePressStyle())
+                .disabled(game.fallingAsleep)
+            }
+        }
+        .padding(u(14))
     }
 }

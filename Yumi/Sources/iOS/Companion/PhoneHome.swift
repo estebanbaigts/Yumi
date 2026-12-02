@@ -15,6 +15,15 @@ struct PhoneHomeView: View {
     var body: some View {
         ZStack(alignment: .top) {
             PhoneTheme.background
+            // Asleep, the room goes dark; the night light keeps a warm glow around him
+            if state.asleep {
+                Color.black.opacity(0.4).ignoresSafeArea().transition(.opacity)
+                if game.nightLight {
+                    RadialGradient(colors: [PhoneTheme.amber.opacity(0.22), .clear], center: .center,
+                                   startRadius: u(20), endRadius: u(260))
+                        .ignoresSafeArea().allowsHitTesting(false).transition(.opacity)
+                }
+            }
             VStack(spacing: u(10)) {
                 header.phoneReveal(phone.revealed, step: 1)
                 levelCard.phoneReveal(phone.revealed, step: 2)
@@ -147,7 +156,7 @@ struct PhoneHomeView: View {
             PhoneActionButton(emoji: "🫧", title: loc("Soins")) { drawer = .care }
             PhoneActionButton(emoji: "🎮", title: loc("Jouer")) { phone.tab = .jeux }
             PhoneActionButton(emoji: state.asleep ? "☀️" : "🌙", title: state.asleep ? loc("Réveil") : loc("Dodo")) {
-                game.toggleSleep()
+                if state.asleep { game.wake() } else { drawer = .sleep }
             }
         }
     }

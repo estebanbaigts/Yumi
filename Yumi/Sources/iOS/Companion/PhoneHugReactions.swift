@@ -28,7 +28,28 @@ enum PhoneHugReactions {
 
     static func reaction(to hug: Hug, needs: Needs, asleep: Bool) -> Reaction {
         if asleep { return Reaction(pose: .stretch, emote: .yawn, mood: .asleep, sound: "yawn", line: loc("Mmh… zzz… encore…")) }
-        return reaction(to: hug.id, feeling: Feeling(needs))
+        var reaction = reaction(to: hug.id, feeling: Feeling(needs))
+        reaction.sound = sound(for: hug.id, feeling: Feeling(needs))
+        return reaction
+    }
+
+    /// The sound of a gesture: a giggle for tickles, a « mouah » for kisses, a clap for a high
+    /// five, a « wiii » when he flies; grumbled when he sulks, yawned when he is tired.
+    static func sound(for id: String, feeling: Feeling) -> String {
+        switch feeling {
+        case .sulking: return "hug-grumpy"
+        case .tired: return "yawn"
+        case .unwell: return "bandage"
+        case .happy: break
+        }
+        switch id {
+        case "chatouilles", "chatouilles-pieds", "souffler-ventre", "plume", "pichenette": return "giggle"
+        case "bisou", "bisou-esquimau", "bisou-front", "bisou-papillon": return "kiss"
+        case "check", "high-five", "check-coude", "applaudir", "tape-dos": return "clap"
+        case "porter", "faire-tourner", "danse", "balancoire": return "spin"
+        case "berceuse": return "lullaby"
+        default: return "hug"
+        }
     }
 
     static func reaction(to id: String, feeling: Feeling) -> Reaction {

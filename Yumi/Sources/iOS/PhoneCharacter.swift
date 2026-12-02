@@ -22,8 +22,13 @@ final class PhoneCharacter {
     @ObservationIgnored var homeFrame: CGRect?
     @ObservationIgnored let engine = BotEngine()
     @ObservationIgnored private var greeted = false
-    @ObservationIgnored private var lines: [String] = []
-    @ObservationIgnored private var next = 0
+    @ObservationIgnored private var urgent: [String] = []
+    @ObservationIgnored private var chatter: [String] = []
+    @ObservationIgnored private var nextUrgent = 0
+    /// The last things he said, never said again right away.
+    @ObservationIgnored private var recent: [String] = []
+    /// Every other tap says something urgent when there is: the rest of the time, he chats.
+    @ObservationIgnored private var tapCount = 0
     @ObservationIgnored private var habitTask: Task<Void, Never>?
     @ObservationIgnored private var taps: [Date] = []
     @ObservationIgnored private var asleep = false
@@ -60,17 +65,31 @@ final class PhoneCharacter {
         engine.setMood(restingMood)
     }
 
-    /// What he says in turn when tapped. The first one shows at once when it is new, unless he
-    /// just reacted to something (`quiet`): then it waits for the next tap.
-    func setLines(_ lines: [String], quiet: Bool = false) {
-        guard lines != self.lines, !lines.isEmpty else { return }
-        self.lines = lines
-        if quiet {
-            next = lines.count - 1
-        } else {
-            next = 0
-            say(lines[0])
+    /// What he has to say: the urgent things (a craving, a need) and everything else. The first
+    /// urgent line shows at once when it is new, unless he just reacted to something (`quiet`).
+    func setLines(urgent: [String], chatter: [String], quiet: Bool = false) {
+        self.chatter = chatter
+        guard urgent != self.urgent else { return }
+        let fresh = urgent.first.map { !self.urgent.contains($0) } ?? false
+        self.urgent = urgent
+        nextUrgent = 0
+        if fresh, !quiet, let first = urgent.first {
+            say(first)
+            nextUrgent = 1
         }
+    }
+
+    /// The next thing to say on a tap: an urgent one every other time, otherwise a line of
+    /// chatter he has not said lately.
+    private func nextLine() -> String? {
+        tapCount += 1
+        if !urgent.isEmpty, tapCount % 2 == 1 {
+            let line = urgent[nextUrgent % urgent.count]
+            nextUrgent += 1
+            return line
+        }
+        let fresh = chatter.filter { !recent.contains($0) && $0 != remark }
+        return (fresh.isEmpty ? chatter.filter { $0 != remark } : fresh).randomElement() ?? urgent.first
     }
 
     /// A reaction to something the person did: a pose, a little sign above him, a face for a
@@ -114,10 +133,7 @@ final class PhoneCharacter {
             engine.triggerEmote([.happy, .wink, .love].randomElement() ?? .happy)
             SoundEngine.shared.play("blip")
         }
-        if !lines.isEmpty {
-            next = (next + 1) % lines.count
-            say(lines[next])
-        }
+        if let line = nextLine() { say(line) }
     }
 
     /// The finger on him or near him: he looks at it. `point` from -1 to 1 on each axis.
@@ -136,6 +152,8 @@ final class PhoneCharacter {
     func say(_ text: String) {
         remark = text
         remarkID += 1
+        recent.append(text)
+        if recent.count > 12 { recent.removeFirst() }
     }
 
     /// After a while on screen, a habit of the hour for a few seconds: coffee in the morning,
@@ -146,6 +164,8 @@ final class PhoneCharacter {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(Double.random(in: 25...45)))
                 guard let self, !Task.isCancelled, !self.asleep, self.engine.state == .idle else { continue }
+                // Now and then he says something on his own, never the same as lately
+                if self.onScreen, Bool.random(), let line = self.nextLine() { self.say(line) }
                 self.engine.setHabit(Self.habitOfTheHour())
                 try? await Task.sleep(for: .seconds(9))
                 self.engine.setHabit(nil)

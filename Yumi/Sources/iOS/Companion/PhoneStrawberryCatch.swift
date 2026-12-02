@@ -675,12 +675,12 @@ struct PhoneStrawberryCatch: View {
         guard phase == .countdown else { return }
         for n in [3, 2, 1] {
             count = n
-            SoundEngine.shared.play("tick")
+            SoundEngine.shared.play("count")
             try? await Task.sleep(for: .seconds(0.65))
             if Task.isCancelled || phase != .countdown { count = nil; return }
         }
         count = 0
-        SoundEngine.shared.play("pop")
+        SoundEngine.shared.play("go")
         lastTick = nil
         phase = .playing
         try? await Task.sleep(for: .seconds(0.6))
@@ -704,7 +704,7 @@ struct PhoneStrawberryCatch: View {
         switch event {
         case .caught(let food, _):
             haptic.impactOccurred()
-            SoundEngine.shared.play("blip")
+            SoundEngine.shared.play("catch")
             if food == .cupcake {
                 engine.play(.jump)
                 engine.triggerEmote(.surprised, duration: 1)
@@ -720,7 +720,7 @@ struct PhoneStrawberryCatch: View {
             }
         case .swallowed(let food):
             warning.notificationOccurred(.warning)
-            SoundEngine.shared.play("annoyed")
+            SoundEngine.shared.play("bonk")
             engine.play(.shake)
             engine.triggerEmote(.annoyed, duration: 1)
             face(.annoyed, .error, for: 0.9)
@@ -755,7 +755,7 @@ struct PhoneStrawberryCatch: View {
         best = max(best ?? 0, score)
         bubble = nil
         faceUntil = 0
-        SoundEngine.shared.play("finish")
+        SoundEngine.shared.play(score >= 50 ? "win" : "end-ok")
         engine.setRim(score >= 50 ? .done : nil)
         if score >= 80 {
             engine.setMood(.happy)

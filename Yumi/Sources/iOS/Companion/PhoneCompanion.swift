@@ -77,9 +77,9 @@ final class PhoneCompanion {
         // A dish he knows: his usual face for it. A new one is discovered in `handle`.
         if !state.asleep, (state.inventory.foods[food.id] ?? 0) > 0, let taste = state.tastes[food.id] {
             switch taste {
-            case .loves: character?.react(pose: .jump, emote: .love, mood: .happy, sound: "gulp", line: loc("Miam !"))
-            case .likes: character?.react(pose: .pop, emote: .happy, sound: "gulp")
-            case .dislikes: character?.react(pose: .shake, emote: .annoyed, mood: .annoyed, sound: "annoyed", line: loc("Encore ça ? Bon…"))
+            case .loves: character?.react(pose: .jump, emote: .love, mood: .happy, sound: "eat-love", line: loc("Miam !"))
+            case .likes: character?.react(pose: .pop, emote: .happy, sound: "eat-like")
+            case .dislikes: character?.react(pose: .shake, emote: .annoyed, mood: .annoyed, sound: "eat-dislike", line: loc("Encore ça ? Bon…"))
             }
         }
         act { $0.feed(food, now: Date(), catalog: catalog, random: &random) }
@@ -108,7 +108,11 @@ final class PhoneCompanion {
         if !state.asleep { reactToCare(care) }
         act { $0.care(care, now: Date(), catalog: catalog, random: &random) }
     }
-    func buy(_ food: Food) { act { $0.buy(food: food) } }
+    func buy(_ food: Food) {
+        let before = state.inventory.coins
+        act { $0.buy(food: food) }
+        if state.inventory.coins < before { SoundEngine.shared.play("buy") }
+    }
 
     // MARK: - Kitchen
 
@@ -189,12 +193,12 @@ final class PhoneCompanion {
         case .neck: (.pop, .love, [loc("Tout doux autour du cou."), loc("Prêt pour le défilé !")].randomElement() ?? "")
         case .body: (.stretch, .proud, loc("Une tenue rien que pour moi !"))
         }
-        character?.react(pose: pose, emote: emote, mood: .happy, sound: "pop", line: line)
+        character?.react(pose: pose, emote: emote, mood: .happy, sound: "wear", line: line)
     }
 
     func takeOff(_ slot: OutfitSlot) {
         act { $0.takeOff(slot); return [] }
-        if !state.asleep { character?.react(pose: .pop, sound: "blip", line: loc("Hop, enlevé.")) }
+        if !state.asleep { character?.react(pose: .pop, sound: "flip", line: loc("Hop, enlevé.")) }
     }
 
     /// Everything off at once.
@@ -204,7 +208,7 @@ final class PhoneCompanion {
             OutfitSlot.allCases.forEach { companion.takeOff($0) }
             return []
         }
-        if !state.asleep { character?.react(pose: .shake, emote: .wink, sound: "blip", line: loc("Retour au naturel !")) }
+        if !state.asleep { character?.react(pose: .shake, emote: .wink, sound: "spin", line: loc("Retour au naturel !")) }
     }
 
     /// Buys a piece and puts it on at once. False when it could not be bought.
@@ -212,6 +216,7 @@ final class PhoneCompanion {
     func buy(_ item: WardrobeItem) -> Bool {
         act { $0.buy(item: item) }
         guard owns(item) else { return false }
+        SoundEngine.shared.play("buy")
         wear(item)
         return true
     }
@@ -232,13 +237,47 @@ final class PhoneCompanion {
         }
     }
 
-    func toggleSleep() {
-        if state.asleep {
-            act { $0.wakeUp() }
-        } else {
-            act { $0.goToSleep() }
-            character?.react(sound: "sleep", line: loc("Bonne nuit… Réveille-moi quand tu veux."))
+    /// While he is being put to bed (a lullaby or a story playing): the buttons wait.
+    private(set) var fallingAsleep = false
+    /// The night light stays on while he sleeps, when chosen.
+    private(set) var nightLight = UserDefaults.standard.bool(forKey: "phoneNightLight") {
+        didSet { UserDefaults.standard.set(nightLight, forKey: "phoneNightLight") }
+    }
+
+    /// Bedtime, three ways: a lullaby he hums, a little story he tells, or the night light on.
+    func sleep(_ mode: PhoneSleepMode) {
+        guard !state.asleep, !fallingAsleep else { return }
+        fallingAsleep = true
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            switch mode {
+            case .lullaby:
+                for line in PhoneBedtime.lullaby() {
+                    self.character?.react(pose: .dip, emote: .yawn, sound: "lullaby", line: line)
+                    try? await Task.sleep(for: .seconds(2.6))
+                }
+            case .story:
+                for line in PhoneBedtime.story() {
+                    self.character?.react(emote: .wink, line: line)
+                    try? await Task.sleep(for: .seconds(3))
+                }
+                self.character?.react(emote: .yawn, sound: "yawn", line: loc("Fin… Bonne nuit."))
+                try? await Task.sleep(for: .seconds(1.8))
+            case .nightLight:
+                self.nightLight = true
+                self.character?.react(emote: .love, sound: "sleep", line: loc("Merci pour la veilleuse. Je n'ai plus peur du noir."))
+                try? await Task.sleep(for: .seconds(2.2))
+            }
+            if mode != .nightLight { self.nightLight = false }
+            self.fallingAsleep = false
+            self.act { $0.goToSleep() }
         }
+    }
+
+    func wake() {
+        guard state.asleep else { return }
+        nightLight = false
+        act { $0.wakeUp() }
     }
 
     /// Today's anecdote (picked once a day).
@@ -260,7 +299,7 @@ final class PhoneCompanion {
         let right = pendingQuiz().map { $0.quiz.correct == choice } ?? false
         act { $0.answerQuiz(choice, now: Date(), catalog: catalog) }
         if right {
-            character?.react(pose: .celebrate, emote: .proud, mood: .happy, sound: "proud", line: loc("Tu as bien retenu !"))
+            character?.react(pose: .celebrate, emote: .proud, mood: .happy, sound: "wish", line: loc("Tu as bien retenu !"))
         }
         return right
     }
@@ -352,8 +391,9 @@ final class PhoneCompanion {
     }
 
     /// What he says when tapped: his craving first, then what he feels.
-    private var lines: [String] {
-        if state.asleep { return [loc("Zzz…")] }
+    /// What needs saying first when tapped: his craving and what he lacks.
+    private var urgentLines: [String] {
+        if state.asleep { return [] }
         var lines: [String] = []
         if let cravingLine { lines.append(cravingLine) }
         for need in state.needs.low {
@@ -366,8 +406,29 @@ final class PhoneCompanion {
             }
             lines.append(line)
         }
-        if lines.isEmpty {
-            lines = [loc("Je suis bien, là."), loc("Tu as vu mon anecdote du jour ?"), loc("Touche-moi encore, j'adore ça.")]
+        return lines
+    }
+
+    /// Everything else he may say, from the moment and the game: picked at random, never one of
+    /// the last few again (`PhoneCharacter`).
+    private var chatter: [String] {
+        if state.asleep { return [loc("Zzz…"), loc("Mmh… encore cinq minutes…"), loc("Zzz… des fraises… Zzz…")] }
+        var lines = PhoneChatter.always
+        lines += PhoneChatter.forHour(Calendar.current.component(.hour, from: Date()))
+        if state.streak.days >= 2 { lines.append(loc("\(state.streak.days) jours d'affilée ensemble ! On est une super équipe.")) }
+        if let anecdote = state.anecdoteID.flatMap(catalog.anecdote), !state.readAnecdotes.contains(anecdote.id) {
+            lines.append(loc("J'ai une anecdote toute fraîche pour toi. Elle parle de… non, je ne dis rien !"))
+        }
+        if pendingQuiz() != nil { lines.append(loc("Tu te souviens de l'anecdote d'hier ? J'ai une question…")) }
+        if state.needs.mood > 80 { lines += [loc("Je suis de super bonne humeur !"), loc("Aujourd'hui, tout est rigolo.")] }
+        if !state.recipes.isEmpty { lines.append(loc("On cuisine quelque chose ensemble ? J'ai faim d'idées.")) }
+        if !state.inventory.outfit.isEmpty { lines.append(loc("Tu as vu ma tenue ? Je suis trop stylé.")) }
+        switch state.evolution.stage {
+        case .baby: lines += [loc("Un jour, je serai grand. Enfin, un peu plus grand."), loc("Areuh ! Non, je rigole, je sais parler.")]
+        case .child: lines += [loc("J'ai grandi, tu as remarqué ?"), loc("Quand je serai ado, je serai comment, à ton avis ?")]
+        case .teen(.gourmand), .adult(.gourmand): lines.append(loc("Je pense à un gâteau. Je pense souvent à un gâteau."))
+        case .teen(.sportif), .adult(.sportif): lines.append(loc("Une petite partie ? Je suis en pleine forme !"))
+        case .teen(.savant), .adult(.savant): lines.append(loc("Pose-moi une question, je sais plein de choses."))
         }
         return lines
     }
@@ -390,37 +451,38 @@ final class PhoneCompanion {
             case .coins(let amount): coins += amount
             case .levelUp(let level):
                 big = loc("Niveau \(level) !")
-                character?.react(pose: .celebrate, emote: .proud, mood: .happy, sound: "proud", line: loc("Niveau \(level) ! Je grandis !"))
+                character?.react(pose: .celebrate, emote: .proud, mood: .happy, sound: "levelup", line: loc("Niveau \(level) ! Je grandis !"))
             case .reward(let reward):
                 if let line = rewardLine(reward) { big = (big.map { $0 + " " } ?? "") + line }
             case .evolved(let stage):
                 evolving = PhoneEvolving(from: Self.previous(of: stage), to: stage, id: (evolving?.id ?? 0) + 1)
-                character?.react(pose: .celebrate, emote: .love, mood: .happy, sound: "love", line: loc("Regarde-moi, j'ai changé !"))
+                character?.react(pose: .celebrate, emote: .love, mood: .happy, sound: "evolve", line: loc("Regarde-moi, j'ai changé !"))
             case .discovered(_, let taste):
                 switch taste {
-                case .loves: character?.react(pose: .celebrate, emote: .love, mood: .happy, sound: "love", line: loc("Miam ! J'adore ça !"))
-                case .likes: character?.react(pose: .jump, emote: .happy, mood: .happy, sound: "gulp", line: loc("Pas mal du tout."))
-                case .dislikes: character?.react(pose: .shake, emote: .annoyed, mood: .annoyed, sound: "annoyed", line: loc("Beurk… Note-le quelque part : je n'aime pas ça."))
+                case .loves: character?.react(pose: .celebrate, emote: .love, mood: .happy, sound: "eat-love", line: loc("Miam ! J'adore ça !"))
+                case .likes: character?.react(pose: .jump, emote: .happy, mood: .happy, sound: "discover", line: loc("Pas mal du tout."))
+                case .dislikes: character?.react(pose: .shake, emote: .annoyed, mood: .annoyed, sound: "eat-hate", line: loc("Beurk… Note-le quelque part : je n'aime pas ça."))
                 }
             case .cravingMet:
-                character?.react(pose: .celebrate, emote: .love, mood: .happy, sound: "love", line: loc("C'est exactement ce que je voulais !"))
+                character?.react(pose: .celebrate, emote: .love, mood: .happy, sound: "wish", line: loc("C'est exactement ce que je voulais !"))
             case .newCraving: break
             case .streak(let days):
                 if days > 1 { big = loc("\(days) jours d'affilée !") }
             case .wokeUp:
-                character?.react(pose: .stretch, emote: .yawn, sound: "yawn", line: loc("Bien dormi !"))
+                nightLight = false
+                character?.react(pose: .stretch, emote: .yawn, sound: "wake", line: loc("Bien dormi !"))
             case .recipeFound(let id):
                 let dish = catalog.recipes.first { $0.id == id }.flatMap { catalog.food($0.result) }
                 let name = dish.map { "\($0.emoji) \(text($0.name))" } ?? ""
                 big = (big.map { $0 + " " } ?? "") + loc("Nouvelle recette : \(name) !")
-                character?.react(pose: .celebrate, emote: .proud, mood: .happy, sound: "proud",
+                character?.react(pose: .celebrate, emote: .proud, mood: .happy, sound: "recipe",
                                  line: loc("Nouvelle recette ! Je suis un génie. Toi aussi, un peu."))
             case .cooked(let id):
                 let name = catalog.food(id).map { text($0.name) } ?? ""
-                character?.react(pose: .jump, emote: .happy, mood: .happy, sound: "pop", line: loc("Et voilà : \(name) ! Cette recette, je la connais par cœur."))
+                character?.react(pose: .jump, emote: .happy, mood: .happy, sound: "cooked", line: loc("Et voilà : \(name) ! Cette recette, je la connais par cœur."))
             case .cookingFailed:
                 failedLine = Self.failedLines.randomElement() ?? ""
-                character?.react(pose: .shake, emote: .surprised, mood: .surprised, sound: "annoyed", line: failedLine)
+                character?.react(pose: .shake, emote: .surprised, mood: .surprised, sound: "cook-fail", line: failedLine)
             case .refused(let refusal): refused(refusal)
             }
         }
@@ -429,7 +491,7 @@ final class PhoneCompanion {
         character?.reflect(asleep: state.asleep, mood: restingMood)
         character?.engine.setGrowth(Self.growth(state.evolution.stage))
         character?.engine.setOutfit(outfit)
-        character?.setLines(lines, quiet: quiet)
+        character?.setLines(urgent: urgentLines, chatter: chatter, quiet: quiet)
         // Filming: a Yumi of the moment, never shown on the widgets
         if store != nil { PhoneWidgetPublisher.publish(self) }
     }
@@ -457,26 +519,26 @@ final class PhoneCompanion {
     private func reactToGame(score: Int) {
         switch score {
         case 80...:
-            character?.react(pose: .celebrate, emote: .proud, mood: .happy, sound: "proud",
+            character?.react(pose: .celebrate, emote: .proud, mood: .happy, sound: "win",
                              line: [loc("Quel score ! On forme une équipe de champions."), loc("Waouh ! Tu assures à ce jeu. Et moi aussi, un peu.")].randomElement() ?? "")
         case 50..<80:
-            character?.react(pose: .jump, emote: .happy, mood: .happy, sound: "pop",
+            character?.react(pose: .jump, emote: .happy, mood: .happy, sound: "end-ok",
                              line: [loc("Bien joué ! On en refait une ?"), loc("Pas mal du tout ! Je me suis bien amusé.")].randomElement() ?? "")
         case 20..<50:
-            character?.react(pose: .boing, emote: .wink, sound: "blip",
+            character?.react(pose: .boing, emote: .wink, sound: "end-ok",
                              line: [loc("Pas facile, hein ? La prochaine sera la bonne."), loc("On s'entraîne encore un peu, et on va tout casser.")].randomElement() ?? "")
         default:
-            character?.react(pose: .shake, emote: .surprised, sound: "blip",
+            character?.react(pose: .shake, emote: .surprised, sound: "hug-grumpy",
                              line: [loc("Oups… Ce n'était pas notre jour. On recommence ?"), loc("Le score, on s'en fiche : on a joué ensemble !")].randomElement() ?? "")
         }
     }
 
     private func reactToCare(_ care: Care) {
         switch care {
-        case .bath: character?.react(pose: .shake, emote: .happy, mood: .happy, sound: "pop", line: loc("Glou glou… Tout propre !"))
-        case .brush: character?.react(pose: .boing, emote: .wink, sound: "blip", line: loc("Des dents qui brillent !"))
-        case .bandage: character?.react(pose: .dip, emote: .love, sound: "blip", line: loc("Merci, ça va mieux."))
-        case .medicine: character?.react(pose: .shake, emote: .annoyed, mood: .annoyed, sound: "annoyed", line: loc("Bleurgh… C'est pour mon bien, je sais."))
+        case .bath: character?.react(pose: .shake, emote: .happy, mood: .happy, sound: "bath", line: loc("Glou glou… Tout propre !"))
+        case .brush: character?.react(pose: .boing, emote: .wink, sound: "brush", line: loc("Des dents qui brillent !"))
+        case .bandage: character?.react(pose: .dip, emote: .love, sound: "bandage", line: loc("Merci, ça va mieux."))
+        case .medicine: character?.react(pose: .shake, emote: .annoyed, mood: .annoyed, sound: "medicine", line: loc("Bleurgh… C'est pour mon bien, je sais."))
         }
     }
 

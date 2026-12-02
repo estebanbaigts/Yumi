@@ -9,11 +9,14 @@ struct PhoneYumi: View {
     let character: PhoneCharacter
     var size: CGFloat = 160
     var showsRemark = false
+    @Environment(\.phoneTabShown) private var tabShown
 
     var body: some View {
         VStack(spacing: 10) {
             GeometryReader { geo in
-                YumiStage(engine: character.engine, paused: !character.onScreen, followsPointer: false)
+                // While the opening draws him, this one waits unseen: never two Yumi at once
+                YumiStage(engine: character.engine, paused: !character.onScreen || !tabShown, followsPointer: false)
+                    .opacity(character.onScreen ? 1 : 0)
                     .contentShape(Rectangle())
                     .gesture(DragGesture(minimumDistance: 0)
                         .onChanged { drag in
@@ -58,6 +61,11 @@ struct PhoneYumi: View {
     }
 }
 
+extension EnvironmentValues {
+    /// False inside a tab that is not the one shown: its Yumi stop drawing until it comes back.
+    @Entry var phoneTabShown = true
+}
+
 extension View {
     /// After the opening, the home screen's content comes in under him, one piece after the other.
     func phoneReveal(_ shown: Bool, step: Int) -> some View {
@@ -79,9 +87,11 @@ struct PhoneMiniYumi: View {
     var paused = false
     var mirror: PhoneCharacter? = nil
     @State private var engine = BotEngine()
+    @Environment(\.phoneTabShown) private var tabShown
 
     var body: some View {
-        YumiStage(engine: engine, paused: paused, followsPointer: false)
+        // A tab that is not shown keeps its Yumi still: only what is on screen moves
+        YumiStage(engine: engine, paused: paused || !tabShown, followsPointer: false)
             .onAppear {
                 // No costume of the Mac: the companion's pieces come through the outfit
                 engine.setLook(accent: .current(), costume: .none)
@@ -111,4 +121,54 @@ struct PhoneMiniYumi: View {
             }
             .accessibilityHidden(true)
     }
+}
+
+/// Yumi as a still picture, drawn once and kept: the tiles of the wardrobe, the stages of the
+/// Carnet, the cards of the memory game. Dozens of them cost one image each instead of one
+/// animated engine each, so the screens scroll smoothly.
+struct PhoneYumiPicture: View {
+    var state: BotState = .idle
+    var mood: YumiMood? = nil
+    var growth: YumiGrowth = .child
+    var outfit: YumiOutfit = .none
+
+    @State private var image: UIImage?
+    @Environment(\.displayScale) private var scale
+
+    private var key: String {
+        "\(state.rawValue)|\(mood?.rawValue ?? "-")|\(growth.rawValue)|\(outfit)"
+    }
+
+    var body: some View {
+        GeometryReader { geo in
+            Group {
+                if let image {
+                    Image(uiImage: image).resizable().scaledToFit()
+                } else {
+                    Color.clear
+                }
+            }
+            .frame(width: geo.size.width, height: geo.size.height)
+            .task(id: key + "\(Int(geo.size.width))") { draw(side: geo.size.width) }
+        }
+        .accessibilityHidden(true)
+    }
+
+    private func draw(side: CGFloat) {
+        guard side > 0 else { return }
+        let cacheKey = "\(key)|\(Int(side))|\(scale)" as NSString
+        if let cached = Self.cache.object(forKey: cacheKey) {
+            image = cached
+            return
+        }
+        let renderer = ImageRenderer(content: StillYumi(mood: mood, state: state, lit: true, gaze: nil, accent: .current(),
+                                                        growth: growth, outfit: outfit)
+            .frame(width: side, height: side))
+        renderer.scale = scale
+        guard let drawn = renderer.uiImage else { return }
+        Self.cache.setObject(drawn, forKey: cacheKey)
+        image = drawn
+    }
+
+    @MainActor private static let cache = NSCache<NSString, UIImage>()
 }

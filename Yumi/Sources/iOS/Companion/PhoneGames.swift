@@ -106,7 +106,7 @@ struct PhoneGamesView: View {
                     .font(.system(size: u(11))).foregroundStyle(PhoneTheme.soft)
             }
             Spacer()
-            Button { game.toggleSleep() } label: {
+            Button { game.wake() } label: {
                 Text(loc("Réveiller")).font(.system(size: u(12), weight: .bold))
                     .foregroundStyle(.black)
                     .padding(.horizontal, u(12)).frame(height: u(32))

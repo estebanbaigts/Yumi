@@ -87,7 +87,7 @@ struct PhoneEvolutionMoment: View {
         engine.setState(.idle, force: true)
         engine.play(.celebrate)
         engine.triggerEmote(.love)
-        SoundEngine.shared.play("proud")
+        SoundEngine.shared.play("evolve")
         withAnimation(.spring(duration: 0.5)) { phase = .after }
         withAnimation(.easeOut(duration: 0.7)) { flash = 0 }
     }
