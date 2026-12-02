@@ -601,3 +601,18 @@ private func cook() -> Companion {
         #expect(old.lastUpdate == yumi.lastUpdate)
     }
 }
+
+@Suite struct CompanionCareTests {
+    @Test func everyCareHelpsAndGivesXP() {
+        for care in Care.allCases {
+            var yumi = fresh()
+            var random = SeededGenerator(seed: 2)
+            yumi.needs = Needs(hunger: 50, sleep: 50, hygiene: 40, mood: 50, health: 50)
+            let before = yumi.needs
+            let events = yumi.care(care, now: at(1, 9), catalog: catalog, random: &random)
+            #expect(events.contains(.xp(Rewards.careXP)), "\(care)")
+            #expect(yumi.needs.hygiene + yumi.needs.health > before.hygiene + before.health, "\(care)")
+        }
+    }
+}
+

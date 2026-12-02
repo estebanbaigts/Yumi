@@ -198,6 +198,10 @@ private struct PhoneCareDrawer: View {
         case .brush: "🪥"
         case .bandage: "🩹"
         case .medicine: "💊"
+        case .hair: "💇"
+        case .tissue: "🤧"
+        case .lotion: "🧴"
+        case .thermometer: "🌡️"
         }
     }
 
@@ -207,6 +211,10 @@ private struct PhoneCareDrawer: View {
         case .brush: loc("Brosse à dents")
         case .bandage: loc("Pansement")
         case .medicine: loc("Médicament")
+        case .hair: loc("Coiffure")
+        case .tissue: loc("Mouchoir")
+        case .lotion: loc("Crème douce")
+        case .thermometer: loc("Thermomètre")
         }
     }
 
@@ -216,6 +224,10 @@ private struct PhoneCareDrawer: View {
         case .brush: loc("Propreté +20")
         case .bandage: loc("Santé +10")
         case .medicine: loc("Santé +30")
+        case .hair: loc("Propreté +10 · Humeur +6")
+        case .tissue: loc("Santé +6 · Propreté +8")
+        case .lotion: loc("Propreté +15 · Humeur +4")
+        case .thermometer: loc("Vérifie s'il va bien")
         }
     }
 }

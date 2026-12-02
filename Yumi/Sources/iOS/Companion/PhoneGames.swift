@@ -277,6 +277,14 @@ struct PhoneGamesView: View {
             PhoneStrawberryCatch(game: game) { score in finished(item, score: score) }
         case PhoneGameID.memory:
             PhoneFaceMemory(game: game) { score in finished(item, score: score) }
+        case PhoneGameID.bubbles:
+            PhonePopBubbles(game: game) { score in finished(item, score: score) }
+        case PhoneGameID.quiz:
+            PhoneQuickQuiz(game: game) { score in finished(item, score: score) }
+        case PhoneGameID.follow:
+            PhoneFollowMe(game: game) { score in finished(item, score: score) }
+        case PhoneGameID.moods:
+            PhoneMoodGuess(game: game) { score in finished(item, score: score) }
         default:
             Color.black.onAppear { playing = nil }
         }
@@ -309,13 +317,21 @@ struct PhoneGamesView: View {
 enum PhoneGameID {
     static let strawberries = "attrape-fraises"
     static let memory = "memory"
+    static let bubbles = "pop-bulles"
+    static let quiz = "quiz-eclair"
+    static let follow = "suis-moi"
+    static let moods = "devine-humeur"
 
-    static func playable(_ id: String) -> Bool { id == strawberries || id == memory }
+    static func playable(_ id: String) -> Bool { [strawberries, memory, bubbles, quiz, follow, moods].contains(id) }
 
     static func about(_ id: String) -> String? {
         switch id {
         case strawberries: loc("Guide-le pour attraper les fruits qui tombent. Gare aux brocolis !")
         case memory: loc("Retrouve les paires de grimaces en un minimum de coups.")
+        case bubbles: loc("Éclate les bulles de fruits avant qu'elles s'envolent.")
+        case quiz: loc("Cinq questions rapides sur les anecdotes de Yumi.")
+        case follow: loc("Rejoue la mélodie de Yumi, une note de plus à chaque tour.")
+        case moods: loc("Yumi fait une tête : trouve son humeur.")
         default: nil
         }
     }

@@ -58,7 +58,7 @@ import Testing
 
     @Test func onlyThePlayableGamesShip() throws {
         let catalog = try Catalog.load(from: Data(contentsOf: Self.url))
-        #expect(catalog.games.map(\.id) == ["attrape-fraises", "memory"])
+        #expect(catalog.games.map(\.id) == ["attrape-fraises", "memory", "pop-bulles", "quiz-eclair", "suis-moi", "devine-humeur"])
         #expect(catalog.game("attrape-fraises")?.level == 1)
         #expect(catalog.game("memory")?.level == 4)
         #expect(catalog.rewards.contains { $0.kind == .game && $0.id == "memory" && $0.level == 4 })

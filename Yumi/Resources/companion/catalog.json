@@ -1384,6 +1384,42 @@
       },
       "emoji": "🃏",
       "level": 4
+    },
+    {
+      "id": "pop-bulles",
+      "name": {
+        "fr": "Pop-bulles",
+        "en": "Bubble pop"
+      },
+      "emoji": "🫧",
+      "level": 2
+    },
+    {
+      "id": "quiz-eclair",
+      "name": {
+        "fr": "Quiz éclair",
+        "en": "Lightning quiz"
+      },
+      "emoji": "⚡",
+      "level": 3
+    },
+    {
+      "id": "suis-moi",
+      "name": {
+        "fr": "Suis-moi",
+        "en": "Follow me"
+      },
+      "emoji": "🎵",
+      "level": 5
+    },
+    {
+      "id": "devine-humeur",
+      "name": {
+        "fr": "Devine l'humeur",
+        "en": "Guess the mood"
+      },
+      "emoji": "🎭",
+      "level": 6
     }
   ],
   "anecdotes": [
@@ -6019,10 +6055,20 @@
       "amount": 50
     },
     {
+      "level": 2,
+      "kind": "game",
+      "id": "pop-bulles"
+    },
+    {
       "level": 3,
       "kind": "food",
       "id": "cookie",
       "amount": 3
+    },
+    {
+      "level": 3,
+      "kind": "game",
+      "id": "quiz-eclair"
     },
     {
       "level": 4,
@@ -6035,9 +6081,19 @@
       "id": "contour-menthe"
     },
     {
+      "level": 5,
+      "kind": "game",
+      "id": "suis-moi"
+    },
+    {
       "level": 6,
       "kind": "hug",
       "id": "bisou-esquimau"
+    },
+    {
+      "level": 6,
+      "kind": "game",
+      "id": "devine-humeur"
     },
     {
       "level": 7,

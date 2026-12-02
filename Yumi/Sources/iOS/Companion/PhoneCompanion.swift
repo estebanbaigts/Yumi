@@ -539,6 +539,14 @@ final class PhoneCompanion {
         case .brush: character?.react(pose: .boing, emote: .wink, sound: "brush", line: loc("Des dents qui brillent !"))
         case .bandage: character?.react(pose: .dip, emote: .love, sound: "bandage", line: loc("Merci, ça va mieux."))
         case .medicine: character?.react(pose: .shake, emote: .annoyed, mood: .annoyed, sound: "medicine", line: loc("Bleurgh… C'est pour mon bien, je sais."))
+        case .hair:
+            character?.react(pose: .boing, emote: .wink, mood: .happy, sound: "hair",
+                             line: [loc("Ma mèche est parfaite. Comme moi."), loc("Coiffé, prêt pour une séance photo !")].randomElement() ?? "")
+        case .tissue: character?.react(pose: .shake, emote: .surprised, sound: "tissue", line: loc("Pfffrt ! Ah, ça va mieux."))
+        case .lotion: character?.react(pose: .squash, emote: .love, mood: .happy, sound: "lotion", line: loc("Tout doux, tout lisse…"))
+        case .thermometer:
+            let line = state.needs.health < 50 ? loc("Un peu chaud… Je vais me reposer.") : loc("Trente-sept degrés : je suis en pleine forme !")
+            character?.react(pose: .dip, emote: .wink, sound: "thermometer", line: line)
         }
     }
 

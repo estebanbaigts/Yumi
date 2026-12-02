@@ -298,7 +298,10 @@ private struct PhoneKitchen: View {
             }
             Text(loc("Ingrédients · touche pour ajouter")).phoneEyebrow(PhoneTheme.soft)
             ingredients
-            PhoneRecipeBook(game: game)
+            PhoneRecipeBook(game: game, pot: pot) { ingredients in
+                pot = ingredients
+                result = nil
+            }
         }
         .animation(.spring(duration: 0.35), value: result)
         .animation(.spring(duration: 0.25), value: pot)
@@ -309,7 +312,7 @@ private struct PhoneKitchen: View {
             HStack {
                 VStack(alignment: .leading, spacing: u(1)) {
                     Text(loc("La marmite")).font(.system(size: u(15), weight: .bold))
-                    Text(loc("2 ou 3 ingrédients")).font(.system(size: u(11))).foregroundStyle(PhoneTheme.soft)
+                    Text(loc("Choisis 2 ou 3 ingrédients, puis cuisine")).font(.system(size: u(11))).foregroundStyle(PhoneTheme.soft)
                 }
                 Spacer()
                 Text("🍲").font(.system(size: u(28)))
@@ -332,6 +335,13 @@ private struct PhoneKitchen: View {
                     .disabled(!pot.indices.contains(index))
                     .accessibilityLabel(Text(pot.indices.contains(index) ? game.text(pot[index].name) : loc("Place libre")))
                 }
+            }
+            if let hint {
+                Label(hint.text, systemImage: hint.symbol)
+                    .font(.system(size: u(12), weight: .semibold))
+                    .foregroundStyle(hint.color)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .transition(.opacity)
             }
             HStack(spacing: u(8)) {
                 Button { pot = [] } label: {
@@ -386,6 +396,25 @@ private struct PhoneKitchen: View {
                 }
             }
         }
+    }
+
+    /// A clue while the pot fills: a recipe already known, a promising mix, or a dead end.
+    private var hint: (text: String, symbol: String, color: Color)? {
+        guard !pot.isEmpty else { return nil }
+        let ids = pot.map(\.id)
+        if pot.count >= 2, let recipe = game.catalog.recipe(for: ids) {
+            if state.recipes.contains(recipe.id), let dish = game.catalog.food(recipe.result) {
+                return (loc("Tu connais cette recette : \(dish.emoji) \(game.text(dish.name)) !"), "checkmark.seal.fill", PhoneTheme.mint)
+            }
+            return (loc("Ça sent très bon… Une nouvelle recette ? Essaie !"), "sparkles", PhoneTheme.amber)
+        }
+        let missing = game.catalog.recipes.compactMap { PhoneKitchenClue.missing(ids, in: $0) }.min()
+        if let missing, missing > 0, pot.count < 3 {
+            return (missing == 1 ? loc("Bonne piste ! Il manque encore un ingrédient.")
+                                 : loc("Bonne piste ! Il manque encore \(missing) ingrédients."), "flame.fill", PhoneTheme.amber)
+        }
+        if pot.count == 1 { return (loc("Ajoute un deuxième ingrédient."), "plus.circle", PhoneTheme.soft) }
+        return (loc("Hmm… ça risque de rater. Regarde les indices du carnet."), "exclamationmark.triangle", PhoneTheme.coral)
     }
 
     private func resultKey(_ result: PhoneCooked) -> String {
@@ -458,6 +487,10 @@ private struct PhoneCookedCard: View {
 /// The recipes found, with what goes in; the others as secrets, with how many dishes they take.
 private struct PhoneRecipeBook: View {
     let game: PhoneCompanion
+    /// What is in the pot now, to show which recipes it leads to.
+    let pot: [Food]
+    /// Fills the pot with a recipe's ingredients.
+    let prepare: ([Food]) -> Void
 
     var body: some View {
         let recipes = game.catalog.recipes
@@ -470,36 +503,94 @@ private struct PhoneRecipeBook: View {
                     .foregroundStyle(PhoneTheme.soft)
             }
             .padding(.top, u(4))
+            Text(loc("Chaque recette secrète montre un ingrédient. À toi de trouver les autres !"))
+                .font(.system(size: u(11))).foregroundStyle(PhoneTheme.soft)
             if recipes.isEmpty {
                 Text(loc("Pas encore de recettes à découvrir."))
                     .font(.callout).foregroundStyle(PhoneTheme.soft)
             }
-            ForEach(recipes) { recipe in
-                if found.contains(recipe.id), let dish = game.catalog.food(recipe.result) {
-                    row(emoji: dish.emoji, title: game.text(dish.name),
-                        detail: recipe.ingredients.compactMap { game.catalog.food($0) }.map { "\($0.emoji) \(game.text($0.name))" }
-                            .joined(separator: " + "),
-                        known: true)
-                } else {
-                    row(emoji: "🔒", title: loc("Recette secrète"),
-                        detail: loc("??? · \(recipe.ingredients.count) ingrédients"), known: false)
-                }
+            // Ready to make first, then the ones on the right track, then the rest
+            ForEach(recipes.sorted { rank($0, found) < rank($1, found) }) { recipe in
+                row(recipe, known: found.contains(recipe.id))
             }
         }
     }
 
-    private func row(emoji: String, title: String, detail: String, known: Bool) -> some View {
+    private func rank(_ recipe: Recipe, _ found: [String]) -> Int {
+        let ready = hasAll(recipe)
+        switch (found.contains(recipe.id), ready) {
+        case (false, true): return 0
+        case (true, true): return 1
+        case (false, false): return 2
+        case (true, false): return 3
+        }
+    }
+
+    private func foods(_ recipe: Recipe) -> [Food] { recipe.ingredients.compactMap { game.catalog.food($0) } }
+
+    /// Every portion the recipe needs is in the cupboard.
+    private func hasAll(_ recipe: Recipe) -> Bool {
+        var need: [String: Int] = [:]
+        recipe.ingredients.forEach { need[$0, default: 0] += 1 }
+        return need.allSatisfy { (game.state.inventory.foods[$0.key] ?? 0) >= $0.value }
+    }
+
+    @ViewBuilder private func row(_ recipe: Recipe, known: Bool) -> some View {
+        let ready = hasAll(recipe)
+        let dish = game.catalog.food(recipe.result)
+        let ingredients = foods(recipe)
         HStack(spacing: u(10)) {
-            Text(emoji).font(.system(size: u(22)))
+            Text(known ? (dish?.emoji ?? "🍽️") : "🔒").font(.system(size: u(22)))
                 .frame(width: u(40), height: u(40))
                 .background(.white.opacity(known ? 0.08 : 0.04), in: RoundedRectangle(cornerRadius: u(10), style: .continuous))
             VStack(alignment: .leading, spacing: u(2)) {
-                Text(title).font(.system(size: u(13), weight: .semibold)).foregroundStyle(known ? .white : PhoneTheme.soft)
-                Text(detail).font(.system(size: u(11))).foregroundStyle(PhoneTheme.soft).lineLimit(2)
+                Text(known ? (dish.map { game.text($0.name) } ?? "") : loc("Recette secrète"))
+                    .font(.system(size: u(13), weight: .semibold)).foregroundStyle(known ? .white : PhoneTheme.soft)
+                if known {
+                    Text(ingredients.map { "\($0.emoji) \(game.text($0.name))" }.joined(separator: " + "))
+                        .font(.system(size: u(11))).foregroundStyle(PhoneTheme.soft).lineLimit(2)
+                } else if let clue = ingredients.first {
+                    // One ingredient shown, the others hidden
+                    Text(([ "\(clue.emoji) \(game.text(clue.name))" ] + Array(repeating: "❓", count: ingredients.count - 1))
+                        .joined(separator: " + "))
+                        .font(.system(size: u(11))).foregroundStyle(PhoneTheme.soft).lineLimit(2)
+                }
+                if ready {
+                    Text(known ? loc("Tu as tout pour la refaire") : loc("Tu as déjà tous les ingrédients !"))
+                        .font(.system(size: u(11), weight: .semibold)).foregroundStyle(PhoneTheme.mint)
+                }
             }
             Spacer(minLength: 0)
+            if known, ready {
+                Button { prepare(ingredients) } label: {
+                    Text(loc("Préparer")).font(.system(size: u(12), weight: .bold)).foregroundStyle(.black)
+                        .padding(.horizontal, u(10)).frame(height: u(30))
+                        .background(PhoneTheme.amber, in: Capsule())
+                }
+                .buttonStyle(PhonePressStyle())
+            } else if !known, let clue = ingredients.first, (game.state.inventory.foods[clue.id] ?? 0) > 0, pot.isEmpty {
+                Button { prepare([clue]) } label: {
+                    Text(loc("Commencer")).font(.system(size: u(12), weight: .semibold))
+                        .padding(.horizontal, u(10)).frame(height: u(30))
+                        .background(.white.opacity(0.1), in: Capsule())
+                }
+                .buttonStyle(PhonePressStyle())
+            }
         }
-        .phoneTile(known ? PhoneTheme.mint : nil, padding: u(10))
+        .phoneTile(known ? PhoneTheme.mint : (ready ? PhoneTheme.amber : nil), padding: u(10))
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// How far a pot is from a recipe.
+enum PhoneKitchenClue {
+    /// How many ingredients the recipe still needs, or nil when the pot holds something it does not.
+    static func missing(_ pot: [String], in recipe: Recipe) -> Int? {
+        var left = recipe.ingredients
+        for id in pot {
+            guard let i = left.firstIndex(of: id) else { return nil }
+            left.remove(at: i)
+        }
+        return left.count
     }
 }

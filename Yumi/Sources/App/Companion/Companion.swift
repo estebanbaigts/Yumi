@@ -9,7 +9,7 @@ enum Craving: Codable, Equatable, Hashable, Sendable {
 }
 
 enum Care: String, Codable, CaseIterable, Sendable {
-    case bath, brush, bandage, medicine
+    case bath, brush, hair, tissue, lotion, bandage, thermometer, medicine
 }
 
 /// What happened, for the screens to show (a toast, a jump, an evolution) and for the tests.
@@ -199,6 +199,19 @@ struct Companion: Codable, Equatable, Sendable {
         case .medicine:
             needs.health += 30
             needs.mood -= 5
+        case .hair:
+            needs.hygiene += 10
+            needs.mood += 6
+        case .tissue:
+            needs.hygiene += 8
+            needs.health += 6
+        case .lotion:
+            needs.hygiene += 15
+            needs.mood += 4
+        case .thermometer:
+            // Checked: he feels looked after
+            needs.health += 4
+            needs.mood += 3
         }
         var events = gain(xp: Rewards.careXP, catalog: catalog)
         if care == .bath { events += fulfil(.bath, now: now, catalog: catalog, random: &random) }

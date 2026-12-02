@@ -378,6 +378,18 @@ S["bandage"] = reverb(mix((0, pluck(midi(74), 0.3, 0.3, 0.996), 0.6),
 S["medicine"] = mix((0, bubble(240, 160, 0.1)), (0.14, voice(contour((0, MID), (1, LO * 0.8)), [(0, "e"), (0.4, "eu"), (1, "eu")], 0.45,
                                                                  vibrato=0.05, vib_rate=10)))
 
+# A comb through his hair: three soft swishes and a happy « mm »
+S["hair"] = reverb(mix((0, whoosh(0.16, 1500, 6000), 0.5), (0.18, whoosh(0.16, 1500, 6000), 0.5), (0.36, whoosh(0.16, 1500, 6000), 0.5),
+                       (0.5, voice(contour((0, MID), (1, HI)), [(0, "m"), (1, "m")], 0.25), 0.8)), 0.2)
+# Blowing his nose: a little « pffrt » then « ah »
+S["tissue"] = mix((0, lowpass(raspberry(0.3, 45), 1200), 0.8), (0.32, voice(contour((0, HI), (1, MID)), [(0, "a"), (1, "a")], 0.25), 0.7))
+# The thermometer: two gentle beeps and a reassured « mm-hm »
+S["thermometer"] = reverb(mix((0, bell(midi(93), 0.12, ratio=1, index=0, decay=20), 0.6), (0.18, bell(midi(93), 0.12, ratio=1, index=0, decay=20), 0.6),
+                              (0.45, voice(contour((0, MID), (0.5, HI), (1, MID * 1.1)), [(0, "m"), (1, "m")], 0.3), 0.8)), 0.15)
+# Lotion: a soft squish and a contented sigh
+S["lotion"] = reverb(mix((0, lowpass(noise(0.12), 900), 0.4), (0.02, bubble(300, 180, 0.12), 0.6),
+                         (0.22, voice(contour((0, HI), (1, MID)), [(0, "a"), (0.5, "a"), (1, "o")], 0.45, breath=0.08, a=0.08), 0.8)), 0.25)
+
 # ---------- sleep ----------
 # A music box: a small lullaby
 S["lullaby"] = reverb(mix(*[(k * 0.32, pluck(midi(m), 1.2, bright=0.8, decay=0.9993), 0.7)
@@ -414,6 +426,10 @@ S["end-ok"] = reverb(mix((0, chime([76, 79, 84], 0.12, 0.8, kind="pluck")),
 S["flip"] = mix((0, click(0.01, 2000), 0.8), (0.01, whoosh(0.08, 2000, 6000), 0.3))
 S["match"] = reverb(mix((0, bell(midi(84), 0.5)), (0.07, bell(midi(91), 0.6), 0.8)), 0.2)
 S["nomatch"] = reverb(mix((0, pluck(midi(67), 0.25, 0.3, 0.994)), (0.09, pluck(midi(64), 0.3, 0.3, 0.994))), 0.1)
+
+# Suis-moi: four kalimba notes, one per pad (a happy major chord)
+for k, m in enumerate([72, 76, 79, 84]):
+    S[f"pad{k + 1}"] = reverb(pluck(midi(m), 0.6, bright=0.45, decay=0.9975), 0.15)
 
 os.makedirs(OUT, exist_ok=True)
 quiet = {"tick", "pop", "blip", "flip", "count"}
