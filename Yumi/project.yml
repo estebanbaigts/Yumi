@@ -90,7 +90,8 @@ targets:
       - path: Sources/App/Core/StudioMode.swift
       - path: Sources/App/App/AppIdentity.swift
       - path: Sources/App/App/SoundEngine.swift
-      - path: Resources/sounds
+      # Its own sounds, softer than the Mac's (made by Resources/iphone/tools/make-sounds.py)
+      - path: Resources/iphone/sounds
         buildPhase: resources
         type: folder
       - path: Sources/iOSShared

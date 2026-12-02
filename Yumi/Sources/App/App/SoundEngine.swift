@@ -31,13 +31,11 @@ final class SoundEngine {
         #endif
     }
 
+    /// Every sound of the app's « sounds » folder, three players each so they can overlap.
     private func preload() {
-        let names = ["peek","open","close","hover","blip","slap","annoyed","dizzy","greet",
-                     "work","finish","error","approval","question","approve","gulp","tick",
-                     "send","love","pop","proud","wink","yawn","attach","think","search",
-                     "rate","sleep"]
-        for name in names {
-            guard let url = Bundle.main.url(forResource: name, withExtension: "wav", subdirectory: "sounds") else { continue }
+        let urls = Bundle.main.urls(forResourcesWithExtension: "wav", subdirectory: "sounds") ?? []
+        for url in urls {
+            let name = url.deletingPathExtension().lastPathComponent
             var pool: [AVAudioPlayer] = []
             for _ in 0..<3 {
                 if let p = try? AVAudioPlayer(contentsOf: url) {
