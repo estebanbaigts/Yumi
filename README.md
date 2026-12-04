@@ -34,7 +34,7 @@
   with it. Do not stage it: record the real app.
 -->
 <p align="center">
-  <img src="docs/images/parler.png" alt="The chat in the notch: asked for a short welcome note, Yumi writes it and saves bienvenue.txt in Downloads" width="640">
+  <img src="docs/images/ile.png" alt="The island open under the notch: Yumi in the middle, his modules around him (Chat, Claude Code, Agenda, Notes, Focus, Music, Weather, GitHub), and Talk and Drop at the top" width="760">
 </p>
 
 ---
@@ -74,7 +74,7 @@ On the iPhone, Yumi is a pocket companion of his own, for every age, in French a
 
 ## Why Yumi?
 
-**Lives in your notch.** Not another chat window: he sits at the top of your screen, shows what matters now, and sometimes speaks first (a meeting coming, two hours without a break).
+**Lives in your notch.** Not another chat window: he sits at the top of your screen, shows what matters now, and sometimes speaks first (a meeting coming, two hours without a break). Open the island and he sits in the middle, your modules around him: Chat, Claude Code, Agenda, Notes, Focus, Music, Weather, GitHub. Hold the right ⌥ key to talk to him, or drop a file on him.
 
 **Does small things for you.** Reminders, events, notes, Notion tasks. Real changes in your real apps, not just answers.
 
@@ -94,14 +94,14 @@ Details: [How the safety model works](#how-the-safety-model-works) and [Privacy]
 
 ## For developers: Claude Code in your notch
 
-Every session, in every terminal and editor, appears in the notch with **what it is working on**: your request, the current task of Claude's todo list and its progress (« 3/7 »), the action in progress (« Edits IslandModel.swift », « Runs swift test »), the last files and commands, and a short summary when a turn ends. Click a session to unfold it, or to open its terminal.
+Every session, in every terminal and editor, appears in the notch with **what it is working on**: your request, the current task of Claude's todo list and its progress (« 3/7 »), the action in progress (« Edits IslandModel.swift », « Runs swift test »), the last files and commands, and a short summary when a turn ends. Click a session to unfold it, or to open its terminal. The Agents page sorts them: the ones working, the ones waiting for you, the ones asleep.
 
 When Claude Code asks for a permission, the island opens and you answer **Allow**, **Always** or **Deny** without leaving what you are doing. If you do not answer, the question goes back to Claude Code as usual.
 
 All of this comes from Claude Code's hooks and, for Claude's last message, from the session transcript on your Mac. None of it is sent anywhere. Keys and tokens that appear in commands are masked.
 
 <p align="center">
-  <img src="docs/images/demo.gif" alt="A Claude Code session asks to run npm test; the user approves it from the notch" width="380">
+  <img src="docs/images/agents.png" alt="The Agents page of the island: one Claude Code session working on Accueil.swift, another waiting for an answer because it wants to run npm test" width="560">
 </p>
 
 ## Install
