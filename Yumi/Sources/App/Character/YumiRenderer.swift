@@ -60,9 +60,76 @@ struct YumiFrame {
     /// What he wears, chosen in the settings (Contracts/IslandLookTypes.swift).
     var costume: YumiCostume = .none
 
+    /// A whole outfit (the iPhone companion). Unless `.none`, it is worn instead of `costume`.
+    var outfit: YumiOutfit = .none
+
+    /// How grown-up he looks (the iPhone companion). `.child` is his usual look.
+    var growth: YumiGrowth = .child
+
     /// The blurred light, already drawn for a shape close to this one (see YumiLight).
     /// nil: it is drawn again for this picture.
     var storedLight: YumiLight?
+}
+
+extension YumiGrowth {
+    /// How a growth changes the body: `scale` the whole of him around his base, `tall` and
+    /// `wide` the outline, `rim` the thickness of the rim as seen, `eyes` their size, `eyesDrop`
+    /// how much lower they sit. All 1 (and 0) for `.child`.
+    struct Shape {
+        let scale, tall, wide, rim, eyes, eyesDrop: CGFloat
+    }
+
+    var shape: Shape {
+        switch self {
+        case .baby:          return Shape(scale: 0.8, tall: 0.95, wide: 1.08, rim: 0.95, eyes: 1.28, eyesDrop: 3)
+        case .child:         return Shape(scale: 1, tall: 1, wide: 1, rim: 1, eyes: 1, eyesDrop: 0)
+        case .teenGourmand:  return Shape(scale: 1, tall: 0.97, wide: 1.12, rim: 1, eyes: 1, eyesDrop: 0)
+        case .teenSportif:   return Shape(scale: 1, tall: 1.07, wide: 0.93, rim: 1, eyes: 1, eyesDrop: 0)
+        case .teenSavant:    return Shape(scale: 1, tall: 1, wide: 1, rim: 1, eyes: 1, eyesDrop: 0)
+        case .adultGourmand: return Shape(scale: 1.08, tall: 0.97, wide: 1.12, rim: 1.3, eyes: 1, eyesDrop: 0)
+        case .adultSportif:  return Shape(scale: 1.08, tall: 1.07, wide: 0.93, rim: 1.3, eyes: 1, eyesDrop: 0)
+        case .adultSavant:   return Shape(scale: 1.08, tall: 1, wide: 1, rim: 1.3, eyes: 1, eyesDrop: 0)
+        }
+    }
+
+    var isAdult: Bool { self == .adultGourmand || self == .adultSportif || self == .adultSavant }
+    var hasCheeks: Bool { self == .teenGourmand || self == .adultGourmand }
+    var hasHeadband: Bool { self == .teenSportif || self == .adultSportif }
+    var hasGlasses: Bool { self == .teenSavant || self == .adultSavant }
+
+    /// Something he grew lives on its own (the sprout sways, the stars float, the headband's
+    /// tails flutter): he keeps drawing, as with a costume.
+    var moves: Bool { self != .child && self != .teenGourmand }
+}
+
+extension YumiFrame {
+    /// What he wears on the head in this picture: the outfit's, or else the costume's.
+    var headWorn: YumiCostume {
+        let worn = outfit == .none ? costume : (outfit.head ?? .none)
+        return worn.onHead ? worn : .none
+    }
+
+    /// What he wears on the face, in drawing order: the face part of what is on the head (the
+    /// cat's whiskers, the pirate's patch), then the glasses or the mustache.
+    var faceWorn: [YumiCostume] {
+        guard outfit != .none else { return costume.onFace ? [costume] : [] }
+        var worn: [YumiCostume] = []
+        for c in [outfit.head, outfit.face].compactMap({ $0 }) where c.onFace && !worn.contains(c) { worn.append(c) }
+        return worn
+    }
+
+    /// Applies the shape of `growth` to the soft body's values. BotEngine calls it once per
+    /// picture, before the stored light is looked up, so the light is drawn for the same shape.
+    mutating func grow() {
+        let s = growth.shape
+        guard growth != .child else { return }
+        h *= s.tall
+        w *= s.wide
+        // The whole of him is scaled by `scale`: the stroke is too
+        rimWidth *= s.rim / s.scale
+        eyesScale *= s.eyes
+        faceShift.y += s.eyesDrop
+    }
 }
 
 /// The blurred part of the light (floor, halo, light inside the outline), drawn once for a
@@ -178,7 +245,15 @@ enum YumiRenderer {
 
     // MARK: Whole character
 
-    static func draw(_ f: YumiFrame, in context: GraphicsContext) {
+    static func draw(_ f: YumiFrame, in base: GraphicsContext) {
+        // A younger or older Yumi: the whole of him, smaller or larger, around his base
+        var context = base
+        let grown = f.growth.shape.scale
+        if grown != 1 {
+            context.translateBy(x: 50, y: 76)
+            context.scaleBy(x: grown, y: grown)
+            context.translateBy(x: -50, y: -76)
+        }
         var body = bodyPath(h: f.h, w: f.w, lean: f.lean)
         // A slime that is still part of him (a fork starting, a merge ending) shares his outline:
         // one body, with one rim, that divides or closes up
@@ -230,6 +305,9 @@ enum YumiRenderer {
         var inside = pose
         inside.clip(to: body)
         drawFace(f, in: inside)
+        if f.growth.hasCheeks {
+            YumiCostumes.drawCheeks(yaw: f.yaw, pitch: f.pitch, width: f.w, in: faceSpace(f, inside))
+        }
         if f.light > 0.01 {
             // Light spilling inside the outline
             if let light = f.storedLight {
@@ -273,6 +351,12 @@ enum YumiRenderer {
         }
 
         drawTops(f, in: pose)
+        if let neck = f.outfit.neck {
+            // Round his neck, low on the body: it hugs his outline as it squashes and leans
+            YumiCostumes.drawNeck(neck, .init(time: f.time, lean: f.lean, accent: f.rim[0].color),
+                                  body: bodyPath(h: f.h, w: f.w, lean: f.lean), h: f.h, yaw: f.yaw,
+                                  drop: f.faceShift.y * 0.5, in: pose)
+        }
         drawProps(f, in: pose)
 
         if let moment = f.scene {
@@ -424,6 +508,8 @@ enum YumiRenderer {
     // MARK: Arms
 
     private static func drawArms(_ f: YumiFrame, in context: GraphicsContext) {
+        // A baby has no arms yet
+        guard f.growth != .baby else { return }
         // The arm that holds something up during a scene
         if let moment = f.scene, case let raised = YumiScenes.raisedArm(moment), raised > 0.01 {
             var arm = context
@@ -456,8 +542,13 @@ enum YumiRenderer {
         var tops = context
         tops.translateBy(x: f.lean, y: 68 - 68 * f.h)
 
-        if f.costume.onHead {
-            YumiCostumes.drawHead(f.costume, .init(time: f.time, lean: f.lean, accent: f.rim[0].color), in: tops)
+        let head = f.headWorn
+        if head != .none {
+            YumiCostumes.drawHead(head, .init(time: f.time, lean: f.lean, accent: f.rim[0].color), in: tops)
+        }
+        if f.growth != .child {
+            YumiCostumes.drawGrowthHead(f.growth, wearing: head, .init(time: f.time, lean: f.lean, accent: f.rim[0].color),
+                                        rim: across(CGRect(x: 8, y: -40, width: 84, height: 108), f.rim), in: tops)
         }
 
         if let o = f.props[.headphones], o > 0.01 {
@@ -498,16 +589,27 @@ enum YumiRenderer {
 
     // MARK: Props on the face
 
-    private static func drawProps(_ f: YumiFrame, in context: GraphicsContext) {
+    /// The space of the face: it slides and squashes with the body.
+    private static func faceSpace(_ f: YumiFrame, _ context: GraphicsContext) -> GraphicsContext {
         var props = context
         props.translateBy(x: f.faceShift.x, y: f.faceShift.y)
         props.translateBy(x: 50, y: 45)
         props.scaleBy(x: f.faceScale.width, y: f.faceScale.height)
         props.translateBy(x: -50, y: -45)
+        return props
+    }
 
-        if f.costume.onFace {
-            YumiCostumes.drawFace(f.costume, .init(time: f.time, lean: f.lean, accent: f.rim[0].color),
+    private static func drawProps(_ f: YumiFrame, in context: GraphicsContext) {
+        var props = faceSpace(f, context)
+
+        let face = f.faceWorn
+        for costume in face {
+            YumiCostumes.drawFace(costume, .init(time: f.time, lean: f.lean, accent: f.rim[0].color),
                                   yaw: f.yaw, pitch: f.pitch, eyesScale: f.eyesScale, in: props)
+        }
+        if f.growth.hasGlasses || f.growth.hasHeadband {
+            YumiCostumes.drawGrowthFace(f.growth, glassesWorn: face.contains(.glasses), .init(time: f.time, lean: f.lean, accent: f.rim[0].color),
+                                        yaw: f.yaw, pitch: f.pitch, eyesScale: f.eyesScale, width: f.w, in: props)
         }
 
         // What he holds low in front of him stays with the body, which does not turn
@@ -732,7 +834,8 @@ enum YumiRenderer {
         drift(context, "Z", size: 15, at: CGPoint(x: 94, y: 6), shading: shade, time: f.habitTime - 1.6, period: 2.6, opacity: o)
     }
 
-    private static let star: Path = {
+    /// A four-pointed sparkle, 10 units across, centred on (0, 0) (`STAR_D` of the mock-ups).
+    static let star: Path = {
         let points: [(CGFloat, CGFloat)] = [(0, -5), (1.3, -1.3), (5, 0), (1.3, 1.3), (0, 5), (-1.3, 1.3), (-5, 0), (-1.3, -1.3)]
         var p = Path()
         for (i, pt) in points.enumerated() {

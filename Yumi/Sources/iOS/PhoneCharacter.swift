@@ -3,15 +3,17 @@ import Observation
 import SwiftUI
 
 /// Yumi on the iPhone: one character for every screen, so he greets once per launch and keeps
-/// his mood from one tab to the other. He says something useful about the day, reacts to a tap
-/// and to the finger, thinks while he answers, and has the habits of the hour.
+/// his mood from one tab to the other. The game (`PhoneCompanion`) tells him how he feels and
+/// what to say; he reacts to a tap and to the finger, and has the habits of the hour.
 @MainActor
 @Observable
 final class PhoneCharacter {
-    /// What he says under himself, drawn from the day. Changes with a tap.
+    /// What he says under himself. Changes with a tap, and with what happens in the game.
     private(set) var remark: String = ""
     /// Seen by the screens: a bubble pops each time it changes.
     private(set) var remarkID = 0
+    /// His last reaction, for the little Yumis of the other tabs to play it too.
+    private(set) var reaction: PhoneReaction?
 
     /// False while the opening draws him: the screens hold him still, so that one engine is never
     /// run by two pictures at once.
@@ -20,17 +22,25 @@ final class PhoneCharacter {
     @ObservationIgnored var homeFrame: CGRect?
     @ObservationIgnored let engine = BotEngine()
     @ObservationIgnored private var greeted = false
-    @ObservationIgnored private var remarks: [String] = []
-    @ObservationIgnored private var next = 0
+    @ObservationIgnored private var urgent: [String] = []
+    @ObservationIgnored private var chatter: [String] = []
+    @ObservationIgnored private var nextUrgent = 0
+    /// The last things he said, never said again right away.
+    @ObservationIgnored private var recent: [String] = []
+    /// Every other tap says something urgent when there is: the rest of the time, he chats.
+    @ObservationIgnored private var tapCount = 0
     @ObservationIgnored private var habitTask: Task<Void, Never>?
     @ObservationIgnored private var taps: [Date] = []
+    @ObservationIgnored private var asleep = false
+    @ObservationIgnored private var restingMood: YumiMood?
 
     /// The launch sequence already greeted: the first screen only sets him up.
     func greetedAtLaunch() {
         guard !greeted else { return }
+        // The companion wears none of the Mac's costumes: the wardrobe comes with its own pieces
         greeted = true
-        engine.setLook(accent: .current(), costume: .current())
-        engine.setState(Self.isNight() ? .sleeping : .idle, force: true)
+        engine.setLook(accent: .current(), costume: .none)
+        engine.setState(asleep ? .sleeping : .idle, force: true)
         habitLater()
     }
 
@@ -38,23 +48,75 @@ final class PhoneCharacter {
     func appear() {
         guard !greeted else { return }
         greeted = true
-        engine.setLook(accent: .current(), costume: .current())
-        if Self.isNight() {
-            engine.setState(.sleeping, force: true)
-            return
-        }
-        engine.setState(.idle, force: true)
-        engine.greet()
+        engine.setLook(accent: .current(), costume: .none)
+        engine.setState(asleep ? .sleeping : .idle, force: true)
+        if !asleep { engine.greet() }
         habitLater()
     }
 
+    /// How the game says he is: asleep or awake, and the face he keeps when nothing happens.
+    func reflect(asleep: Bool, mood: YumiMood?) {
+        let changed = asleep != self.asleep
+        self.asleep = asleep
+        restingMood = asleep ? nil : mood
+        if changed || engine.state == .sleeping || engine.state == .idle {
+            engine.setState(asleep ? .sleeping : .idle, force: changed)
+        }
+        engine.setMood(restingMood)
+    }
+
+    /// What he has to say: the urgent things (a craving, a need) and everything else. The first
+    /// urgent line shows at once when it is new, unless he just reacted to something (`quiet`).
+    func setLines(urgent: [String], chatter: [String], quiet: Bool = false) {
+        self.chatter = chatter
+        guard urgent != self.urgent else { return }
+        let fresh = urgent.first.map { !self.urgent.contains($0) } ?? false
+        self.urgent = urgent
+        nextUrgent = 0
+        if fresh, !quiet, let first = urgent.first {
+            say(first)
+            nextUrgent = 1
+        }
+    }
+
+    /// The next thing to say on a tap: an urgent one every other time, otherwise a line of
+    /// chatter he has not said lately.
+    private func nextLine() -> String? {
+        tapCount += 1
+        if !urgent.isEmpty, tapCount % 2 == 1 {
+            let line = urgent[nextUrgent % urgent.count]
+            nextUrgent += 1
+            return line
+        }
+        let fresh = chatter.filter { !recent.contains($0) && $0 != remark }
+        return (fresh.isEmpty ? chatter.filter { $0 != remark } : fresh).randomElement() ?? urgent.first
+    }
+
+    /// A reaction to something the person did: a pose, a little sign above him, a face for a
+    /// moment, a sound and a sentence.
+    func react(pose: YumiPose? = nil, emote: BotEmote? = nil, mood: YumiMood? = nil, sound: String? = nil, line: String? = nil) {
+        engine.setHabit(nil)
+        if let pose { engine.play(pose) }
+        if let emote { engine.triggerEmote(emote) }
+        reaction = PhoneReaction(pose: pose, emote: emote, mood: mood, id: (reaction?.id ?? 0) + 1)
+        if let sound { SoundEngine.shared.play(sound) }
+        if let line { say(line) }
+        guard let mood else { return }
+        engine.setMood(mood)
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(2.5))
+            guard let self, !self.asleep else { return }
+            self.engine.setMood(self.restingMood)
+        }
+    }
+
     /// A tap: the next thing he has to say, with a little jump. Three quick taps and he is dizzy
-    /// (the engine counts them).
+    /// (the engine counts them). Asleep, he only mumbles.
     func tapped() {
-        if engine.state == .sleeping {
-            engine.setState(.idle)
-            engine.play(.stretch)
-            say(loc("Hmm… je suis là."))
+        if asleep {
+            engine.triggerEmote(.yawn)
+            SoundEngine.shared.play("yawn")
+            say(loc("Chut… je dors."))
             return
         }
         engine.setHabit(nil)
@@ -71,85 +133,27 @@ final class PhoneCharacter {
             engine.triggerEmote([.happy, .wink, .love].randomElement() ?? .happy)
             SoundEngine.shared.play("blip")
         }
-        if !remarks.isEmpty {
-            next = (next + 1) % remarks.count
-            say(remarks[next])
-        }
+        if let line = nextLine() { say(line) }
     }
 
     /// The finger on him or near him: he looks at it. `point` from -1 to 1 on each axis.
     func look(at point: CGPoint?) { engine.setGaze(point) }
 
-    func thinking(_ on: Bool) {
-        engine.setHabit(nil)
-        engine.setState(on ? .thinking : .idle)
-    }
-
-    /// The end of an answer or an action.
-    func finished(success: Bool) {
-        engine.setState(.idle)
-        if success {
-            engine.play(.celebrate)
-            engine.setMood(.happy)
-        } else {
-            engine.play(.shake)
-            engine.setMood(.worried)
-        }
-        Task { [engine] in
-            try? await Task.sleep(for: .seconds(3))
-            engine.setMood(nil)
-        }
-    }
-
-    func asking(_ on: Bool) { engine.setState(on ? .approval : .idle) }
-
     /// The three taps of `slap`: dizzy for a moment, then himself again.
     func dizzy() {
         engine.setState(.dizzy)
-        Task { [engine] in
+        Task { [weak self] in
             try? await Task.sleep(for: .seconds(2.4))
-            engine.setState(.idle)
+            guard let self else { return }
+            self.engine.setState(self.asleep ? .sleeping : .idle)
         }
     }
 
-    /// What he can say today, from what the person allowed him to read.
-    func update(from today: PhoneToday, name: String?, mac: LinkSnapshot?) {
-        var lines: [String] = []
-        let now = Date()
-        if let event = today.events.first(where: { $0.start > now && !$0.isAllDay }) {
-            let minutes = Int(event.start.timeIntervalSince(now) / 60)
-            if minutes < 60 {
-                lines.append(loc("« \(event.title) » dans \(minutes) min."))
-            } else {
-                lines.append(loc("Prochain : « \(event.title) » à \(event.start.formatted(date: .omitted, time: .shortened))."))
-            }
-        } else if today.calendarAccess == .granted {
-            lines.append(loc("Rien d'autre à l'agenda aujourd'hui. Profite."))
-        }
-        if case .ready(let report) = today.weather {
-            lines.append(WeatherSummary.advice(report, now: now))
-        }
-        if let first = today.reminders.first {
-            lines.append(today.reminders.count == 1 ? loc("N'oublie pas : \(first.title).")
-                                                    : loc("\(today.reminders.count) rappels t'attendent, dont « \(first.title) »."))
-        }
-        if let waiting = mac?.approvals.first {
-            lines.insert(loc("Ton Mac attend ton accord : \(waiting.summary)."), at: 0)
-        }
-        if lines.isEmpty {
-            lines.append(name.map { loc("Je suis là, \($0). Parle-moi quand tu veux.") } ?? loc("Je suis là. Parle-moi quand tu veux."))
-        }
-        let changed = lines != remarks
-        remarks = lines
-        if changed {
-            next = 0
-            say(lines[0])
-        }
-    }
-
-    private func say(_ text: String) {
+    func say(_ text: String) {
         remark = text
         remarkID += 1
+        recent.append(text)
+        if recent.count > 12 { recent.removeFirst() }
     }
 
     /// After a while on screen, a habit of the hour for a few seconds: coffee in the morning,
@@ -159,7 +163,9 @@ final class PhoneCharacter {
         habitTask = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(Double.random(in: 25...45)))
-                guard let self, !Task.isCancelled, self.engine.state == .idle else { continue }
+                guard let self, !Task.isCancelled, !self.asleep, self.engine.state == .idle else { continue }
+                // Now and then he says something on his own, never the same as lately
+                if self.onScreen, Bool.random(), let line = self.nextLine() { self.say(line) }
                 self.engine.setHabit(Self.habitOfTheHour())
                 try? await Task.sleep(for: .seconds(9))
                 self.engine.setHabit(nil)
@@ -176,9 +182,12 @@ final class PhoneCharacter {
         default: .book
         }
     }
+}
 
-    private static func isNight(_ date: Date = Date()) -> Bool {
-        let hour = Calendar.current.component(.hour, from: date)
-        return hour >= 23 || hour < 6
-    }
+/// A reaction of his, played again by a little Yumi of another screen (`PhoneMiniYumi.mirror`).
+struct PhoneReaction: Equatable {
+    var pose: YumiPose?
+    var emote: BotEmote?
+    var mood: YumiMood?
+    var id: Int
 }

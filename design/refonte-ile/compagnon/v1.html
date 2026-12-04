@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yumi · Compagnon iPhone</title>
+<link rel="stylesheet" href="yumi.css">
+<style>
+:root {
+  --ink: #000; --card: rgba(255,255,255,.07); --card-hi: rgba(255,255,255,.11);
+  --fg: #F4F5F8; --muted: #8D92A8;
+  --blue: #5B8CFF; --violet: #8B6CFF; --pink: #F58AD9; --amber: #FFB547; --red: #FF5D6C; --green: #3DDC97;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+  --round: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: radial-gradient(1200px 700px at 50% -10%, #1C1F33, #0B0C12 60%); color: var(--fg); font-family: var(--font); -webkit-font-smoothing: antialiased; min-height: 100vh }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0 }
+header.top { max-width: 1240px; margin: 0 auto; padding: 36px 16px 8px }
+header.top h1 { font: 800 26px/1.2 var(--round); margin: 0 0 6px }
+header.top p { margin: 0; color: var(--muted); max-width: 720px; line-height: 1.5; font-size: 15px }
+.row { max-width: 1240px; margin: 0 auto; padding: 24px 16px 56px; display: flex; gap: 40px; flex-wrap: wrap; justify-content: center }
+.shot { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 340px; max-width: 100% }
+.shot h2 { font: 700 15px var(--round); margin: 0 }
+.shot .cap { color: var(--muted); font-size: 13px; line-height: 1.45; text-align: center; margin: 0 }
+
+/* iPhone frame */
+.phone { width: 340px; max-width: 100%; aspect-ratio: 393/852; background: #000; border-radius: 52px; padding: 11px; box-shadow: 0 0 0 2px #2A2D3A, 0 30px 80px rgba(0,0,0,.6); position: relative }
+.scr { position: relative; height: 100%; border-radius: 42px; overflow: hidden; background: #000; display: flex; flex-direction: column }
+.island { position: absolute; top: 10px; left: 50%; translate: -50%; width: 96px; height: 28px; background: #000; border-radius: 20px; z-index: 5; box-shadow: 0 0 0 1px #111 }
+.status { height: 46px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 6px 28px 0; font-weight: 600; font-size: 14px }
+.body { flex: 1; overflow: hidden; display: flex; flex-direction: column; padding: 0 16px }
+.tabbar { flex: none; display: flex; justify-content: space-around; padding: 8px 10px 24px; border-top: 1px solid rgba(255,255,255,.06); background: rgba(10,11,16,.9) }
+.tab { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--muted) }
+.tab.on { color: var(--fg) }
+.tab i { width: 22px; height: 22px; border-radius: 7px; background: currentColor; opacity: .35; display: block }
+.tab.on i { background: linear-gradient(135deg, var(--blue), var(--pink)); opacity: 1 }
+
+/* shared */
+.pill { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border-radius: 99px; padding: 6px 11px; font-size: 12.5px; font-weight: 600 }
+.hdr { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 4px }
+.hdr .name { font: 800 22px var(--round) }
+.muted { color: var(--muted) }
+
+/* Home */
+.gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px }
+.g { background: var(--card); border-radius: 16px; padding: 9px 10px }
+.g b { font-size: 11px; color: var(--muted); font-weight: 600; display: block; margin-bottom: 7px }
+.bar { height: 6px; border-radius: 9px; background: rgba(255,255,255,.08); overflow: hidden }
+.bar span { display: block; height: 100%; border-radius: 9px }
+.stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative }
+.bubble { background: var(--card-hi); border-radius: 18px 18px 18px 6px; padding: 10px 13px; font-size: 14px; line-height: 1.4; max-width: 250px; margin-bottom: 14px; align-self: flex-start; margin-left: 10px }
+.stage .yumi { cursor: pointer }
+.acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px }
+.act { background: var(--card); border-radius: 18px; padding: 11px 0 9px; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; transition: transform .15s }
+.act:active { transform: scale(.94) }
+.act .ic { font-size: 22px; line-height: 1 }
+.daily { display: flex; align-items: center; gap: 12px; background: linear-gradient(120deg, rgba(91,140,255,.22), rgba(245,138,217,.18)); border-radius: 18px; padding: 12px 14px; margin-bottom: 12px; text-align: left; width: 100% }
+.daily .dot { width: 9px; height: 9px; border-radius: 9px; background: var(--pink); flex: none }
+.daily b { display: block; font-size: 14px }
+.daily small { color: var(--muted); font-size: 12px }
+
+/* Chat */
+.chat { flex: 1; display: flex; flex-direction: column; gap: 9px; padding: 8px 0; overflow: hidden }
+.msg { display: flex; gap: 8px; align-items: flex-end }
+.msg .yumi { flex: none }
+.b { background: var(--card-hi); border-radius: 18px 18px 18px 6px; padding: 9px 12px; font-size: 13.5px; line-height: 1.42; max-width: 250px }
+.b.me { margin-left: auto; background: #3A5FCC; border-radius: 18px 18px 6px 18px }
+.fact { background: #12141C; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 12px 13px; margin-left: 34px; font-size: 13.5px; line-height: 1.45 }
+.fact .tag { font-size: 11px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: .06em; display: block; margin-bottom: 5px }
+.choices { display: flex; flex-direction: column; gap: 7px; padding: 6px 0 14px }
+.choice { background: transparent; border: 1.5px solid rgba(255,255,255,.16); border-radius: 99px; padding: 10px 14px; font-size: 13.5px; font-weight: 600; text-align: left }
+.choice:hover { border-color: var(--blue) }
+
+/* Journal */
+.streak { display: flex; align-items: center; gap: 14px; background: var(--card); border-radius: 20px; padding: 14px; margin-top: 8px }
+.streak .n { font: 800 34px var(--round); color: var(--amber) }
+.week { display: flex; gap: 5px; margin-top: 7px }
+.week span { width: 22px; height: 22px; border-radius: 8px; background: rgba(255,255,255,.08); display: grid; place-items: center; color: var(--muted); font-size: 11px }
+.week span.ok { background: linear-gradient(135deg, var(--amber), var(--pink)); color: #000; font-weight: 700 }
+.lvl { margin-top: 10px; background: var(--card); border-radius: 20px; padding: 12px 14px }
+.lvl .top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px }
+.sec { font: 700 15px var(--round); margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: baseline }
+.sec small { font: 500 12px var(--font); color: var(--muted) }
+.cards { display: flex; flex-direction: column; gap: 7px }
+.card { display: flex; gap: 11px; align-items: center; background: var(--card); border-radius: 16px; padding: 10px 12px }
+.card .em { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; font-size: 18px; flex: none }
+.card b { font-size: 13px; display: block }
+.card small { font-size: 11.5px; color: var(--muted) }
+.skins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px }
+.skin { background: var(--card); border-radius: 14px; aspect-ratio: 1; display: grid; place-items: center; position: relative }
+.skin.lock { opacity: .4 }
+.skin.lock::after { content: "🔒"; position: absolute; right: 5px; bottom: 4px; font-size: 10px }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Yumi, compagnon de poche</h1>
+  <p>Trois écrans pour valider la direction. Yumi est le vrai personnage de l'app (même dessin, mêmes animations). Clique sur lui ou sur les boutons pour le voir réagir.</p>
+</header>
+
+<div class="row">
+  <!-- 1. Accueil -->
+  <section class="shot">
+    <h2>1 · Accueil</h2>
+    <div class="phone"><div class="scr"><div class="island"></div>
+      <div class="status"><span>8:42</span><span>●●● ▮</span></div>
+      <div class="body">
+        <div class="hdr"><span class="name">Yumi</span><span class="pill">🔥 12 jours</span></div>
+        <div class="gauges">
+          <div class="g"><b>Faim</b><div class="bar"><span id="gFaim" style="width:38%;background:var(--amber)"></span></div></div>
+          <div class="g"><b>Énergie</b><div class="bar"><span id="gNrj" style="width:72%;background:var(--blue)"></span></div></div>
+          <div class="g"><b>Joie</b><div class="bar"><span id="gJoie" style="width:85%;background:var(--pink)"></span></div></div>
+        </div>
+        <div class="stage">
+          <div class="bubble" id="homeSay">Hé ! T'es là. J'ai un truc incroyable à te raconter ce matin.</div>
+          <div id="homeYumi"></div>
+        </div>
+        <button class="daily"><span class="dot"></span><span><b>Anecdote du jour</b><small>Les pieuvres · 1 min</small></span></button>
+        <div class="acts">
+          <button class="act" data-a="manger"><span class="ic">🍙</span>Manger</button>
+          <button class="act" data-a="jouer"><span class="ic">🎈</span>Jouer</button>
+          <button class="act" data-a="caresser"><span class="ic">✋</span>Câlin</button>
+          <button class="act" data-a="dodo"><span class="ic">🌙</span>Dodo</button>
+        </div>
+      </div>
+      <nav class="tabbar"><span class="tab on"><i></i>Yumi</span><span class="tab"><i></i>Carnet</span><span class="tab"><i></i>Jeux</span><span class="tab"><i></i>Garde-robe</span></nav>
+    </div></div>
+    <p class="cap">Il vit à l'écran : ses jauges baissent avec le temps, il parle le premier, et l'anecdote du jour est le rendez-vous qui fait revenir.</p>
+  </section>
+
+  <!-- 2. Anecdote en conversation -->
+  <section class="shot">
+    <h2>2 · Anecdote du jour</h2>
+    <div class="phone"><div class="scr"><div class="island"></div>
+      <div class="status"><span>8:43</span><span>●●● ▮</span></div>
+      <div class="body">
+        <div class="hdr"><span class="muted">‹ Yumi</span><span class="pill">🐙 Animaux</span></div>
+        <div class="chat" id="chat">
+          <div class="msg"><span class="av"></span><div class="b">Devine combien de cœurs a une pieuvre.</div></div>
+          <div class="b me">Euh… un seul ?</div>
+          <div class="msg"><span class="av"></span><div class="b">Trois !! Et son sang est bleu.</div></div>
+          <div class="fact"><span class="tag">Le saviez-vous</span>Deux cœurs envoient le sang vers les branchies, le troisième vers le reste du corps. Son sang est bleu parce qu'il transporte l'oxygène avec du cuivre, pas du fer.</div>
+          <div class="msg"><span class="av"></span><div class="b">Je te reposerai la question demain, hein.</div></div>
+        </div>
+        <div class="choices">
+          <button class="choice" data-r="Trop fort 🤯">Trop fort, raconte encore</button>
+          <button class="choice" data-r="Pourquoi le cuivre ?">Pourquoi du cuivre ?</button>
+          <button class="choice" data-r="Je le savais">Je le savais déjà</button>
+        </div>
+      </div>
+    </div></div>
+    <p class="cap">Une conversation guidée : Yumi raconte, tu réponds avec 2 ou 3 choix. Le lendemain, un mini-quiz vérifie que tu as retenu.</p>
+  </section>
+
+  <!-- 3. Carnet et suivi -->
+  <section class="shot">
+    <h2>3 · Carnet et suivi</h2>
+    <div class="phone"><div class="scr"><div class="island"></div>
+      <div class="status"><span>8:45</span><span>●●● ▮</span></div>
+      <div class="body">
+        <div class="hdr"><span class="name">Carnet</span><span class="pill">47 anecdotes</span></div>
+        <div class="streak"><span class="n">12</span><div><b style="font-size:14px">jours d'affilée</b><div class="week"><span class="ok">L</span><span class="ok">M</span><span class="ok">M</span><span class="ok">J</span><span class="ok">V</span><span class="ok">S</span><span>D</span></div></div></div>
+        <div class="lvl"><div class="top"><b>Niveau 6 · Curieux</b><span class="muted">340 / 500</span></div><div class="bar"><span style="width:68%;background:linear-gradient(90deg,var(--blue),var(--pink))"></span></div></div>
+        <div class="sec">Dernières anecdotes <small>Tout voir</small></div>
+        <div class="cards">
+          <div class="card"><span class="em" style="background:rgba(255,181,71,.18)">🐙</span><div><b>La pieuvre a trois cœurs</b><small>Aujourd'hui · Animaux</small></div></div>
+          <div class="card"><span class="em" style="background:rgba(91,140,255,.18)">🌕</span><div><b>La Lune s'éloigne de 3,8 cm par an</b><small>Hier · Espace · Quiz réussi ✓</small></div></div>
+          <div class="card"><span class="em" style="background:rgba(61,220,151,.18)">🍯</span><div><b>Le miel ne se périme pas</b><small>Samedi · Cuisine · Quiz réussi ✓</small></div></div>
+        </div>
+        <div class="sec">Garde-robe <small>3 / 8</small></div>
+        <div class="skins">
+          <div class="skin" id="sk1"></div><div class="skin" id="sk2"></div><div class="skin" id="sk3"></div><div class="skin lock" id="sk4"></div>
+        </div>
+      </div>
+      <nav class="tabbar"><span class="tab"><i></i>Yumi</span><span class="tab on"><i></i>Carnet</span><span class="tab"><i></i>Jeux</span><span class="tab"><i></i>Garde-robe</span></nav>
+    </div></div>
+    <p class="cap">Le suivi : la série de jours, un niveau qui monte avec les anecdotes et les quiz, le carnet de tout ce que tu as appris, et les tenues à débloquer.</p>
+  </section>
+</div>
+
+<script src="yumi.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+$('homeYumi').innerHTML = yumi({ size: 170, mood: 'heureux', rim: 'calm' });
+const Y = $('homeYumi').querySelector('.yumi'); new Blob(Y);
+setTimeout(() => playPose(Y, 'salut'), 500);
+
+document.querySelectorAll('.av').forEach(a => a.innerHTML = yumi({ size: 28, mood: 'curieux', rim: 'joy', rimW: 3.2 }));
+$('sk1').innerHTML = yumi({ size: 52, mood: 'neutre', rim: 'calm', rimW: 3 });
+$('sk2').innerHTML = yumi({ size: 52, mood: 'heureux', rim: 'done', rimW: 3 });
+$('sk3').innerHTML = yumi({ size: 52, mood: 'clin', rim: 'warn', rimW: 3 });
+$('sk4').innerHTML = yumi({ size: 52, mood: 'neutre', rim: 'think', rimW: 3 });
+const S3 = $('sk3').querySelector('.yumi'); new Blob(S3); S3._blob.setScene('soleil');
+
+const say = (t) => { $('homeSay').textContent = t };
+const bump = (id, d) => { const s = $(id); s.style.width = Math.max(5, Math.min(100, parseFloat(s.style.width) + d)) + '%' };
+const ACTS = {
+  manger:   () => { Y._blob.setScene(null); setMood(Y, 'heureux', 'warn'); playPose(Y, 'celebrer'); bump('gFaim', 30); say('Miam ! Une boulette de riz, mon péché mignon.') },
+  jouer:    () => { Y._blob.setScene('casque'); bump('gJoie', 10); bump('gNrj', -12); say('Musique ! Je danse, tu juges pas.') },
+  caresser: () => { Y._blob.setScene(null); setMood(Y, 'clin', 'joy'); playPose(Y, 'ecraser'); bump('gJoie', 8); say('Hé, doucement… bon ok, encore.') },
+  dodo:     () => { Y._blob.setScene('dodo'); bump('gNrj', 25); say('Zzz… réveille-moi pour l\'anecdote.') },
+};
+document.querySelectorAll('.act').forEach(b => b.onclick = () => ACTS[b.dataset.a]());
+Y.addEventListener('click', () => { Y._blob.setScene(null); setMood(Y, 'surpris', 'joy'); playPose(Y, 'saut'); say('Hihi, ça chatouille !') });
+
+const chat = $('chat');
+document.querySelectorAll('.choice').forEach(c => c.onclick = () => {
+  chat.querySelectorAll(':scope > *').forEach((n, i, all) => { if (all.length > 4 && i < 2) n.remove() });
+  const me = document.createElement('div'); me.className = 'b me'; me.textContent = c.dataset.r; chat.append(me);
+  const rep = { 'Trop fort 🤯': 'Demain je te parle des loutres. Elles se tiennent la main pour dormir.', 'Pourquoi le cuivre ?': "L'hémocyanine (avec du cuivre) marche mieux dans l'eau froide et pauvre en oxygène. Malin, non ?", 'Je le savais': 'Pfff, monsieur je-sais-tout. Demain je te colle, tu vas voir.' }[c.dataset.r];
+  setTimeout(() => { const m = document.createElement('div'); m.className = 'msg'; m.innerHTML = `<span class="av">${yumi({ size: 28, mood: 'heureux', rim: 'joy', rimW: 3.2 })}</span><div class="b">${rep}</div>`; chat.append(m) }, 450);
+});
+</script>
+</body>
+</html>

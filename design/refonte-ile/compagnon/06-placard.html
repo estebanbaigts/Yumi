@@ -1,0 +1,899 @@
+<section class="shot" id="s-placard">
+  <h2>6 · Placard</h2>
+  <div class="phone"><div class="scr" id="placard-scr"><div class="island"></div>
+    <div class="status"><span>8:42</span><span>●●● ▮</span></div>
+    <div class="body" id="placard-body">
+      <div class="hdr"><span class="name">Placard</span><span class="pill" id="placard-coins">🪙 1 240</span></div>
+      <button class="pl-got" id="placard-goto"><span id="placard-got">54 / 186 plats goûtés</span><span class="bar"><span id="placard-gotbar"></span></span><span class="pl-gl">Ses goûts ›</span></button>
+
+      <div class="pl-yz" id="placard-zone">
+        <div class="pl-yh" id="placard-yumi" role="button" tabindex="0" aria-label="Yumi, touche-le"></div>
+        <div class="pl-yr">
+          <div class="pl-say" id="placard-say" aria-live="polite">J'ai envie de sucré. Genre, très envie.</div>
+          <div class="pl-meters">
+            <div class="pl-m"><span>Ventre</span><span class="bar"><span id="placard-ventre" style="width:38%;background:var(--amber)"></span></span><span class="v" id="placard-ventre-n">38 %</span></div>
+            <div class="pl-m"><span id="placard-niv">Niv. 14</span><span class="bar"><span id="placard-xp" style="width:68%;background:linear-gradient(90deg,var(--blue),var(--pink))"></span></span><span class="v" id="placard-xp-n">340 / 500</span></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="pl-envie" id="placard-envie"></button>
+
+      <div class="pl-seg" role="tablist">
+        <button class="on" role="tab" aria-selected="true" data-v="prov" id="placard-seg-prov">🧺 Provisions</button>
+        <button role="tab" aria-selected="false" data-v="cuis" id="placard-seg-cuis">🍳 Cuisine</button>
+      </div>
+
+      <div id="placard-prov">
+        <div class="pl-chips" id="placard-chips"></div>
+        <div class="pl-cathd"><div><b id="placard-catname">Fruits</b><small id="placard-catdesc"></small></div><span class="cnt" id="placard-catcount"></span></div>
+        <div class="pl-filt" id="placard-filt"></div>
+        <div class="pl-grid" id="placard-grid"></div>
+        <p class="pl-foot">Touche un plat pour le lui donner. S'il n'y en a plus, tu l'achètes.</p>
+        <button class="pl-strip" id="placard-strip">
+          <span class="pl-strip-h"><b>Ses goûts</b><small>Tout voir ›</small></span>
+          <span class="pl-strip-n">
+            <span><i>❤️</i><b id="placard-sa">25</b><small>adorés</small></span>
+            <span><i>🙂</i><b id="placard-sb">23</b><small>aimés</small></span>
+            <span><i>😖</i><b id="placard-sd">6</b><small>détestés</small></span>
+            <span><i>❓</i><b id="placard-su">132</b><small>à goûter</small></span>
+          </span>
+          <span class="pl-strip-r" id="placard-ribbon"></span>
+          <span class="pl-strip-l" id="placard-last">Dernière découverte : pas encore aujourd'hui.</span>
+        </button>
+      </div>
+
+      <div id="placard-cuis" hidden>
+        <div class="pl-kit">
+          <div class="pl-kit-h"><b>La marmite</b><small>2 ou 3 ingrédients</small></div>
+          <div class="pl-slots" id="placard-slots"></div>
+          <div class="pl-kbtns"><button class="pl-ghost" id="placard-clear">Vider</button><button class="pl-cook" id="placard-cook">Cuisiner</button></div>
+          <div class="pl-res" id="placard-result" hidden></div>
+        </div>
+        <div class="pl-sub">Ingrédients <small>Touche pour ajouter</small></div>
+        <div class="pl-ing" id="placard-ing"></div>
+        <div class="pl-sub">Carnet de recettes <small id="placard-reccount">6 / 40</small></div>
+        <div class="pl-book" id="placard-book"></div>
+        <button class="pl-hint" id="placard-hint">💡 Un indice ? · 🪙 20</button>
+      </div>
+    </div>
+    <nav class="tabbar" data-tab="Placard"></nav>
+
+    <div class="pl-disc" id="placard-disc" hidden></div>
+    <div class="pl-scrim" id="placard-scrim"></div>
+    <div class="pl-sheet" id="placard-sheet" role="dialog" aria-label="Ses goûts" aria-hidden="true">
+      <div class="pl-grab"></div>
+      <div class="pl-sh-h"><div><b>Ses goûts</b><small id="placard-sh-sub"></small></div><button class="pl-x" id="placard-sh-x" aria-label="Fermer">✕</button></div>
+      <div class="pl-sh-b" id="placard-sh-b"></div>
+    </div>
+  </div></div>
+  <p class="cap">186 plats répartis en sept rayons : chaque plat inconnu révèle un goût de Yumi, et la cuisine fait inventer des recettes (ou de belles catastrophes). Ses envies changent pour qu'il y ait toujours une bonne raison d'ouvrir le placard.</p>
+
+  <style>
+    #s-placard [hidden] { display: none !important }
+    #s-placard .body > * { flex-shrink: 0 }
+    #s-placard .pl-got { display: flex; align-items: center; gap: 8px; width: 100%; height: 36px; margin: -9px 0 -4px; font-size: 12px; color: var(--muted); font-weight: 600; text-align: left }
+    #s-placard .pl-got .bar { width: 62px; height: 5px; flex: none }
+    #s-placard .pl-got .bar span { background: var(--green); transition: width .5s ease }
+    #s-placard .pl-gl { margin-left: auto; color: var(--fg); font-weight: 700 }
+    #s-placard #placard-coins.bump { animation: placard-bump .45s var(--spring) }
+
+    /* Yumi, toujours visible en haut pendant qu'on fait défiler */
+    #s-placard .pl-yz { position: sticky; top: 0; z-index: 3; margin: 0 -16px; padding: 8px 16px 10px; background: #000; display: flex; gap: 8px; align-items: flex-end; border-bottom: 1px solid rgba(255,255,255,.07) }
+    #s-placard .pl-yh { width: 92px; flex: none; display: flex; justify-content: center; padding-top: 18px; position: relative; cursor: pointer; outline: none; border-radius: 16px }
+    #s-placard .pl-yh:focus-visible { box-shadow: 0 0 0 2px rgba(255,255,255,.55) }
+    #s-placard .pl-yr { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px }
+    #s-placard .pl-say { background: var(--card-hi); border-radius: 16px 16px 16px 5px; padding: 7px 11px; font-size: 12.5px; line-height: 1.3; height: 62px; display: flex; align-items: center; overflow: hidden }
+    #s-placard .pl-say.new { animation: placard-say .3s var(--spring) }
+    #s-placard .pl-meters { display: flex; flex-direction: column; gap: 6px }
+    #s-placard .pl-m { display: grid; grid-template-columns: 44px 1fr 52px; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap }
+    #s-placard .pl-m .v { text-align: right; color: var(--fg); font-variant-numeric: tabular-nums }
+    #s-placard .pl-meters .bar span { transition: width .5s ease }
+    #s-placard .pl-pop { position: absolute; left: 0; top: 0; z-index: 2; background: #1E2133; border: 1px solid rgba(255,255,255,.16); color: var(--fg); font: 800 12px var(--round); padding: 4px 9px; border-radius: 99px; white-space: nowrap; pointer-events: none; animation: placard-rise 1.7s ease-out forwards }
+    #s-placard .pl-toque { opacity: 0; transform: translateY(-16px); transition: opacity .25s ease, transform .45s var(--spring) }
+    #s-placard .yumi.pl-chef .pl-toque { opacity: 1; transform: none }
+
+    /* Envie du moment */
+    #s-placard .pl-envie { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; padding: 8px 10px; min-height: 54px; border-radius: 16px; background: rgba(245,138,217,.11); border: 1px solid rgba(245,138,217,.3); text-align: left }
+    #s-placard .pl-envie .ic { width: 36px; height: 36px; border-radius: 12px; background: rgba(245,138,217,.17); display: grid; place-items: center; font-size: 20px; flex: none; animation: placard-crave 2.6s ease-in-out infinite }
+    #s-placard .pl-envie .tx { flex: 1; min-width: 0 }
+    #s-placard .pl-envie b { display: block; font-size: 13.5px }
+    #s-placard .pl-envie small { font-size: 12px; color: #D3BFCD }
+    #s-placard .pl-envie .go { font-size: 12px; font-weight: 700; background: rgba(255,255,255,.1); border-radius: 99px; padding: 7px 11px; flex: none }
+    #s-placard .pl-envie.ok { background: rgba(61,220,151,.1); border-color: rgba(61,220,151,.32) }
+    #s-placard .pl-envie.ok .ic { background: rgba(61,220,151,.17); animation: none }
+    #s-placard .pl-envie.ok small { color: #B4DCC9 }
+
+    #s-placard .pl-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--card); border-radius: 14px; padding: 3px; margin: 10px 0 10px }
+    #s-placard .pl-seg button { height: 36px; border-radius: 11px; font-size: 13px; font-weight: 700; color: var(--muted) }
+    #s-placard .pl-seg button.on { background: rgba(255,255,255,.15); color: var(--fg) }
+
+    /* Rayons */
+    #s-placard .pl-chips { display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 26px), transparent) }
+    #s-placard .pl-chips::-webkit-scrollbar { display: none }
+    #s-placard .pl-chip { flex: none; height: 36px; display: inline-flex; align-items: center; gap: 5px; padding: 0 12px; border-radius: 99px; background: var(--card); font-size: 12.5px; font-weight: 600; position: relative }
+    #s-placard .pl-chip small { font-size: 11px; color: var(--muted); font-weight: 600 }
+    #s-placard .pl-chip.on { background: #F4F5F8; color: #0B0C12 }
+    #s-placard .pl-chip.on small { color: #4A4E60 }
+    #s-placard .pl-chip.want::after { content: ""; position: absolute; top: 3px; right: 6px; width: 7px; height: 7px; border-radius: 9px; background: var(--pink) }
+    #s-placard .pl-cathd { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-top: 12px }
+    #s-placard .pl-cathd b { font: 700 16px var(--round); display: block }
+    #s-placard .pl-cathd small { font-size: 12px; color: var(--muted); display: block; margin-top: 2px }
+    #s-placard .pl-cathd .cnt { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap }
+    #s-placard .pl-filt { display: grid; grid-template-columns: 1.3fr repeat(4, 1fr); gap: 5px; margin: 9px 0 10px }
+    #s-placard .pl-filt button { height: 36px; border-radius: 11px; border: 1px solid rgba(255,255,255,.13); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px }
+    #s-placard .pl-filt button small { font-size: 11px; color: var(--muted) }
+    #s-placard .pl-filt button.on { background: var(--card-hi); border-color: rgba(255,255,255,.42) }
+    #s-placard .pl-filt button.on small { color: var(--fg) }
+
+    /* Plats */
+    #s-placard .pl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px }
+    #s-placard .pl-it { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 7px; min-height: 104px; border-radius: 16px; background: var(--card); border: 1.5px solid transparent; transition: transform .15s }
+    #s-placard .pl-it:active { transform: scale(.94) }
+    #s-placard .pl-it .e { font-size: 30px; line-height: 38px; height: 38px }
+    #s-placard .pl-it .n { font-size: 12px; font-weight: 600; line-height: 1.2; text-align: center; min-height: 2.4em; display: flex; align-items: center; hyphens: auto; overflow-wrap: break-word; max-width: 100% }
+    #s-placard .pl-it .m { margin-top: auto; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0 4px; font-size: 11px; font-weight: 700 }
+    #s-placard .pl-it .tg { font-size: 12.5px }
+    #s-placard .pl-it .q { color: var(--muted) }
+    #s-placard .pl-it .pr { color: var(--amber) }
+    #s-placard .pl-it.unk { background: rgba(255,255,255,.035); border: 1.5px dashed rgba(255,255,255,.24) }
+    #s-placard .pl-it.fav { border-color: rgba(245,138,217,.65) }
+    #s-placard .pl-it.rare { background: rgba(255,181,71,.07); border-color: rgba(255,181,71,.42) }
+    #s-placard .pl-it.nw::after { content: "✨"; position: absolute; top: 4px; right: 6px; font-size: 12px }
+    #s-placard .pl-it.lock { background: transparent; border-color: rgba(255,255,255,.09) }
+    #s-placard .pl-it.lock .e { font-size: 20px; opacity: .75 }
+    #s-placard .pl-it.lock .n { color: var(--muted) }
+    #s-placard .pl-it .src { justify-content: center; text-align: center; color: var(--muted); font-weight: 600; line-height: 1.25 }
+    #s-placard .pl-it .big { font: 800 22px var(--round); color: var(--muted) }
+    #s-placard .pl-it.shake { animation: placard-shake .4s }
+    #s-placard .pl-it.flash { animation: placard-flash 1.3s }
+    #s-placard .pl-empty { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 12.5px; padding: 18px 0; margin: 0 }
+    #s-placard .pl-foot { font-size: 12px; color: var(--muted); text-align: center; margin: 10px 0 0; line-height: 1.4 }
+    #s-placard .pl-fly { position: absolute; left: 0; top: 0; z-index: 7; font-size: 28px; line-height: 1; pointer-events: none }
+
+    /* Ses goûts (bandeau) */
+    #s-placard .pl-strip { display: block; width: 100%; text-align: left; margin: 14px 0 18px; padding: 12px; border-radius: 18px; background: var(--card) }
+    #s-placard .pl-strip > span { display: block }
+    #s-placard .pl-strip-h { display: flex !important; justify-content: space-between; align-items: baseline }
+    #s-placard .pl-strip-h b { font: 700 15px var(--round) }
+    #s-placard .pl-strip-h small { font-size: 12px; color: var(--muted); font-weight: 600 }
+    #s-placard .pl-strip-n { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 9px }
+    #s-placard .pl-strip-n > span { background: rgba(255,255,255,.05); border-radius: 12px; padding: 7px 2px 6px; text-align: center }
+    #s-placard .pl-strip-n i { font-style: normal; font-size: 14px; display: block }
+    #s-placard .pl-strip-n b { font: 800 16px var(--round); display: block; margin-top: 1px }
+    #s-placard .pl-strip-n small { font-size: 11px; color: var(--muted) }
+    #s-placard .pl-strip-r { margin-top: 9px; font-size: 19px; letter-spacing: 2px; white-space: nowrap; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent) }
+    #s-placard .pl-strip-l { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.35 }
+    #s-placard .pl-strip-l b { color: var(--fg) }
+
+    /* Cuisine */
+    #s-placard .pl-kit { background: var(--card); border-radius: 20px; padding: 12px 12px 12px }
+    #s-placard .pl-kit-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px }
+    #s-placard .pl-kit-h b { font: 700 15px var(--round) }
+    #s-placard .pl-kit-h small { font-size: 12px; color: var(--muted) }
+    #s-placard .pl-slots { display: flex; justify-content: center; align-items: center; gap: 6px }
+    #s-placard .pl-slots i { font-style: normal; color: var(--muted); font-weight: 700; font-size: 14px }
+    #s-placard .pl-slot { width: 68px; height: 68px; border-radius: 20px; border: 1.5px dashed rgba(255,255,255,.24); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px }
+    #s-placard .pl-slot.full { border-style: solid; border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.07) }
+    #s-placard .pl-slot .e { font-size: 26px; line-height: 1 }
+    #s-placard .pl-slot small { font-size: 11px; color: var(--muted); font-weight: 600 }
+    #s-placard .pl-slot .plus { font-size: 22px; color: var(--muted); line-height: 1 }
+    #s-placard .pl-slots.mix .pl-slot { animation: placard-mix .32s ease-in-out infinite }
+    #s-placard .pl-slots.shake { animation: placard-shake .4s }
+    #s-placard .pl-kbtns { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; margin-top: 12px }
+    #s-placard .pl-kbtns button { height: 44px; border-radius: 14px; font-size: 14px; font-weight: 700 }
+    #s-placard .pl-ghost { background: rgba(255,255,255,.09) }
+    #s-placard .pl-cook { background: #F4F5F8; color: #0B0C12 }
+    #s-placard .pl-cook.dim { background: rgba(255,255,255,.16); color: #C4C7D4 }
+    #s-placard .pl-res { margin-top: 12px; border-radius: 16px; padding: 12px; background: rgba(0,0,0,.4); border: 1.5px solid rgba(255,255,255,.12) }
+    #s-placard .pl-res.in { animation: placard-in .42s var(--spring) }
+    #s-placard .pl-res.ok { border-color: rgba(61,220,151,.5) }
+    #s-placard .pl-res.ko { border-color: rgba(255,93,108,.45) }
+    #s-placard .pl-res.near { border-color: rgba(139,108,255,.55) }
+    #s-placard .pl-rk { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--green) }
+    #s-placard .pl-res.ko .pl-rk { color: #FF8F9A }
+    #s-placard .pl-res.near .pl-rk { color: #BBAAFF }
+    #s-placard .pl-rrow { display: flex; gap: 10px; align-items: center; margin-top: 7px }
+    #s-placard .pl-re { font-size: 30px; width: 50px; height: 50px; display: grid; place-items: center; background: rgba(255,255,255,.07); border-radius: 15px; flex: none }
+    #s-placard .pl-rrow b { font-size: 15px; display: block }
+    #s-placard .pl-rrow small { font-size: 12px; color: var(--muted); display: block; margin-top: 2px }
+    #s-placard .pl-rnote { font-size: 12px; color: #C8CCDA; margin: 9px 0 0; line-height: 1.4 }
+    #s-placard .pl-rbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 10px }
+    #s-placard .pl-rbtns button { height: 38px; border-radius: 12px; background: rgba(255,255,255,.1); font-size: 12.5px; font-weight: 700 }
+    #s-placard .pl-rbtns button:first-child { background: #F4F5F8; color: #0B0C12 }
+    #s-placard .pl-sub { font: 700 15px var(--round); margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: baseline }
+    #s-placard .pl-sub small { font: 600 12px var(--font); color: var(--muted) }
+    #s-placard .pl-ing { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px }
+    #s-placard .pl-ing button { height: 58px; border-radius: 14px; background: var(--card); border: 1.5px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; transition: transform .15s }
+    #s-placard .pl-ing button:active { transform: scale(.93) }
+    #s-placard .pl-ing .e { font-size: 22px; line-height: 1 }
+    #s-placard .pl-ing small { font-size: 11px; font-weight: 600 }
+    #s-placard .pl-ing button.in { border-color: rgba(255,255,255,.55); background: var(--card-hi) }
+    #s-placard .pl-book { display: flex; flex-direction: column; gap: 6px }
+    #s-placard .pl-rec { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 14px; padding: 7px 7px 7px 9px; border: 1.5px solid transparent }
+    #s-placard .pl-rec .em { width: 36px; height: 36px; border-radius: 11px; background: rgba(255,255,255,.07); display: grid; place-items: center; font-size: 19px; flex: none }
+    #s-placard .pl-rec > div { flex: 1; min-width: 0 }
+    #s-placard .pl-rec b { font-size: 13px; display: block }
+    #s-placard .pl-rec small { font-size: 12px; color: var(--muted); display: block; line-height: 1.35 }
+    #s-placard .pl-rec button { height: 36px; padding: 0 11px; border-radius: 11px; background: rgba(255,255,255,.1); font-size: 12px; font-weight: 700; flex: none }
+    #s-placard .pl-rec.nw { border-color: rgba(61,220,151,.55) }
+    #s-placard .pl-rec.sec { background: transparent; border: 1.5px dashed rgba(255,255,255,.15) }
+    #s-placard .pl-rec.sec small.h { color: #D6CBFF }
+    #s-placard .pl-more { font-size: 12px; color: var(--muted); text-align: center; margin: 4px 0 0 }
+    #s-placard .pl-hint { width: 100%; height: 44px; border-radius: 14px; border: 1.5px solid rgba(255,181,71,.45); color: var(--amber); font-weight: 700; font-size: 13.5px; margin: 10px 0 18px }
+
+    /* Découverte */
+    #s-placard .pl-disc { position: absolute; left: 34px; right: 34px; top: 170px; z-index: 8; background: #171A2B; border: 1px solid rgba(255,255,255,.15); border-radius: 22px; padding: 13px 14px 12px; text-align: center; box-shadow: 0 18px 40px rgba(0,0,0,.65); cursor: pointer }
+    #s-placard .pl-disc.in { animation: placard-in .45s var(--spring) }
+    #s-placard .pl-dk { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--amber) }
+    #s-placard .pl-de { font-size: 46px; line-height: 1.15; margin-top: 4px }
+    #s-placard .pl-disc b { display: block; font: 800 17px var(--round) }
+    #s-placard .pl-dv { font-size: 14px; font-weight: 700; margin-top: 3px }
+    #s-placard .pl-dv.a { color: var(--pink) } #s-placard .pl-dv.b { color: var(--green) } #s-placard .pl-dv.d { color: #FF8F9A }
+    #s-placard .pl-disc small { display: block; font-size: 12px; color: var(--muted); margin-top: 4px }
+    #s-placard .pl-disc button { width: 100%; height: 38px; border-radius: 12px; background: rgba(255,255,255,.12); font-weight: 700; font-size: 13px; margin-top: 10px }
+
+    /* Feuille « Ses goûts » */
+    #s-placard .pl-scrim { position: absolute; inset: 0; z-index: 9; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .25s }
+    #s-placard .pl-sheet { position: absolute; left: 0; right: 0; bottom: 0; height: 86%; z-index: 10; background: #11131C; color: var(--fg); border-radius: 28px 28px 0 0; border-top: 1px solid rgba(255,255,255,.1); transform: translateY(104%); transition: transform .42s cubic-bezier(.3,1.1,.4,1); display: flex; flex-direction: column }
+    #s-placard .scr.pl-open .pl-scrim { opacity: 1; pointer-events: auto }
+    #s-placard .scr.pl-open .pl-sheet { transform: none }
+    #s-placard .pl-grab { width: 38px; height: 5px; border-radius: 9px; background: rgba(255,255,255,.22); margin: 8px auto 0; flex: none }
+    #s-placard .pl-sh-h { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px 6px; flex: none }
+    #s-placard .pl-sh-h b { font: 800 19px var(--round); display: block }
+    #s-placard .pl-sh-h small { font-size: 12px; color: var(--muted) }
+    #s-placard .pl-x { width: 36px; height: 36px; border-radius: 18px; background: rgba(255,255,255,.1); font-size: 14px; flex: none }
+    #s-placard .pl-sh-b { flex: 1; overflow-y: auto; padding: 4px 16px 28px; scrollbar-width: none }
+    #s-placard .pl-sh-b::-webkit-scrollbar { display: none }
+    #s-placard .pl-sh-b h4 { font: 700 14px var(--round); margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: baseline }
+    #s-placard .pl-sh-b h4 small { font: 600 12px var(--font); color: var(--muted) }
+    #s-placard .pl-st4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px }
+    #s-placard .pl-st4 div { background: var(--card); border-radius: 14px; padding: 9px 2px 8px; text-align: center }
+    #s-placard .pl-st4 span { font-size: 15px; display: block }
+    #s-placard .pl-st4 b { font: 800 18px var(--round); display: block; margin-top: 2px }
+    #s-placard .pl-st4 small { font-size: 11px; color: var(--muted) }
+    #s-placard .pl-hl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px }
+    #s-placard .pl-hl div { background: var(--card); border-radius: 14px; padding: 9px 9px 8px }
+    #s-placard .pl-hl .em { font-size: 22px; display: block; line-height: 1.1 }
+    #s-placard .pl-hl small { font-size: 11px; color: var(--muted); display: block; margin-top: 5px }
+    #s-placard .pl-hl b { font-size: 13px }
+    #s-placard .pl-rows { display: flex; flex-direction: column; gap: 9px }
+    #s-placard .pl-row { display: grid; grid-template-columns: 122px 1fr auto; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600 }
+    #s-placard .pl-row .bar span { background: linear-gradient(90deg, var(--blue), var(--pink)) }
+    #s-placard .pl-row small { font-size: 11px; color: var(--muted); white-space: nowrap }
+    #s-placard .pl-learn { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px }
+    #s-placard .pl-learn li { background: var(--card); border-radius: 12px; padding: 9px 11px; font-size: 12.5px; line-height: 1.4 }
+    #s-placard .pl-learn li.nw { box-shadow: inset 3px 0 0 var(--green) }
+    #s-placard .pl-learn li.nw b { color: var(--green) }
+    #s-placard .pl-ems { display: flex; flex-wrap: wrap; gap: 5px }
+    #s-placard .pl-ems span { width: 36px; height: 36px; display: grid; place-items: center; background: var(--card); border-radius: 10px; font-size: 20px }
+    #s-placard .pl-pen { display: flex; gap: 10px; align-items: center; background: rgba(255,181,71,.08); border: 1px solid rgba(255,181,71,.28); border-radius: 18px; padding: 12px 12px 12px 6px; margin-top: 18px }
+    #s-placard .pl-pen > div:last-child { flex: 1; min-width: 0 }
+    #s-placard .pl-pen b { font-size: 14px }
+    #s-placard .pl-pbar { display: flex; gap: 2px; height: 7px; border-radius: 9px; overflow: hidden; margin: 7px 0 6px }
+    #s-placard .pl-pbar span:nth-child(1) { background: var(--amber) }
+    #s-placard .pl-pbar span:nth-child(2) { background: var(--green) }
+    #s-placard .pl-pbar span:nth-child(3) { background: var(--violet) }
+    #s-placard .pl-pen small { display: block; font-size: 12px; color: #C9CCD8; line-height: 1.4 }
+
+    @keyframes placard-rise { 0% { opacity: 0; transform: translateY(10px) scale(.8) } 14% { opacity: 1; transform: none } 75% { opacity: 1 } 100% { opacity: 0; transform: translateY(-16px) } }
+    @keyframes placard-say { from { transform: scale(.94); opacity: .4 } }
+    @keyframes placard-bump { 40% { transform: scale(1.12) } }
+    @keyframes placard-crave { 0%, 100% { transform: rotate(0) } 20% { transform: rotate(-10deg) } 40% { transform: rotate(8deg) } 60% { transform: rotate(0) } }
+    @keyframes placard-shake { 20%, 60% { transform: translateX(-4px) } 40%, 80% { transform: translateX(4px) } }
+    @keyframes placard-flash { 0%, 100% { background-color: var(--card) } 30% { background-color: rgba(245,138,217,.3) } }
+    @keyframes placard-mix { 25% { transform: rotate(-7deg) translateY(-2px) } 75% { transform: rotate(7deg) translateY(2px) } }
+    @keyframes placard-in { from { transform: scale(.85) translateY(10px); opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) { #s-placard .pl-envie .ic, #s-placard .pl-slots.mix .pl-slot { animation: none } }
+  </style>
+
+  <script>(() => {
+    const scr = $('placard-scr'), body = $('placard-body'), zone = $('placard-zone'), grid = $('placard-grid');
+    const fmt = (n) => n.toLocaleString('fr-FR').replace(/ /g, ' '), pick = (a) => a[Math.floor(Math.random() * a.length)];
+    const TAG = { a: '❤️', b: '🙂', d: '😖', u: '❓' };
+    const VERDICT = { a: 'Il adore', b: 'Il aime bien', d: 'Il déteste' };
+    const TOTAL = 186;
+
+    /* ---------- Le placard : 7 rayons, 186 plats en tout. [emoji, nom, goût, stock, prix, réplique, effet]
+       goût : a adore, b aime, d déteste ; « x » devant = jamais goûté (le vrai goût est caché). ---------- */
+    const CATS = [
+      { id: 'fruits', nom: 'Fruits', em: '🍓', total: 28, desc: 'Frais, juteux, parfois poilus.', say: 'Les fruits ! Plein de vitamines, paraît-il.',
+        locks: [['Niveau 18', 'Celui-là arrive au niveau 18. Je salive déjà.'], ['Série de 15 jours', 'Tiens une série de 15 jours et il est à nous. On en est à 12 !']],
+        items: [
+          ['🍓', 'Fraise', 'a', 6, 15, 'La fraise ! Mon grand amour.'],
+          ['🍌', 'Banane', 'b', 3, 10],
+          ['🍎', 'Pomme', 'b', 4, 10],
+          ['🍐', 'Poire', 'b', 2, 12],
+          ['🍊', 'Orange', 'b', 3, 12],
+          ['🍋', 'Citron', 'd', 1, 12, 'Ça pique les yeux ! Pourquoi tu me fais ça ?', { p: 'ecraser' }],
+          ['🍇', 'Raisin', 'a', 2, 15],
+          ['🍉', 'Pastèque', 'a', 1, 20, "De l'eau qui a du goût. Génial."],
+          ['🍑', 'Pêche', 'b', 2, 15],
+          ['🍒', 'Cerises', 'a', 0, 25, "Deux pour le prix d'une !"],
+          ['🍍', 'Ananas', 'b', 1, 20],
+          ['🥝', 'Kiwi', 'd', 2, 15, "C'est poilu. On ne mange pas un truc poilu."],
+          ['🫐', 'Myrtilles', 'b', 5, 15],
+          ['🥭', 'Mangue', 'a', 1, 25],
+          ['🍈', 'Melon', 'xa', 1, 20, 'Une pastèque déguisée ? Je valide !'],
+          ['🥥', 'Noix de coco', 'xb', 0, 30, "Dix minutes pour l'ouvrir. Ça valait le coup."],
+          ['🍅', 'Tomate', 'xd', 2, 10, "C'est un fruit, ça ? Je me sens trahi."],
+          ['🍏', 'Pomme verte', 'xb', 2, 10, 'Une pomme qui fait la grimace. Pas mal.'],
+        ] },
+      { id: 'sucre', nom: 'Sucré', em: '🍬', total: 34, desc: 'Son rayon préféré. Évidemment.', say: 'Mon rayon préféré. Tu le savais, hein ?',
+        locks: [['Cuisine', "Celui-là, il faut l'inventer en cuisine."], ['Niveau 21', "Niveau 21. C'est loin… mais ça sent bon."]],
+        items: [
+          ['🍫', 'Chocolat', 'a', 3, 20, "Le chocolat, c'est la vie."],
+          ['🧁', 'Cupcake', 'a', 2, 25],
+          ['🍩', 'Donut', 'a', 1, 20],
+          ['🍪', 'Cookie', 'a', 4, 15, 'Croustillant dehors, fondant dedans. Comme moi.'],
+          ['🍦', 'Glace vanille', 'b', 1, 20, 'Froid, mais bon.', { p: 'secouer' }],
+          ['🍮', 'Flan', 'b', 1, 20, 'Il tremble comme moi !'],
+          ['🍭', 'Sucette', 'b', 3, 10],
+          ['🍬', 'Bonbon', 'a', 8, 5, 'Un bonbon ! Juste un. Bon, deux.'],
+          ['🥞', 'Crêpes', 'a', 2, 20, "Des crêpes ! C'est la fête ?"],
+          ['🧇', 'Gaufre', 'a', 1, 20],
+          ['🍯', 'Miel', 'b', 2, 15, 'Ça colle partout. Pratique.'],
+          ['🥧', 'Tarte aux pommes', 'b', 1, 30],
+          ['🍨', 'Coupe glacée', 'a', 0, 35],
+          ['🍡', 'Dango', 'xa', 0, 45, 'Trois boules sur un bâton. Génie.'],
+          ['🎂', 'Gâteau de fête', 'xa', 0, 120, "C'est mon anniversaire ? Non ? Tant pis."],
+          ['🥐', 'Croissant', 'xb', 2, 15, "Des miettes partout. Désolé pour l'écran."],
+          ['🥮', 'Gâteau de lune', 'xb', 0, 60, "Il vient de la Lune ? Elle s'éloigne, tu sais."],
+          ['🍿', 'Pop-corn sucré', 'xa', 1, 15, 'Ça fait pop dans ma bouche !', { p: 'boing' }],
+        ] },
+      { id: 'sale', nom: 'Salé', em: '🥨', total: 30, desc: 'Pour les petits creux.', say: 'Un petit creux ? Moi, toujours.',
+        locks: [['Niveau 16', 'Plus que deux niveaux. Je compte les jours.'], ['Coffre du dimanche', 'Il sort du coffre du dimanche. Patience !']],
+        items: [
+          ['🍕', 'Pizza', 'a', 2, 30, 'Une pizza ! Je prends tout le triangle.'],
+          ['🍟', 'Frites', 'a', 3, 20, "Une frite, ce n'est jamais assez."],
+          ['🧀', 'Fromage', 'b', 2, 20, 'Ça sent les pieds. Des pieds délicieux.'],
+          ['🥨', 'Bretzel', 'b', 1, 15],
+          ['🥖', 'Baguette', 'b', 2, 10, "Crac ! Le bruit, c'est le meilleur."],
+          ['🥪', 'Sandwich', 'b', 1, 20],
+          ['🍳', 'Œuf au plat', 'b', 2, 15],
+          ['🥦', 'Brocoli', 'd', 4, 10, "Du brocoli ?! Je croyais qu'on était amis."],
+          ['🌭', 'Hot-dog', 'b', 1, 25],
+          ['🍄', 'Champignon', 'd', 1, 15, 'Ça pousse dans le noir. Très peu pour moi.'],
+          ['🥗', 'Salade', 'xd', 1, 15, "C'est de l'herbe. Je ne suis pas une vache."],
+          ['🫒', 'Olives', 'xb', 0, 20, 'Petites, rondes, salées. Je respecte.'],
+          ['🥔', 'Patate', 'xb', 3, 10, 'Toute simple. Comme moi.'],
+          ['🥜', 'Cacahuètes', 'xa', 0, 15, 'Crunch, crunch, crunch !'],
+          ['🌽', 'Maïs', 'xa', 0, 15, 'Des petits grains dorés. Un trésor !'],
+          ['🥒', 'Cornichon', 'xd', 1, 10, 'Ça croque, puis ça trahit.'],
+        ] },
+      { id: 'monde', nom: 'Plats du monde', em: '🌍', total: 36, desc: 'Le tour du monde, une assiette à la fois.', say: 'On part en voyage ? Je fais ma valise.',
+        locks: [['Niveau 20', 'Niveau 20, et on part en voyage culinaire.'], ['Voyage du mois', 'Il arrive avec le voyage du mois. Prépare ta valise !']],
+        items: [
+          ['🍣', 'Sushi', 'a', 2, 40, 'Le riz fait un câlin au poisson. Trop mignon.'],
+          ['🍜', 'Ramen', 'a', 1, 35, 'Slurp ! Pardon. Re-slurp.'],
+          ['🌮', 'Tacos', 'b', 1, 30],
+          ['🍝', 'Spaghetti', 'a', 2, 30, "On dirait mes cheveux. Si j'en avais."],
+          ['🥟', 'Raviolis chinois', 'b', 1, 30],
+          ['🍔', 'Burger', 'a', 1, 35, 'Il est plus grand que moi. Défi accepté.'],
+          ['🍙', 'Onigiri', 'a', 3, 20, 'Une boulette de riz, mon péché mignon.'],
+          ['🍛', 'Curry', 'xb', 0, 35, 'Ça chauffe doucement. Comme un plaid.'],
+          ['🥘', 'Paella', 'xb', 0, 70, 'Une crevette me regarde. Je la regarde aussi.'],
+          ['🍲', 'Pot-au-feu', 'xd', 1, 50, 'Il y a des légumes cachés. Je les ai vus.'],
+          ['🧆', 'Falafels', 'xb', 0, 40, 'Des boulettes croustillantes. Je valide.'],
+          ['🌯', 'Burrito', 'xa', 0, 45, 'Un repas entier, roulé dans une couette !'],
+          ['🍱', 'Bento', 'xa', 0, 80, "Plein de petites cases. Un calendrier de l'Avent !"],
+          ['🫕', 'Fondue', 'xa', 0, 90, 'Du fromage chaud où on trempe des trucs. Génie.'],
+          ['🍤', 'Tempura', 'xb', 0, 40, "Croustillant comme une feuille d'automne."],
+        ] },
+      { id: 'boissons', nom: 'Boissons', em: '🧃', total: 22, desc: 'Il faut bien faire passer tout ça.', say: 'Glou glou. Enfin, quand tu veux.',
+        locks: [['Niveau 19', "Niveau 19. J'ai déjà soif."], ['Cuisine', 'Ça se prépare en cuisine. À toi de trouver.']],
+        items: [
+          ['🥛', 'Lait', 'b', 2, 10, 'Une moustache blanche. Enfin, presque.'],
+          ['🧃', 'Jus de pomme', 'a', 3, 10, 'Une pomme, mais à boire !'],
+          ['🍵', 'Thé vert', 'd', 1, 15, "Ça a le goût d'une feuille mouillée."],
+          ['🥤', 'Soda', 'a', 1, 15, 'Ça pétille dans tout mon corps !', { p: 'secouer' }],
+          ['💧', 'Eau fraîche', 'b', 9, 5, 'Simple, efficace. Glou glou.'],
+          ['🧋', 'Thé aux perles', 'a', 1, 30, 'Des billes dans une boisson. Merci, le génie.'],
+          ['☕', 'Chocolat chaud', 'xa', 1, 20, "Ça réchauffe jusqu'au bout du contour.", { s: 'cafe' }],
+          ['🍹', 'Citronnade', 'xb', 0, 20, 'Acide mais douce. Équilibrée, comme moi.'],
+          ['🫖', 'Tisane', 'xb', 1, 15, 'Je me sens tout calme… tout mou…', { s: 'cafe' }],
+          ['🧉', 'Maté', 'xd', 0, 35, 'Goût jardin. Je ne mange pas les jardins.'],
+          ['🧊', 'Glaçon', 'xb', 0, 5, "C'est de l'eau, mais en dur.", { p: 'secouer' }],
+          ['🍼', 'Biberon', 'xb', 1, 10, "Ça me rappelle quand j'étais bébé…", { s: 'dodo' }],
+        ] },
+      { id: 'bizarre', nom: 'Bizarre', em: '🌀', total: 20, desc: 'Il goûte tout. Vraiment tout.', say: "Ici, c'est n'importe quoi. J'adore.",
+        locks: [['Goûter 10 bizarreries', 'Fais-moi goûter dix trucs bizarres, et il est à nous.'], ['Niveau 22', "Niveau 22. Même moi, j'ai un peu peur."]],
+        items: [
+          ['🧦', 'Chaussette', 'b', 1, 5, 'Goût fromage. Pas mal, en vrai.'],
+          ['🪨', 'Caillou', 'd', 2, 5, "Aïe, ma dent ! Ah non, je n'ai pas de dents.", { p: 'ecraser' }],
+          ['🌶️', 'Piment', 'a', 1, 15, 'Ça pique ! Ça pique ! Encore !', { p: 'secouer' }],
+          ['🐌', 'Escargot', 'xb', 0, 30, 'Ça glisse tout seul. Comme moi !'],
+          ['🦗', 'Criquet grillé', 'xa', 0, 25, 'Croustillant ! Je ne poserai pas de questions.'],
+          ['🧽', 'Éponge', 'xb', 0, 10, "C'est spongieux. Logique."],
+          ['🌵', 'Cactus', 'xd', 0, 20, 'Ça pique, et pas dans le bon sens.'],
+          ['🧼', 'Savon', 'xd', 1, 10, "Je fais des bulles de l'intérieur."],
+          ['🫧', 'Bulles', 'xa', 3, 5, 'Ça chatouille le ventre !', { p: 'boing' }],
+          ['🐙', 'Poulpe grillé', 'xd', 0, 40, 'Il a trois cœurs ! Je ne peux pas.'],
+          ['🧄', 'Ail cru', 'xd', 1, 10, 'Mon haleine va faire fuir tout le monde.'],
+          ['🥫', 'Conserve mystère', 'xa', 1, 15, "Surprise ! C'était des raviolis."],
+          ['🧂', 'Sel pur', 'xd', 0, 5, 'Mon contour vient de se dessécher.'],
+        ] },
+      { id: 'rares', nom: 'Rares', em: '💎', total: 16, desc: 'Introuvables, ou presque. Et très chers.', say: 'Touche avec les yeux. Ça coûte une fortune.',
+        locks: [['Niveau 25', "Au niveau 25, j'évolue. Ça se fête avec ça."], ["Événement d'hiver", "Il arrive avec l'hiver. Donc bientôt !"]],
+        items: [
+          ['🌈', 'Gelée arc-en-ciel', 'a', 0, 250, 'Sept couleurs, sept fois meilleur.', { s: 'soleil' }],
+          ['🌟', 'Étoile filante', 'xa', 0, 500, 'Je fais un vœu : en avoir une autre.', { s: 'soleil' }],
+          ['🪐', 'Beignet de Saturne', 'xa', 0, 400, 'Les anneaux sont croustillants !'],
+          ['🌙', 'Croissant de lune', 'xb', 0, 300, 'Ça a le goût de la nuit.'],
+          ['☄️', 'Comète glacée', 'xa', 0, 450, 'Ça file dans la gorge à toute vitesse !'],
+          ['💎', 'Sucre de cristal', 'xb', 0, 350, 'Ça brille dans mon ventre. Regarde !'],
+          ['🐉', 'Piment du dragon', 'xa', 0, 380, 'Je crache du feu ! Enfin, presque.', { p: 'secouer' }],
+          ['🌸', 'Mochi sakura', 'xa', 0, 250, 'Doux comme un pétale.'],
+          ['🍀', 'Trèfle à quatre feuilles', 'xb', 0, 200, 'Je vais avoir de la chance toute la journée.'],
+          ['🥚', 'Œuf doré', 'xa', 0, 600, "Je me sens riche de l'intérieur.", { s: 'soleil' }],
+          ['❄️', 'Flocon sucré', 'xb', 0, 220, "Il a fondu sur ma langue. J'ai une langue ?"],
+          ['🌋', 'Volcan au chocolat', 'xa', 0, 280, "Ça coule de partout. C'est magnifique."],
+          ['👑', 'Galette des rois', 'xa', 0, 320, "J'ai eu la fève ! Je suis le roi !", { s: 'soleil' }],
+        ] },
+    ];
+    let K = 0;
+    const make = ([e, n, t, q, p, l, fx], cat) => { const u = t[0] === 'x'; return { k: ++K, e, n, t: u ? 'u' : t, h: u ? t[1] : t, q, p, l, fx, cat, fav: n === 'Fraise' } };
+    CATS.forEach(c => { c.items = c.items.map(r => make(r, c.id)) });
+    const catOf = (id) => CATS.find(c => c.id === id);
+    const allItems = () => CATS.flatMap(c => c.items);
+    const byK = (k) => allItems().find(i => i.k === k);
+    const byName = (n) => allItems().find(i => i.n === n);
+
+    /* ---------- Ses envies ---------- */
+    const ENVIES = [
+      { cat: 'sucre', t: 'Il a envie de sucré', x: 'Un plat sucré', c: 'Sucré', e: '🍬', s: "J'ai envie de sucré. Genre, très envie." },
+      { cat: 'sale', t: 'Il a envie de salé', x: 'Un plat salé', c: 'Salé', e: '🥨', s: 'Là, tout de suite, un truc salé. Merci.' },
+      { cat: 'fruits', t: 'Il a envie de fruits', x: 'Un fruit', c: 'Fruits', e: '🍑', s: 'Un fruit bien juteux, je ne dis pas non.' },
+      { cat: 'boissons', t: 'Il a soif', x: 'Une boisson', c: 'À boire', e: '🧃', s: "J'ai le contour tout sec. À boire !" },
+      { cat: 'monde', t: 'Il veut voyager', x: 'Un plat du monde', c: 'Voyage', e: '🌍', s: "Emmène-moi en voyage. Par l'assiette." },
+      { cat: 'bizarre', t: 'Il veut un truc bizarre', x: 'Un plat bizarre', c: 'Bizarre', e: '🌀', s: "Donne-moi un truc bizarre. Je suis d'humeur." },
+    ];
+
+    /* ---------- Ses répliques ---------- */
+    const LINES = {
+      a: ['Miam ! Encore, encore !', "C'est le meilleur jour de ma vie.", 'Je fonds. Littéralement.', "Ça, c'est de la cuisine !", 'Je ferme les yeux pour mieux goûter.'],
+      b: ['Pas mal du tout.', 'Ça se mange bien, ça.', 'Merci, chef !', 'Mmh, correct. Je note.', 'Bon. Très bon, même.'],
+      d: ["Beurk. Tu l'as fait exprès ?", 'Non. Juste non.', 'Mon contour vient de virer au rouge.', "J'avale, mais je m'en souviendrai."],
+    };
+    const DISC = { a: "Nouveau coup de cœur ! Pourquoi on n'en avait pas avant ?", b: 'Pas mal ! Je le mets dans ma liste.', d: 'Beurk. Note bien : plus jamais.' };
+    const FULL = ['Je digère… Reviens dans un instant.', 'Plus de place. Même pas un petit coin.', "Mon ventre a dit stop. Je l'écoute."];
+
+    /* ---------- État (mêmes chiffres que les autres écrans) ---------- */
+    const S = { coins: WORLD.pieces, niv: WORLD.niveau, xp: WORLD.xp, ventre: 38, cat: 'fruits', filt: 'all', view: 'prov', envie: 0, envieOk: false,
+                digest: false, eating: false, cooking: false, slots: [], recettes: 6, learned: [], last: null };
+
+    /* ---------- Yumi ---------- */
+    const Y = liveEvo($('placard-yumi'), 'enfant', { size: 84, mood: 'heureux' });
+    const G = `url(#${Y.querySelector('linearGradient').id})`;
+    const PUFFS = '<circle cx="40" cy="-3" r="7.5"/><circle cx="60" cy="-3" r="7.5"/><circle cx="50" cy="-8" r="9.5"/>';
+    Y.querySelector('.tops').insertAdjacentHTML('beforeend', `<g class="pl-toque"><g fill="#F4F5F8" stroke="${G}" stroke-width="2.6">${PUFFS}</g><g fill="#F4F5F8">${PUFFS}</g><path d="M36 1h28v9.5c-8 1.8-20 1.8-28 0Z" fill="#F4F5F8" stroke="${G}" stroke-width="1.4" stroke-linejoin="round"/><path d="M44 3.5v5M50 3.5v5.5M56 3.5v5" stroke="#C3C8D8" stroke-width="1.2" stroke-linecap="round"/></g>`);
+
+    const T = [], later = (fn, ms) => T.push(setTimeout(fn, ms)), clearLater = () => { T.forEach(clearTimeout); T.length = 0 };
+    function rest() { if (S.digest) Y._blob.setScene('epuise'); else { Y._blob.setScene(null); setMood(Y, 'neutre', 'calm') } }
+    function react(mood, rim, pose, o = {}) {
+      clearLater(); Y._blob.setScene(null);
+      if (o.scene) Y._blob.setScene(o.scene); else setMood(Y, mood, rim);
+      if (pose) playPose(Y, pose);
+      if (o.cloud) later(() => Y._blob.setScene('nuage'), 1150);
+      later(rest, o.scene || o.cloud ? 4300 : 2600);
+    }
+    const sayEl = $('placard-say');
+    function say(t) { sayEl.textContent = t.replace(/ ([!?:;])/g, '\u00a0$1'); sayEl.classList.remove('new'); void sayEl.offsetWidth; sayEl.classList.add('new') }
+    function pop(t) {
+      const host = $('placard-yumi'); host.querySelectorAll('.pl-pop').forEach(p => p.remove());
+      const p = document.createElement('span'); p.className = 'pl-pop'; p.textContent = t; host.append(p); setTimeout(() => p.remove(), 1750);
+    }
+    const shake = (el) => { if (!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake') };
+    const bumpCoins = () => { const c = $('placard-coins'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump') };
+
+    /* ---------- Peinture ---------- */
+    function counts() {
+      const n = { got: 0, a: 0, b: 0, d: 0 };
+      allItems().forEach(i => { if (i.t !== 'u') { n.got++; n[i.t]++ } });
+      return n;
+    }
+    function paintTop() {
+      const c = counts();
+      $('placard-got').textContent = `${c.got} / ${TOTAL} plats goûtés`;
+      $('placard-gotbar').style.width = (c.got / TOTAL * 100) + '%';
+      $('placard-coins').textContent = `🪙 ${fmt(S.coins)}`;
+      $('placard-sa').textContent = c.a; $('placard-sb').textContent = c.b; $('placard-sd').textContent = c.d; $('placard-su').textContent = TOTAL - c.got;
+      $('placard-ribbon').textContent = allItems().filter(i => i.t === 'a').map(i => i.e).join('');
+      $('placard-last').innerHTML = S.last ? `Dernière découverte : <b>${S.last.e} ${S.last.n}</b>, ${VERDICT[S.last.t].toLowerCase()}.` : "Dernière découverte : pas encore aujourd'hui.";
+    }
+    function paintMeters() {
+      $('placard-ventre').style.width = S.ventre + '%'; $('placard-ventre-n').textContent = Math.round(S.ventre) + ' %';
+      $('placard-niv').textContent = 'Niv. ' + S.niv; $('placard-xp-n').textContent = `${S.xp} / ${WORLD.xpMax}`;
+      $('placard-xp').style.width = (S.xp / WORLD.xpMax * 100) + '%';
+    }
+    function paintEnvie() {
+      const v = ENVIES[S.envie], b = $('placard-envie');
+      b.classList.toggle('ok', S.envieOk);
+      b.innerHTML = S.envieOk
+        ? '<span class="ic">✅</span><span class="tx"><b>Envie comblée !</b><small>Il réfléchit déjà à la suivante…</small></span>'
+        : `<span class="ic">${v.e}</span><span class="tx"><b>${v.t}</b><small>${v.x} = XP ×2</small></span><span class="go">Voir</span>`;
+    }
+    function paintChips() {
+      const want = !S.envieOk && ENVIES[S.envie].cat;
+      $('placard-chips').innerHTML = CATS.map(c => {
+        const got = c.items.filter(i => i.t !== 'u').length;
+        return `<button class="pl-chip${c.id === S.cat ? ' on' : ''}${c.id === want ? ' want' : ''}" data-c="${c.id}"><span>${c.em}</span>${c.nom}<small>${got}/${c.total}</small></button>`;
+      }).join('');
+    }
+    function paintCatHead() {
+      const c = catOf(S.cat), got = c.items.filter(i => i.t !== 'u').length;
+      $('placard-catname').textContent = c.nom; $('placard-catdesc').textContent = c.desc;
+      $('placard-catcount').textContent = `${got} / ${c.total} goûtés`;
+    }
+    function paintFilt() {
+      const c = catOf(S.cat), n = { all: c.items.length, a: 0, b: 0, d: 0, u: 0 };
+      c.items.forEach(i => n[i.t]++);
+      const lab = { all: 'tous', a: 'adorés', b: 'aimés', d: 'détestés', u: 'jamais goûtés' };
+      $('placard-filt').innerHTML = [['all', 'Tout'], ['a', '❤️'], ['b', '🙂'], ['d', '😖'], ['u', '❓']]
+        .map(([f, l]) => `<button class="${S.filt === f ? 'on' : ''}" data-f="${f}" aria-label="Plats ${lab[f]} : ${n[f]}">${l}<small>${n[f]}</small></button>`).join('');
+    }
+    const shows = (i) => S.filt === 'all' || i.t === S.filt;
+    function cardHTML(it) {
+      const cls = ['pl-it'];
+      if (it.t === 'u') cls.push('unk'); if (it.cat === 'rares') cls.push('rare'); if (it.fav) cls.push('fav'); if (it.nw) cls.push('nw');
+      const meta = it.q > 0 ? `<span class="q">×${it.q}</span>` : `<span class="pr">🪙 ${it.p}</span>`;
+      const what = it.t === 'u' ? 'jamais goûté' : VERDICT[it.t].toLowerCase();
+      return `<button class="${cls.join(' ')}" data-k="${it.k}" aria-label="${it.n}, ${what}, ${it.q > 0 ? it.q + ' en stock' : it.p + ' pièces'}"><span class="e">${it.e}</span><span class="n">${it.n}</span><span class="m"><span class="tg">${TAG[it.t]}</span>${meta}</span></button>`;
+    }
+    function paintGrid() {
+      const c = catOf(S.cat), list = c.items.filter(shows);
+      let h = list.map(cardHTML).join('');
+      if (!list.length) h = '<p class="pl-empty">Rien ici… pour l\'instant.</p>';
+      if (S.filt === 'all') {
+        const hidden = c.total - c.items.length, nl = Math.min(c.locks.length, hidden);
+        c.locks.slice(0, nl).forEach(([src], i) => { h += `<button class="pl-it lock" data-l="${i}"><span class="e">🔒</span><span class="n">???</span><span class="m src">${src}</span></button>` });
+        const rest = hidden - nl;
+        if (rest > 0) h += `<button class="pl-it lock" data-l="more"><span class="e big">+${rest}</span><span class="n">${rest > 1 ? 'plats cachés' : 'plat caché'}</span></button>`;
+      }
+      grid.innerHTML = h;
+    }
+    function repaint(it) {
+      if (S.cat !== it.cat) return paintChips();
+      const el = grid.querySelector(`[data-k="${it.k}"]`);
+      if (el && shows(it)) el.outerHTML = cardHTML(it); else paintGrid();
+    }
+    function paintProv() { paintChips(); paintCatHead(); paintFilt(); paintGrid() }
+
+    /* ---------- Donner à manger ---------- */
+    function fly(emoji, from, done) {
+      const s = scr.getBoundingClientRect(), a = from.getBoundingClientRect(), b = Y.getBoundingClientRect();
+      const f = document.createElement('span'); f.className = 'pl-fly'; f.textContent = emoji; scr.append(f);
+      const x0 = a.left - s.left + a.width / 2 - 14, y0 = a.top - s.top + Math.min(a.height / 2, 30) - 14;
+      const x1 = b.left - s.left + b.width / 2 - 14, y1 = b.top - s.top + b.height * .6 - 14;
+      const an = f.animate([
+        { transform: `translate(${x0}px,${y0}px) scale(1)` },
+        { transform: `translate(${(x0 + x1) / 2}px,${Math.min(y0, y1) - 46}px) scale(1.2)`, offset: .55 },
+        { transform: `translate(${x1}px,${y1}px) scale(.3)`, opacity: .6 },
+      ], { duration: 560, easing: 'cubic-bezier(.45,0,.55,1)' });
+      an.onfinish = () => { f.remove(); done() };
+    }
+    function tap(it, el) {
+      if (!it) return;
+      if (S.eating) { say('Une bouchée à la fois, chef !'); shake(el); return }
+      if (it.q <= 0) return buy(it, el);
+      if (S.digest && !it.fav) { say(pick(FULL)); shake(el); playPose(Y, 'creux'); return }
+      feed(it, el);
+    }
+    function buy(it, el) {
+      if (S.coins < it.p) { say("On est un peu fauchés, là. Il faut gagner des pièces."); react('inquiet', 'warn', 'creux'); shake(el); return }
+      S.coins -= it.p; it.q = 1; paintTop(); bumpCoins(); repaint(it); pop(`−${it.p} 🪙`);
+      say(it.t === 'u' ? pick(['Ooh, un truc nouveau ! Donne, donne.', 'Jamais goûté ça. Je suis curieux…']) : pick(['Tu me gâtes !', 'Hop, dans le placard.', 'Bon achat. Très bon achat.']));
+      react('curieux', 'calm', 'pop');
+    }
+    function feed(it, el) {
+      S.eating = true; it.q--;
+      fly(it.e, el, () => {
+        playPose(Y, 'boing');
+        if (it.t !== 'u') { setTimeout(() => { eat(it, false); S.eating = false }, 240); return }
+        clearLater(); Y._blob.setScene(null); setMood(Y, 'reflechi', 'think');
+        say(pick(['Hmm… jamais goûté. Attends…', 'Je goûte… Je goûte…', 'Alors, alors… Verdict dans un instant.']));
+        setTimeout(() => { it.t = it.h; it.nw = false; S.eating = false; discover(it); eat(it, true) }, 1100);
+      });
+      repaint(it);
+    }
+    function eat(it, isNew) {
+      const t = it.t, fx = it.fx || {}, v = ENVIES[S.envie], want = !S.envieOk && v.cat === it.cat && t !== 'd';
+      const xp = (t === 'a' ? 15 : t === 'b' ? 5 : 0) * (want ? 2 : 1);
+      const pose = fx.p || (fx.s ? null : { a: 'celebrer', b: 'saut', d: 'secouer' }[t]);
+      if (t === 'a') react('heureux', 'joy', pose, { scene: fx.s });
+      else if (t === 'b') react('heureux', 'calm', pose, { scene: fx.s });
+      else react('agace', 'error', pose, { scene: fx.s, cloud: !fx.s });
+      let line = isNew ? (it.l || DISC[t]) : (it.l && Math.random() < .6 ? it.l : pick(LINES[t]));
+      if (S.digest && it.fav) line = 'Pour une fraise, il y a toujours de la place.';
+      say(line);
+      pop(xp ? `+${xp} XP${want ? ' ×2' : ''}` : 'Beurk !');
+      S.ventre = Math.min(100, S.ventre + { a: 14, b: 10, d: 4 }[t]);
+      addXP(xp);
+      if (want) { S.envieOk = true; paintEnvie(); paintChips(); clearTimeout(envT); envT = setTimeout(nextEnvie, 9000) }
+      if (S.ventre >= 100 && !S.digest) setTimeout(startDigest, 2100);
+    }
+    function addXP(n) {
+      S.xp += n;
+      if (S.xp >= WORLD.xpMax) {
+        S.xp -= WORLD.xpMax; S.niv++;
+        setTimeout(() => { pop(`Niveau ${S.niv} !`); say(`Niveau ${S.niv} ! Je grandis, je le sens.`); react('heureux', 'joy', 'celebrer') }, 1800);
+      }
+      paintMeters();
+    }
+    let digT, envT, discT;
+    function startDigest() {
+      if (S.digest) return;
+      S.digest = true; clearLater(); Y._blob.setScene('epuise'); say('Je suis plein comme un œuf. Pause digestion…');
+      digT = setTimeout(() => {
+        S.digest = false; S.ventre = 72; paintMeters(); clearLater(); Y._blob.setScene(null); setMood(Y, 'heureux', 'calm'); playPose(Y, 'etirer');
+        say('Ça va mieux. Il reste une place pour le dessert.'); later(rest, 2200);
+      }, 6000);
+    }
+    function nextEnvie() {
+      let n; do { n = Math.floor(Math.random() * ENVIES.length) } while (n === S.envie);
+      S.envie = n; S.envieOk = false; paintEnvie(); paintChips();
+      say('Oh ! ' + ENVIES[n].s); react('curieux', 'calm', 'salut');
+    }
+
+    /* ---------- Découverte ---------- */
+    function discover(it) {
+      S.last = it; S.learned.unshift(`<b>Nouveau</b> · ${it.e} ${it.n} : ${VERDICT[it.t].toLowerCase()}.`);
+      paintTop(); paintChips(); paintCatHead(); paintFilt(); repaint(it);
+      const d = $('placard-disc'), c = counts();
+      d.innerHTML = `<div class="pl-dk">✨ Découverte ! ✨</div><div class="pl-de">${it.e}</div><b>${it.n}</b><div class="pl-dv ${it.t}">${TAG[it.t]} ${VERDICT[it.t]} !</div><small>Noté dans ses goûts · ${c.got} / ${TOTAL} plats goûtés</small><button>Noté !</button>`;
+      d.style.top = (zone.getBoundingClientRect().bottom - scr.getBoundingClientRect().top + 12) + 'px';
+      d.hidden = false; d.classList.remove('in'); void d.offsetWidth; d.classList.add('in');
+      clearTimeout(discT); discT = setTimeout(closeDisc, 3600);
+    }
+    function closeDisc() { $('placard-disc').hidden = true; clearTimeout(discT) }
+    $('placard-disc').onclick = closeDisc;
+
+    /* ---------- Navigation ---------- */
+    function scrollToEl(el) {
+      const top = body.scrollTop + el.getBoundingClientRect().top - body.getBoundingClientRect().top - zone.offsetHeight - 12;
+      body.scrollTo({ top, behavior: 'smooth' });
+    }
+    function chipIntoView() {
+      const box = $('placard-chips'), on = box.querySelector('.on');
+      if (on) box.scrollTo({ left: on.offsetLeft - box.offsetLeft - 16, behavior: 'smooth' });
+    }
+    function setView(v, quiet) {
+      if (S.view === v) return;
+      S.view = v;
+      document.querySelectorAll('#s-placard .pl-seg button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-selected', b.dataset.v === v) });
+      $('placard-prov').hidden = v !== 'prov'; $('placard-cuis').hidden = v !== 'cuis';
+      Y.classList.toggle('pl-chef', v === 'cuis');
+      if (quiet) return;
+      if (v === 'cuis') { say(pick(['Toque mise. On cuisine quoi, chef ?', 'À nous deux, les fourneaux !'])); react('heureux', 'warn', 'saut') }
+      else { say('Retour au placard. Il reste plein de trucs à goûter…'); react('curieux', 'calm', 'pop') }
+    }
+    function showCat(id, el) {
+      setView('prov', true); S.cat = id; S.filt = 'all'; paintProv(); chipIntoView();
+      requestAnimationFrame(() => scrollToEl(el ? grid.querySelector(el) || $('placard-chips') : $('placard-chips')));
+    }
+    document.querySelectorAll('#s-placard .pl-seg button').forEach(b => b.onclick = () => setView(b.dataset.v));
+
+    $('placard-envie').onclick = () => {
+      if (S.envieOk) { say("Laisse-moi digérer l'idée. J'aurai une nouvelle envie bientôt."); react('clin', 'calm', 'pop'); return }
+      const v = ENVIES[S.envie]; showCat(v.cat); say(v.s); react('curieux', 'joy', 'pop');
+    };
+    $('placard-chips').onclick = (e) => {
+      const b = e.target.closest('[data-c]'); if (!b) return;
+      S.cat = b.dataset.c; S.filt = 'all'; paintProv(); chipIntoView();
+      const v = ENVIES[S.envie];
+      if (!S.envieOk && v.cat === S.cat) { say('Oui ! Ça ! ' + v.s.split('.')[0] + ' !'); react('heureux', 'joy', 'saut') }
+      else { say(catOf(S.cat).say); react('curieux', 'calm', 'pop') }
+    };
+    $('placard-chips').addEventListener('wheel', (e) => {
+      const box = e.currentTarget, max = box.scrollWidth - box.clientWidth;
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      if ((e.deltaY > 0 && box.scrollLeft < max - 1) || (e.deltaY < 0 && box.scrollLeft > 0)) { box.scrollLeft += e.deltaY; e.preventDefault() }
+    }, { passive: false });
+    $('placard-filt').onclick = (e) => {
+      const b = e.target.closest('[data-f]'); if (!b) return;
+      S.filt = b.dataset.f; paintFilt(); paintGrid();
+      const R = { a: ["Mes chouchous ! Tu m'en donnes un ?", 'heureux', 'joy'], b: ["Ceux-là, je les mange sans faire d'histoires.", 'heureux', 'calm'],
+                  d: ['Ah, la liste noire. Je la connais par cœur.', 'agace', 'error'], u: ['Des mystères ! Fais-moi goûter, je suis prêt.', 'curieux', 'think'],
+                  all: ['Tout le rayon, sans tri. J\'aime bien.', 'neutre', 'calm'] }[S.filt];
+      say(R[0]); react(R[1], R[2], 'pop');
+    };
+    grid.onclick = (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.k) return tap(byK(+b.dataset.k), b);
+      const c = catOf(S.cat);
+      if (b.dataset.l === 'more') { const n = c.total - c.items.length - Math.min(c.locks.length, c.total - c.items.length); say(n > 1 ? `Encore ${n} plats cachés ici. Il va falloir tout goûter !` : 'Encore un plat caché ici. Le plus mystérieux !') }
+      else say(c.locks[+b.dataset.l][1]);
+      react('reflechi', 'think', 'creux'); shake(b);
+    };
+    const yh = $('placard-yumi');
+    yh.onclick = (e) => {
+      if (e.target.closest('.pl-pop')) return;
+      if (S.digest) { say('Chut… je digère.'); playPose(Y, 'creux'); return }
+      say(pick(['Hé, ça chatouille !', 'Tu me donnes quoi de bon ?', ENVIES[S.envie].s, 'Je suis tout à toi. Enfin, à ton placard.']));
+      react('surpris', 'joy', 'saut');
+    };
+    yh.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); yh.click() } };
+
+    /* ---------- Cuisine ---------- */
+    const ING = [['fraise', '🍓', 'Fraise'], ['chocolat', '🍫', 'Chocolat'], ['creme', '🫙', 'Crème'], ['farine', '🌾', 'Farine'], ['oeuf', '🥚', 'Œuf'], ['lait', '🥛', 'Lait'],
+                 ['banane', '🍌', 'Banane'], ['pomme', '🍎', 'Pomme'], ['citron', '🍋', 'Citron'], ['miel', '🍯', 'Miel'], ['beurre', '🧈', 'Beurre'], ['riz', '🍚', 'Riz'],
+                 ['poisson', '🐟', 'Poisson'], ['tomate', '🍅', 'Tomate'], ['fromage', '🧀', 'Fromage'], ['brocoli', '🥦', 'Brocoli']];
+    const ingOf = (id) => ING.find(i => i[0] === id);
+    const RECIPES = [
+      { n: 'Crêpes', e: '🥞', ing: ['farine', 'oeuf', 'lait'], cat: 'sucre', known: true },
+      { n: 'Pizza', e: '🍕', ing: ['farine', 'tomate', 'fromage'], cat: 'sale', known: true },
+      { n: 'Sushi', e: '🍣', ing: ['riz', 'poisson'], cat: 'monde', known: true },
+      { n: 'Chocolat chaud', e: '☕', ing: ['chocolat', 'lait'], cat: 'boissons', known: true },
+      { n: 'Tarte aux pommes', e: '🥧', ing: ['pomme', 'farine', 'beurre'], cat: 'sucre', known: true },
+      { n: 'Œuf au plat', e: '🍳', ing: ['oeuf', 'beurre'], cat: 'sale', known: true },
+      { n: 'Fraisier', e: '🍰', ing: ['fraise', 'chocolat', 'creme'], cat: 'sucre', t: 'a', l: 'Un fraisier ! Je pleure de joie. Enfin, presque.', hint: 'Fraise, chocolat, et un truc blanc tout doux.' },
+      { n: 'Gaufre', e: '🧇', ing: ['farine', 'oeuf', 'beurre'], cat: 'sucre', hint: 'Comme des crêpes, mais du beurre à la place du lait.' },
+      { n: 'Riz au lait', e: '🍚', ing: ['riz', 'lait', 'miel'], cat: 'sucre', t: 'b', l: "Du riz en dessert. Qui l'eût cru ?", hint: 'Du riz, mais en dessert. Pense aux abeilles.' },
+      { n: 'Galette au fromage', e: '🫓', ing: ['farine', 'fromage', 'beurre'], cat: 'sale', t: 'a', l: 'Ça file ! Le fromage file !', hint: 'Farine, fromage, et ce qui fond dans la poêle.' },
+      { n: 'Brochette banane-choco', e: '🍢', ing: ['banane', 'chocolat'], cat: 'sucre', t: 'a', l: 'Une banane en smoking. La classe.', hint: 'Un fruit jaune qui plonge dans le chocolat.' },
+      { n: 'Citronnade', e: '🍹', ing: ['citron', 'miel'], cat: 'boissons', hint: 'Un fruit acide, adouci par les abeilles.' },
+      { n: 'Salade de fruits', e: '🥣', ing: ['pomme', 'banane', 'fraise'], cat: 'fruits', t: 'a', l: 'Tous mes copains fruits dans un bol !', hint: "Trois fruits du placard, rien d'autre." },
+      { n: 'Tempura', e: '🍤', ing: ['poisson', 'farine', 'oeuf'], cat: 'monde', hint: 'Du poisson dans une pâte à crêpes… sans le lait.' },
+    ];
+    const FAILS = [
+      { n: 'Galette carbonisée', e: '🔥', l: "C'est croustillant. Très. Beaucoup trop." },
+      { n: 'Purée de regrets', e: '🌫️', l: "Ça a le goût d'un lundi matin." },
+      { n: 'Soupe qui fait des bulles', e: '♨️', l: 'Elle me regarde. La soupe me regarde.' },
+      { n: 'Brique presque comestible', e: '🧱', l: 'Ça croque. Ça croque beaucoup trop.' },
+      { n: 'Mélange interdit', e: '🌀', l: 'Mon contour a changé de couleur tout seul.' },
+      { n: 'Gelée suspecte', e: '🟩', l: 'Elle tremble plus que moi. Respect.' },
+    ];
+    function failFor(set) {
+      if (set.includes('brocoli')) return { n: 'Brocoli déguisé', e: '🥦', l: "Tu as caché du brocoli dedans. Je le sens d'ici." };
+      if (set.includes('citron') && set.includes('lait')) return { n: 'Lait caillé', e: '🥛', l: "C'est un yaourt raté. Ou un fromage débutant." };
+      if (set.includes('poisson') && set.some(i => ['chocolat', 'fraise', 'miel', 'banane', 'creme'].includes(i))) return { n: 'Poisson sucré', e: '🐟', l: "Le poisson n'avait rien demandé." };
+      return pick(FAILS);
+    }
+    const ingLine = (r) => r.ing.map(i => ingOf(i)[2].toLowerCase()).join(' + ');
+
+    function paintSlots() {
+      let h = '';
+      for (let i = 0; i < 3; i++) {
+        const id = S.slots[i], g = id && ingOf(id);
+        h += g ? `<button class="pl-slot full" data-s="${i}" aria-label="Retirer ${g[2]}"><span class="e">${g[1]}</span><small>${g[2]}</small></button>`
+               : `<button class="pl-slot" data-s="${i}" aria-label="Emplacement vide"><span class="plus">+</span></button>`;
+        if (i < 2) h += '<i>+</i>';
+      }
+      $('placard-slots').innerHTML = h;
+      $('placard-cook').classList.toggle('dim', S.slots.length < 2);
+      document.querySelectorAll('#placard-ing button').forEach(b => b.classList.toggle('in', S.slots.includes(b.dataset.i)));
+    }
+    $('placard-ing').innerHTML = ING.map(([id, e, n]) => `<button data-i="${id}"><span class="e">${e}</span><small>${n}</small></button>`).join('');
+    $('placard-ing').onclick = (e) => {
+      const b = e.target.closest('[data-i]'); if (!b || S.cooking) return;
+      const id = b.dataset.i;
+      if (S.slots.includes(id)) { say('Déjà dans la marmite, chef !'); shake($('placard-slots')); return }
+      if (S.slots.length >= 3) { say('Trois ingrédients maximum, chef.'); shake($('placard-slots')); react('inquiet', 'warn', 'creux'); return }
+      S.slots.push(id); paintSlots();
+      const C = { brocoli: ['Hé ! Repose ce brocoli.', 'agace', 'error', 'secouer'], fraise: ['Excellent choix.', 'heureux', 'joy', 'pop'], chocolat: ['Ah, là, on parle.', 'heureux', 'joy', 'pop'],
+                  poisson: ['Il sent la mer, celui-là.', 'curieux', 'calm', 'pop'], citron: ['Attention, ça pique.', 'inquiet', 'warn', 'pop'] }[id];
+      if (C) { say(C[0]); react(C[1], C[2], C[3]) } else { say(pick(['Ooh.', 'Intéressant…', 'Je vois, je vois.', 'Et avec ça ?', 'Hmm, on tente !'])); react('curieux', 'warn', 'pop') }
+    };
+    $('placard-slots').onclick = (e) => {
+      const b = e.target.closest('[data-s]'); if (!b || S.cooking) return;
+      const i = +b.dataset.s;
+      if (S.slots[i]) { const g = ingOf(S.slots[i]); S.slots.splice(i, 1); paintSlots(); say(`${g[2]}, retour au placard.`); react('neutre', 'calm', 'pop') }
+      else { say('Choisis un ingrédient juste en dessous.'); react('curieux', 'calm', 'pop'); scrollToEl($('placard-ing')) }
+    };
+    $('placard-clear').onclick = () => {
+      if (S.cooking) return;
+      S.slots = []; paintSlots(); $('placard-result').hidden = true; say('On repart de zéro. Marmite propre !'); react('clin', 'calm', 'pop');
+    };
+    $('placard-cook').onclick = () => {
+      if (S.cooking) return;
+      if (S.slots.length < 2) { say('Il faut au moins deux ingrédients, chef.'); shake($('placard-slots')); react('reflechi', 'think', 'creux'); return }
+      S.cooking = true; $('placard-cook').textContent = 'Ça mijote…'; $('placard-slots').classList.add('mix'); $('placard-result').hidden = true;
+      react('concentre', 'work', 'creux'); say('Ça mijote… Ne regarde pas, ça porte malheur.');
+      setTimeout(() => { $('placard-slots').classList.remove('mix'); $('placard-cook').textContent = 'Cuisiner'; S.cooking = false; result() }, 1400);
+    };
+    let lastDish = null;
+    function showResult(kind, html) {
+      const r = $('placard-result'); r.className = 'pl-res ' + kind; r.innerHTML = html; r.hidden = false; r.classList.remove('in'); void r.offsetWidth; r.classList.add('in');
+      requestAnimationFrame(() => scrollToEl($('placard-slots').parentElement));
+    }
+    function result() {
+      const key = (a) => [...a].sort().join('+'), set = S.slots.slice();
+      const r = RECIPES.find(x => key(x.ing) === key(set));
+      if (r) {
+        let it = byName(r.n), isNewRecipe = !r.known;
+        if (it) it.q++;
+        else { it = make([r.e, r.n, 'x' + (r.t || 'a'), 1, 40, r.l], r.cat); it.nw = true; catOf(r.cat).items.push(it) }
+        lastDish = it; S.slots = []; paintSlots(); paintProv();
+        const where = `Ajouté au placard · ${catOf(r.cat).nom} · ×${it.q}`;
+        if (isNewRecipe) {
+          r.known = true; r.nw = true; S.recettes++; paintBook();
+          showResult('ok', `<div class="pl-rk">Nouvelle recette ! · ${S.recettes} / 40</div><div class="pl-rrow"><span class="pl-re">${r.e}</span><div><b>${r.n}</b><small>${ingLine(r)}</small></div></div><p class="pl-rnote">${where}</p><div class="pl-rbtns"><button data-r="taste">Lui faire goûter</button><button data-r="see">Voir au placard</button></div>`);
+          say('Nouvelle recette ! Je suis un génie. Toi aussi, un peu.'); react('heureux', 'joy', 'celebrer'); pop('+1 recette');
+        } else {
+          showResult('ok', `<div class="pl-rk">Recette connue</div><div class="pl-rrow"><span class="pl-re">${r.e}</span><div><b>${r.n}</b><small>${ingLine(r)}</small></div></div><p class="pl-rnote">${where}</p><div class="pl-rbtns"><button data-r="taste">Lui faire goûter</button><button data-r="see">Voir au placard</button></div>`);
+          say(pick(['Un classique ! Toujours efficace.', 'Je connais celle-là. Miam quand même.'])); react('heureux', 'calm', 'saut');
+        }
+        return;
+      }
+      const near = !set.includes('brocoli') && RECIPES.some(x => x.ing.length > set.length && set.every(i => x.ing.includes(i)));
+      if (near) {
+        showResult('near', '<div class="pl-rk">Presque !</div><div class="pl-rrow"><span class="pl-re">🤏</span><div><b>Il manque un ingrédient</b><small>Garde ceux-là et ajoute le bon.</small></div></div>');
+        say('Presque ! Il manque un petit quelque chose…'); react('reflechi', 'think', 'creux');
+        return;
+      }
+      const f = failFor(set); lastDish = f; S.slots = []; paintSlots();
+      showResult('ko', `<div class="pl-rk">Plat raté…</div><div class="pl-rrow"><span class="pl-re">${f.e}</span><div><b>${f.n}</b><small>${set.map(i => ingOf(i)[2].toLowerCase()).join(' + ')}</small></div></div><div class="pl-rbtns"><button data-r="fail">Lui faire goûter</button><button data-r="trash">À la poubelle</button></div>`);
+      say('Euh… on appelle ça comment, ce truc ?'); react('surpris', 'warn', 'secouer');
+    }
+    $('placard-result').onclick = (e) => {
+      const b = e.target.closest('[data-r]'); if (!b) return;
+      const r = b.dataset.r;
+      if (r === 'taste') tap(lastDish, b);
+      else if (r === 'see') {
+        const sel = `[data-k="${lastDish.k}"]`;
+        showCat(lastDish.cat, sel); say('Le voilà, bien rangé.'); react('clin', 'calm', 'pop');
+        setTimeout(() => { const el = grid.querySelector(sel); if (el) { el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1400) } }, 60);
+      } else if (r === 'fail') {
+        if (S.digest) { say(pick(FULL)); shake(b); return }
+        react('agace', 'error', 'ecraser', { cloud: true }); say(lastDish.l); pop('Beurk !');
+        S.ventre = Math.min(100, S.ventre + 4); paintMeters();
+        b.parentElement.outerHTML = '<p class="pl-rnote">Il a tout mangé. Quel courage.</p>';
+      } else if (r === 'trash') { $('placard-result').hidden = true; say("Adieu, plat raté. On ne t'oubliera pas."); react('clin', 'calm', 'pop') }
+    };
+    function paintBook() {
+      const known = RECIPES.filter(r => r.known), secret = RECIPES.filter(r => !r.known), shown = secret.slice(0, 3);
+      $('placard-reccount').textContent = `${S.recettes} / 40`;
+      $('placard-book').innerHTML = known.map(r => `<div class="pl-rec${r.nw ? ' nw' : ''}"><span class="em">${r.e}</span><div><b>${r.n}${r.nw ? ' ✨' : ''}</b><small>${ingLine(r)}</small></div><button data-redo="${r.n}">Refaire</button></div>`).join('')
+        + shown.map(r => `<div class="pl-rec sec"><span class="em">🔒</span><div><b>Recette secrète</b>${r.hinted ? `<small class="h">💡 ${r.hint}</small>` : `<small>${r.ing.length} ingrédients</small>`}</div></div>`).join('')
+        + `<p class="pl-more">Et ${40 - S.recettes - shown.length} autres recettes à inventer.</p>`;
+    }
+    $('placard-book').onclick = (e) => {
+      const b = e.target.closest('[data-redo]'); if (!b || S.cooking) return;
+      const r = RECIPES.find(x => x.n === b.dataset.redo); S.slots = r.ing.slice(); paintSlots(); $('placard-result').hidden = true;
+      scrollToEl($('placard-slots').parentElement); say(`${r.n} ? Je sors les ingrédients !`); react('heureux', 'warn', 'pop');
+    };
+    $('placard-hint').onclick = (e) => {
+      const r = RECIPES.find(x => !x.known && !x.hinted);
+      if (!r) { say("Je n'ai plus d'indice. À toi de jouer !"); react('clin', 'calm', 'pop'); return }
+      if (S.coins < 20) { say('On est un peu fauchés pour un indice.'); react('inquiet', 'warn', 'creux'); shake(e.currentTarget); return }
+      S.coins -= 20; r.hinted = true; paintTop(); bumpCoins(); paintBook(); pop('−20 🪙');
+      say('Indice : ' + r.hint); react('clin', 'think', 'pop');
+    };
+
+    /* ---------- Feuille « Ses goûts » ---------- */
+    function paintSheet() {
+      const c = counts(), all = allItems(), sw = catOf('sucre'), swA = sw.items.filter(i => i.t === 'a').length, v = ENVIES[S.envie];
+      $('placard-sh-sub').textContent = `${c.got} plats goûtés sur ${TOTAL}`;
+      const facts = [
+        swA >= Math.max(...CATS.map(x => x.items.filter(i => i.t === 'a').length)) ? `Le sucré, c'est son rayon : ${swA} plats adorés, le record du placard.` : `Le sucré reste un bon plan : ${swA} plats adorés.`,
+        'Le vert, c\'est non : brocoli, kiwi, thé vert.',
+        'Pour une fraise, il a toujours de la place. Même le ventre plein.',
+        "Le bizarre ne lui fait pas peur : il a adoré le piment.",
+      ];
+      $('placard-sh-b').innerHTML = `
+        <div class="pl-st4"><div><span>❤️</span><b>${c.a}</b><small>adorés</small></div><div><span>🙂</span><b>${c.b}</b><small>aimés</small></div><div><span>😖</span><b>${c.d}</b><small>détestés</small></div><div><span>❓</span><b>${TOTAL - c.got}</b><small>à goûter</small></div></div>
+        <div class="pl-hl"><div><span class="em">🍓</span><small>Son préféré</small><b>La fraise</b></div><div><span class="em">🥦</span><small>Son ennemi</small><b>Le brocoli</b></div><div><span class="em">${S.envieOk ? '✅' : v.e}</span><small>Son envie</small><b>${S.envieOk ? 'Comblée' : v.c}</b></div></div>
+        <h4>Par rayon <small>goûtés · adorés</small></h4>
+        <div class="pl-rows">${CATS.map(x => { const g = x.items.filter(i => i.t !== 'u'); return `<div class="pl-row"><span>${x.em} ${x.nom}</span><span class="bar"><span style="width:${g.length / x.total * 100}%"></span></span><small>${g.length}/${x.total} · ❤️ ${g.filter(i => i.t === 'a').length}</small></div>` }).join('')}</div>
+        <h4>Ce qu'on sait de lui</h4>
+        <ul class="pl-learn">${S.learned.map(l => `<li class="nw">${l}</li>`).join('')}${facts.map(l => `<li>${l}</li>`).join('')}</ul>
+        <h4>Ses adorés <small>${c.a}</small></h4><div class="pl-ems">${all.filter(i => i.t === 'a').map(i => `<span title="${i.n}">${i.e}</span>`).join('')}</div>
+        <h4>Ses détestés <small>${c.d}</small></h4><div class="pl-ems">${all.filter(i => i.t === 'd').map(i => `<span title="${i.n}">${i.e}</span>`).join('')}</div>
+        <div class="pl-pen"><div>${evo('gourmand', { size: 64, mood: 'heureux' })}</div><div><b>Il penche Gourmand</b><div class="pl-pbar"><span style="width:62%"></span><span style="width:23%"></span><span style="width:15%"></span></div><small>Gourmand 62 % · Sportif 23 % · Savant 15 %</small><small>Au niveau 25, il devient ado. Ce qu'il mange compte.</small></div></div>`;
+    }
+    function openSheet() {
+      paintSheet(); $('placard-sh-b').scrollTop = 0; closeDisc();
+      scr.classList.add('pl-open'); $('placard-sheet').setAttribute('aria-hidden', 'false');
+      say('Tu veux tout savoir sur moi ? Je suis flatté.'); react('clin', 'joy', 'pop');
+    }
+    function closeSheet() { scr.classList.remove('pl-open'); $('placard-sheet').setAttribute('aria-hidden', 'true') }
+    $('placard-strip').onclick = openSheet;
+    $('placard-sh-x').onclick = closeSheet;
+    $('placard-scrim').onclick = closeSheet;
+    scr.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeSheet(); closeDisc() } });
+
+    /* ---------- Premier rendu ---------- */
+    paintTop(); paintMeters(); paintEnvie(); paintProv(); paintSlots(); paintBook();
+    setTimeout(() => playPose(Y, 'salut'), 700);
+  })();</script>
+</section>

@@ -62,19 +62,7 @@ enum IslandScreen: String, CaseIterable {
     }
 }
 
-// MARK: - Bot State
-
-enum BotState: String, CaseIterable {
-    case idle, working, thinking, searching
-    case approval, question, error, finished
-    case ratelimit, sleeping, dizzy
-}
-
-// MARK: - Bot Emote
-
-enum BotEmote: String, CaseIterable {
-    case love, surprised, proud, wink, yawn, happy, annoyed
-}
+// BotState and BotEmote live in Contracts/BotStateTypes.swift (the iPhone compiles them alone).
 
 // MARK: - Approval info (pending PermissionRequest from Claude Code)
 

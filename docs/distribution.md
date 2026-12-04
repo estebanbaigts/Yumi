@@ -20,7 +20,7 @@ Diagnostic établi le 2026-10-08 sur l'état réel du dépôt (0.1.0-alpha.7, RE
 Trois promesses dans une phrase : moniteur d'agents, garde-fou, compagnon. C'est honnête mais dilué. Le lecteur retient « encore une app d'encoche ».
 
 ### 2. Hook actuel
-Le `demo.gif` : Claude Code demande `npm test`, on approuve depuis l'encoche. C'est le meilleur actif du repo, mais il montre la fonction la plus courante dans les apps d'encoche (approbation Claude Code), pas la plus différenciante (Yumi agit lui-même, après un clic, puis vérifie).
+L'ancien `demo.gif` (retiré depuis la refonte de l'île, remplacé dans le README par `docs/images/agents.png`) : Claude Code demande `npm test`, on approuve depuis l'encoche. C'était le meilleur actif du repo, mais il montre la fonction la plus courante dans les apps d'encoche (approbation Claude Code), pas la plus différenciante (Yumi agit lui-même, après un clic, puis vérifie).
 
 ### 3. Éléments à potentiel viral
 - **Le moment « il demande avant »** : une carte qui montre exactement le fichier et son contenu avant création. Visuel, rassurant, inédit pour un agent.

@@ -32,6 +32,30 @@ enum YumiRimTone: String, CaseIterable, Sendable {
     case calm, work, think, warn, error, done, joy
 }
 
+/// How grown-up Yumi looks (the iPhone companion). The Mac always shows .child, his usual look.
+enum YumiGrowth: String, CaseIterable, Sendable {
+    case baby, child, teenGourmand, teenSportif, teenSavant, adultGourmand, adultSportif, adultSavant
+}
+
+/// What he wears around the neck (the companion's wardrobe).
+enum YumiNeckwear: String, CaseIterable, Sendable {
+    case scarf, bowtie, bandana, necklace
+}
+
+/// A whole outfit, one piece per place, combined (the iPhone companion). The Mac never sets one.
+struct YumiOutfit: Equatable, Sendable {
+    /// A costume worn on the head (`onHead`): beanie, crown, cat, witch, halo, flower, party,
+    /// unicorn, antennae, bow, pirate. The cat's whiskers and the pirate's patch come with it.
+    var head: YumiCostume? = nil
+    /// Glasses or mustache.
+    var face: YumiCostume? = nil
+    var neck: YumiNeckwear? = nil
+    /// Three 0xRRGGBB stops for his rim at rest, replacing the accent's. The tones of a state stay.
+    var rim: [UInt32]? = nil
+
+    static let none = YumiOutfit()
+}
+
 extension Notification.Name {
     /// Posted by the character after three taps in a row: he is dizzy.
     static let botDizzy = AppIdentity.notification("botDizzy")

@@ -3,7 +3,7 @@ import SwiftUI
 /// The opening (« Le réveil + la chute », p6 of the workshop): on black, the Dynamic Island
 /// swells into a drop, two sleeping eyes open inside it, look left and right; it opens, the
 /// light comes on and he says hello by name. Then the island closes again and he falls straight
-/// into the circle at the bottom, at its centre and its size, while the app appears. About 5 s;
+/// to his place on the Yumi tab, at its centre and its size, while the app appears. About 5 s;
 /// a tap skips to the fall.
 ///
 /// iOS draws nothing of an app before it opens: the opening starts once the app is in front.
@@ -89,13 +89,15 @@ struct PhoneSplash: View {
             .frame(width: islandSize.width, height: islandSize.height)
     }
 
-    /// Where he is drawn: in the middle of the island, then in the circle at the bottom
-    /// (`PhoneOrb`: 68 of the workshop, him 46, on the bottom of the safe area).
+    /// Where he is drawn: in the middle of the island, then at his place on the Yumi tab.
     private func yumiPlace(height: CGFloat, bottom: CGFloat) -> (y: CGFloat, size: CGFloat) {
         switch stage {
         case .hidden, .drip: return (11 + u(120) / 2, u(48))
         case .hello: return (11 + u(105), u(80))
-        case .falling, .landed: return (height - bottom - u(34), u(46))
+        // On the Yumi tab, where it drew him (`PhoneYumi`); the middle of the screen until it did
+        case .falling, .landed:
+            if let frame = character.homeFrame { return (frame.midY, frame.width) }
+            return (height / 2, u(170))
         }
     }
 
@@ -155,7 +157,7 @@ struct PhoneSplash: View {
     }
 
     /// He leaves the island, which closes again into the Dynamic Island; then he falls straight
-    /// into the circle, the app appears around him, he lands with a squash, and the circle takes
+    /// to his place, the app appears around him, he lands with a squash, and the Yumi tab takes
     /// him with a little jump.
     private func fall() async {
         engine.setGaze(nil)

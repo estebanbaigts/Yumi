@@ -1,0 +1,397 @@
+<section class="shot" id="s-anecdote">
+  <h2>2 · Anecdote du jour</h2>
+  <div class="phone"><div class="scr"><div class="island"></div>
+    <div class="status"><span>8:42</span><span>●●● ▮</span></div>
+    <div class="body">
+      <div class="an-top">
+        <div class="an-row">
+          <button class="an-back" id="anecdote-back">‹ Yumi</button>
+          <div class="an-right">
+            <button class="an-icon" id="anecdote-replay" aria-label="Rejouer la conversation" title="Rejouer la conversation">↻</button>
+            <button class="pill an-coins" id="anecdote-coins">🪙 <span id="anecdote-coins-n">1 240</span></button>
+          </div>
+        </div>
+        <div class="an-head">
+          <button class="an-me" id="anecdote-yumi" aria-label="Toucher Yumi"></button>
+          <div class="an-title">
+            <b>Anecdote du jour</b>
+            <div class="an-tags">
+              <button class="pill an-tag" id="anecdote-cat"><span>🐙</span>Animaux</button>
+              <button class="pill an-tag" id="anecdote-day"><span>🔥</span>Jour 12</button>
+            </div>
+          </div>
+        </div>
+        <div class="an-prog"><span class="an-seg"></span><span class="an-seg"></span><span class="an-seg"></span><small id="anecdote-step">Partie 1 sur 3</small></div>
+      </div>
+      <div class="an-chat" id="anecdote-chat" role="log" aria-live="polite"></div>
+      <div class="an-dock"><div class="an-choices" id="anecdote-choices"></div></div>
+    </div>
+    <div class="an-quip" id="anecdote-quip" role="status"></div>
+    <div class="an-toast" id="anecdote-toast" role="status"></div>
+    <div class="an-home" aria-hidden="true"></div>
+  </div></div>
+  <p class="cap">Une conversation guidée sur la pieuvre : chaque réponse proposée déclenche une réplique différente de Yumi, avec des anecdotes bonus et un petit entraînement. À la fin, il te donne tes gains et t'annonce le quiz de demain, de quoi avoir envie de revenir.</p>
+  <style>
+    #s-anecdote .body { padding: 0; overflow: hidden }
+    #s-anecdote .an-top { flex: none; padding: 2px 16px 0 }
+    #s-anecdote .an-row { display: flex; align-items: center; justify-content: space-between }
+    #s-anecdote .an-back { min-height: 36px; padding: 0 10px 0 2px; border-radius: 12px; font-size: 16px; font-weight: 600; color: var(--blue) }
+    #s-anecdote .an-back:active, #s-anecdote .an-icon:active, #s-anecdote .an-tag:active, #s-anecdote .an-coins:active { transform: scale(.94) }
+    #s-anecdote .an-right { display: flex; align-items: center; gap: 6px }
+    #s-anecdote .an-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--card); display: grid; place-items: center; font-size: 17px; font-weight: 700; transition: transform .15s }
+    #s-anecdote .an-icon:hover, #s-anecdote .an-tag:hover, #s-anecdote .an-coins:hover { background: var(--card-hi) }
+    #s-anecdote .pill.an-coins { min-height: 36px; padding: 0 12px; white-space: nowrap; font-variant-numeric: tabular-nums; transition: transform .15s }
+    #s-anecdote .an-coins.an-bump { animation: anecdote-bump .6s cubic-bezier(.3,1.4,.5,1) }
+    #s-anecdote .an-head { display: flex; align-items: center; gap: 10px; margin-top: 6px }
+    #s-anecdote .an-me { width: 60px; height: 56px; flex: none; display: grid; place-items: end center; border-radius: 16px }
+    #s-anecdote .an-me .yumi { cursor: pointer }
+    #s-anecdote .an-title { min-width: 0 }
+    #s-anecdote .an-title > b { display: block; font: 800 18px/1.2 var(--round) }
+    #s-anecdote .an-tags { display: flex; gap: 6px; margin-top: 5px }
+    #s-anecdote .pill.an-tag { min-height: 36px; padding: 0 12px; white-space: nowrap; transition: transform .15s }
+    #s-anecdote .an-prog { display: flex; align-items: center; gap: 5px; margin: 10px 0 2px }
+    #s-anecdote .an-seg { flex: 1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.1); position: relative; overflow: hidden }
+    #s-anecdote .an-seg::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--blue), var(--pink)); transition: width .7s ease }
+    #s-anecdote .an-seg.cur::after { width: 35% }
+    #s-anecdote .an-seg.ok::after { width: 100% }
+    #s-anecdote .an-prog small { min-width: 84px; margin-left: 6px; text-align: right; font-size: 11px; color: var(--muted); white-space: nowrap }
+
+    #s-anecdote .an-chat { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 12px; scrollbar-width: none; -webkit-mask-image: linear-gradient(transparent, #000 16px); mask-image: linear-gradient(transparent, #000 16px) }
+    #s-anecdote .an-chat::-webkit-scrollbar { display: none }
+    #s-anecdote .an-chat > * { flex: none }
+    #s-anecdote .an-chat > :first-child { margin-top: auto }
+    #s-anecdote .an-in { animation: anecdote-in .34s cubic-bezier(.3,1.3,.5,1) both }
+    #s-anecdote .an-day { align-self: center; font-size: 11px; font-weight: 600; color: var(--muted) }
+    #s-anecdote .an-intro { display: grid; grid-template-columns: 42px 1fr; align-items: center; gap: 10px 11px; background: var(--card); border-radius: 18px; padding: 11px 12px 12px; margin-bottom: 4px }
+    #s-anecdote .an-parts { grid-column: 1 / -1; display: flex; gap: 5px }
+    #s-anecdote .an-parts span { flex: 1 1 auto; text-align: center; white-space: nowrap; padding: 5px 6px; border-radius: 9px; background: rgba(255,255,255,.06); font-size: 11px; font-weight: 600; color: #C3C7D6; transition: background .3s, color .3s }
+    #s-anecdote .an-parts span.cur { background: rgba(91,140,255,.18); color: #E3EAFF }
+    #s-anecdote .an-parts span.ok { background: rgba(61,220,151,.14); color: #9BF0C8 }
+    #s-anecdote .an-prize { grid-column: 1 / -1; margin-top: -2px; font-size: 12px; color: var(--muted) }
+    #s-anecdote .an-prize b { color: var(--fg) }
+    #s-anecdote .an-e { margin-right: 6px }
+    #s-anecdote .an-em { width: 42px; height: 42px; flex: none; border-radius: 13px; display: grid; place-items: center; font-size: 22px; background: rgba(255,181,71,.16) }
+    #s-anecdote .an-intro-t b { display: block; font-size: 14px }
+    #s-anecdote .an-intro-t small { font-size: 12px; color: var(--muted) }
+    #s-anecdote .an-y .an-av { width: 26px; flex: none; display: flex; align-items: flex-end; padding-bottom: 2px }
+    #s-anecdote .an-y.an-grouped .an-av { visibility: hidden }
+    #s-anecdote .b { max-width: 222px; font-size: 13.5px }
+    #s-anecdote .b b { font-weight: 700; color: #fff }
+    #s-anecdote .b.me { flex: none; max-width: 230px }
+    #s-anecdote .b.an-typing { padding: 12px 14px }
+    #s-anecdote .an-dots { display: inline-flex; gap: 4px; vertical-align: middle }
+    #s-anecdote .an-dots i { width: 6px; height: 6px; border-radius: 50%; background: #C9CDDD; animation: anecdote-dot 1s ease-in-out infinite }
+    #s-anecdote .an-dots i:nth-child(2) { animation-delay: .15s }
+    #s-anecdote .an-dots i:nth-child(3) { animation-delay: .3s }
+    #s-anecdote .fact.an-fact { position: relative; padding-right: 42px; margin-left: 34px }
+    #s-anecdote .an-fact p { margin: 0 }
+    #s-anecdote .an-fact b { color: #fff }
+    #s-anecdote .fact .tag.an-bonus { color: var(--pink) }
+    #s-anecdote .an-star { position: absolute; top: 4px; right: 4px; width: 36px; height: 36px; border-radius: 12px; font-size: 18px; color: var(--muted); transition: transform .2s cubic-bezier(.3,1.5,.5,1) }
+    #s-anecdote .an-star:hover { background: rgba(255,255,255,.06) }
+    #s-anecdote .an-star[aria-pressed="true"] { color: var(--amber); transform: scale(1.15) }
+
+    #s-anecdote .an-reward { background: linear-gradient(130deg, rgba(91,140,255,.24), rgba(245,138,217,.2)); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 13px 14px 12px; margin: 4px 0 }
+    #s-anecdote .an-rw-h { display: flex; align-items: center; gap: 8px; font: 800 15px var(--round) }
+    #s-anecdote .an-rw-h i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #000; font: 800 13px var(--font) }
+    #s-anecdote .an-gains { display: flex; gap: 8px; margin: 10px 0 11px }
+    #s-anecdote .an-gain { flex: 1; text-align: center; background: rgba(0,0,0,.35); border-radius: 14px; padding: 8px 0 7px; font: 800 19px var(--round) }
+    #s-anecdote .an-gain small { display: block; margin-top: 2px; font: 600 11px var(--font); color: #C3C7D6 }
+    #s-anecdote .an-lv { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px }
+    #s-anecdote .an-lv span { color: #C3C7D6; font-variant-numeric: tabular-nums }
+    #s-anecdote #anecdote-xpbar { width: 68%; background: linear-gradient(90deg, var(--blue), var(--pink)); transition: width 1.1s cubic-bezier(.3,.9,.3,1) }
+    #s-anecdote .an-rw-note { margin: 9px 0 0; font-size: 11.5px; line-height: 1.5; color: #C3C7D6 }
+    #s-anecdote .an-rw-note sup { font-size: .75em; line-height: 0 }
+
+    #s-anecdote .an-teaser { background: #12141C; border: 1.5px dashed rgba(255,255,255,.18); border-radius: 20px; padding: 12px 13px 13px }
+    #s-anecdote .an-tz-tag { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #B4A2FF }
+    #s-anecdote .an-tz-h { display: flex; align-items: center; gap: 10px; margin-top: 7px }
+    #s-anecdote .an-tz-h .an-em { background: rgba(139,108,255,.2); font-size: 20px }
+    #s-anecdote .an-tz-h b { display: block; font-size: 14px }
+    #s-anecdote .an-tz-h small { font-size: 12px; color: var(--muted) }
+    #s-anecdote .an-tz-row { display: flex; justify-content: space-between; align-items: center; margin-top: 11px; padding: 8px 11px; border-radius: 12px; background: rgba(255,255,255,.05); font-size: 12px; color: var(--muted) }
+    #s-anecdote .an-tz-row b { font: 700 14px var(--round); color: var(--fg); font-variant-numeric: tabular-nums }
+    #s-anecdote .an-tz-hint { margin: 9px 0 0; font-size: 12.5px; line-height: 1.45; color: #D5D8E4 }
+    #s-anecdote .an-remind { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 40px; margin-top: 10px; border-radius: 99px; background: var(--card-hi); font-size: 13px; font-weight: 700; transition: background .2s, transform .15s }
+    #s-anecdote .an-remind:active { transform: scale(.97) }
+    #s-anecdote .an-remind[aria-pressed="true"] { background: rgba(61,220,151,.16); color: #9BF0C8 }
+
+    #s-anecdote .an-dock { flex: none; padding: 10px 16px 28px; border-top: 1px solid rgba(255,255,255,.06); background: #000 }
+    #s-anecdote .an-choices { display: flex; flex-wrap: wrap; justify-content: flex-end; align-content: flex-end; gap: 6px; min-height: 82px }
+    #s-anecdote .an-choices.an-wait-on { justify-content: center; align-content: center }
+    #s-anecdote .an-chip { min-height: 38px; padding: 8px 13px; border-radius: 99px; border: 1.5px solid rgba(91,140,255,.6); background: rgba(91,140,255,.08); color: #E3EAFF; font-size: 13px; font-weight: 600; text-align: left; animation: anecdote-in .3s cubic-bezier(.3,1.3,.5,1) both; transition: background .15s, transform .15s }
+    #s-anecdote .an-chip:hover { background: rgba(91,140,255,.2) }
+    #s-anecdote .an-chip:active { transform: scale(.95) }
+    #s-anecdote .an-wait { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted) }
+    #s-anecdote .an-wait .an-dots i { width: 5px; height: 5px; background: var(--muted) }
+
+    #s-anecdote .an-quip { position: absolute; z-index: 6; left: 84px; top: 88px; max-width: 214px; padding: 9px 12px; border-radius: 16px 16px 16px 6px; background: #262A3D; color: var(--fg); font-size: 13px; line-height: 1.4; box-shadow: 0 10px 28px rgba(0,0,0,.55); opacity: 0; transform: translateY(5px) scale(.96); transform-origin: 0 100%; transition: opacity .2s, transform .28s cubic-bezier(.3,1.3,.5,1); pointer-events: none }
+    #s-anecdote .an-quip.on { opacity: 1; transform: none; pointer-events: auto; cursor: pointer }
+    #s-anecdote .an-toast { position: absolute; z-index: 6; left: 50%; bottom: 140px; translate: -50%; padding: 9px 15px; border-radius: 99px; background: #262A3D; font-size: 12.5px; font-weight: 600; white-space: nowrap; box-shadow: 0 10px 28px rgba(0,0,0,.55); opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .25s; pointer-events: none }
+    #s-anecdote .an-toast.on { opacity: 1; transform: none }
+    #s-anecdote .an-home { position: absolute; z-index: 4; left: 50%; bottom: 8px; translate: -50%; width: 112px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.8); pointer-events: none }
+
+    @keyframes anecdote-in { from { opacity: 0; transform: translateY(8px) scale(.96) } }
+    @keyframes anecdote-dot { 0%, 60%, 100% { transform: translateY(0); opacity: .5 } 30% { transform: translateY(-3px); opacity: 1 } }
+    @keyframes anecdote-bump { 40% { transform: scale(1.14) } }
+    @media (prefers-reduced-motion: reduce) {
+      #s-anecdote .an-in, #s-anecdote .an-chip, #s-anecdote .an-dots i, #s-anecdote .an-coins.an-bump { animation: none }
+    }
+  </style>
+  <script>(() => {
+    const sec = $('s-anecdote'), chat = $('anecdote-chat'), dock = $('anecdote-choices');
+    const Y = liveEvo($('anecdote-yumi'), 'enfant', { size: 56, mood: 'curieux' });
+    const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    const STOP = new Error('anecdote-stop');
+    let gen = 0, done = false, pieces = WORLD.pieces, xp = WORLD.xp, remind = false, shown = new Set();
+    let quizI = 0, thanksI = 0, tapI = 0, emptyI = 0, countT = 0, sceneT = 0, quipT = 0, toastT = 0, cycleT = [];
+
+    /* Yumi réagit : humeur et contour, une pose, une scène (avec durée), ou un tour des couleurs */
+    function react({ mood = 'heureux', rim = 'calm', pose = '', scene = '', ms = 0, cycle = false } = {}) {
+      clearTimeout(sceneT); cycleT.forEach(clearTimeout); cycleT = [];
+      Y._blob.setScene(scene || null);
+      if (!scene) setMood(Y, mood, rim);
+      if (pose) playPose(Y, pose);
+      if (scene && ms) sceneT = setTimeout(() => { Y._blob.setScene(null); setMood(Y, 'heureux', 'calm') }, ms);
+      if (cycle) ['work', 'done', 'warn', 'error', 'think', 'joy', 'cosmos'].forEach((r, i) => cycleT.push(setTimeout(() => setMood(Y, mood, r), 220 * (i + 1))));
+    }
+    function quip(text, r) {
+      const q = $('anecdote-quip'); q.textContent = text; q.classList.add('on');
+      if (r) react(r);
+      clearTimeout(quipT); quipT = setTimeout(() => q.classList.remove('on'), 2800);
+    }
+    function toast(text) {
+      const t = $('anecdote-toast'); t.textContent = text; t.classList.add('on');
+      clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 1900);
+    }
+    $('anecdote-quip').onclick = () => $('anecdote-quip').classList.remove('on');
+
+    /* Le fil de discussion */
+    const node = (cls, html) => { const d = document.createElement('div'); d.className = cls + ' an-in'; d.innerHTML = html; return d };
+    const scrollDown = () => requestAnimationFrame(() => chat.scrollTo({ top: chat.scrollHeight, behavior: 'smooth' }));
+    function add(n) {
+      const last = chat.lastElementChild;
+      if (last && last.classList.contains('an-y') && n.classList.contains('an-y')) last.classList.add('an-grouped');
+      chat.append(n);
+      while (chat.children.length > 160) chat.firstElementChild.remove();
+      scrollDown(); return n;
+    }
+    const pause = (ms, g) => new Promise((ok, ko) => setTimeout(() => (g === gen ? ok() : ko(STOP)), ms));
+    const yRow = (html, mood = 'heureux', rim = 'calm') => add(node('msg an-y', `<span class="an-av">${evo('enfant', { size: 26, mood, rim })}</span><div class="b">${html}</div>`));
+    const meRow = (text) => { const n = node('b me', ''); n.textContent = text; return add(n) };
+
+    async function say(html, o = {}, g) {
+      await pause(220, g);
+      const row = yRow('<span class="an-dots" aria-label="Yumi écrit"><i></i><i></i><i></i></span>', 'reflechi');
+      const b = row.querySelector('.b'); b.classList.add('an-typing');
+      await pause(Math.min(1150, 360 + html.replace(/<[^>]+>/g, '').length * 10), g);
+      b.classList.remove('an-typing'); b.innerHTML = html;
+      const av = row.querySelector('.yumi');
+      setMood(av, o.mood || 'heureux', o.rim || 'calm');
+      if (o.scene === 'soleil') av.dataset.scene = 'soleil';
+      react(o); scrollDown();
+    }
+    async function fact(tag, html, g, bonus) {
+      await pause(280, g);
+      add(node('fact an-fact', `<span class="tag${bonus ? ' an-bonus' : ''}">${tag}</span><p>${html}</p><button class="an-star" aria-pressed="false" aria-label="Garder en favori">☆</button>`));
+    }
+
+    /* Les réponses proposées */
+    function offer(list) {
+      dock.classList.remove('an-wait-on'); dock.innerHTML = '';
+      list.forEach((c, i) => {
+        const b = document.createElement('button'); b.className = 'an-chip'; b.textContent = c.t;
+        b.style.animationDelay = i * 70 + 'ms'; b.onclick = () => pick(c); dock.append(b);
+      });
+    }
+    function waiting() { dock.classList.add('an-wait-on'); dock.innerHTML = '<span class="an-wait">Yumi écrit <span class="an-dots"><i></i><i></i><i></i></span></span>' }
+    async function pick(c) {
+      const g = gen; waiting(); meRow(c.t);
+      try { await c.go(g) } catch (e) { if (e !== STOP) throw e }
+    }
+    const PARTS = ['Les cœurs', 'Sang bleu', 'Le pourquoi'];
+    function setStep(n) {
+      sec.querySelectorAll('.an-seg').forEach((s, i) => { s.classList.toggle('ok', i < n); s.classList.toggle('cur', i === n) });
+      chat.querySelectorAll('.an-parts span').forEach((s, i) => { s.classList.toggle('ok', i < n); s.classList.toggle('cur', i === n); s.textContent = (i < n ? '✓ ' : (i + 1) + ' · ') + PARTS[i] });
+      $('anecdote-step').textContent = n >= 3 ? 'Terminée ✓' : `Partie ${n + 1} sur 3`;
+    }
+
+    /* 1. Les trois cœurs */
+    const HEARTS = () => [
+      { t: 'Un seul, comme tout le monde', go: async g => { await say('Raté ! Elle en a <b>trois</b>. Oui, trois.', { mood: 'clin', pose: 'boing' }, g); await hearts(g) } },
+      { t: 'Deux ?', go: async g => { await say('Tu chauffes ! Ajoutes-en un : <b>trois</b>.', { mood: 'surpris', rim: 'warn', pose: 'pop' }, g); await hearts(g) } },
+      { t: 'Huit, un par bras !', go: async g => { await say("Hahaha, j'adore ta logique. Mais non : <b>trois</b>.", { mood: 'heureux', rim: 'joy', pose: 'secouer' }, g); await hearts(g) } },
+    ];
+    async function hearts(g) {
+      await fact('Le savais-tu ?', "Deux petits cœurs poussent le sang dans les branchies. Le troisième l'envoie dans tout le reste du corps.", g);
+      setStep(1);
+      await say("Et ce n'est pas tout : son sang est <b>bleu</b>.", { mood: 'surpris', rim: 'work', pose: 'saut' }, g);
+      offer(BLUE());
+    }
+
+    /* 2. Le sang bleu */
+    const BLUE = () => [
+      { t: 'Bleu ?! Pourquoi ?', go: async g => { await say('À cause du <b>cuivre</b> !', { mood: 'heureux', rim: 'work', pose: 'pop' }, g); await copper(g) } },
+      { t: 'Comme les rois ?', go: async g => { await say("Les rois, c'était une façon de parler. Elle, c'est pour de vrai.", { scene: 'soleil' }, g); await copper(g) } },
+      { t: 'Je le savais déjà', go: async g => { await say('Ah ouais ? Alors, quel métal rend son sang bleu ?', { mood: 'curieux', rim: 'think', pose: 'etirer' }, g); offer(METAL()) } },
+    ];
+    const METAL = () => [
+      { t: 'Du fer', go: async g => { await say("Non ! Le fer, c'est pour nous. Elle, c'est du <b>cuivre</b>.", { mood: 'clin', rim: 'warn', pose: 'boing' }, g); await copper(g) } },
+      { t: 'Du cuivre', go: async g => { await say('Bien joué, je-sais-tout ! Je mets quand même la fiche.', { mood: 'heureux', rim: 'done', pose: 'celebrer' }, g); await copper(g) } },
+      { t: "De l'or", go: async g => { await say("De l'or ?! Elle serait riche. Non, c'est du <b>cuivre</b>.", { mood: 'surpris', rim: 'warn', pose: 'saut' }, g); await copper(g) } },
+    ];
+    async function copper(g) {
+      await fact('Le savais-tu ?', "Dans ton sang, l'oxygène voyage grâce à l'hémoglobine, qui contient du fer : elle est rouge. La pieuvre utilise l'<b>hémocyanine</b>, qui contient du cuivre. Chargée d'oxygène, elle devient bleue.", g);
+      setStep(2);
+      await say("Franchement, cette bestiole vient d'une autre planète.", { mood: 'reflechi', rim: 'think' }, g);
+      offer(WHY());
+    }
+
+    /* 3. Le pourquoi, ou un bonus */
+    const WHY = () => [
+      { t: 'Ça lui sert à quoi ?', go: async g => { await say("Dans l'eau froide et pauvre en oxygène, l'hémocyanine se débrouille mieux que notre hémoglobine. Pile ce qu'il faut au fond de la mer.", { mood: 'reflechi', rim: 'think', pose: 'etirer' }, g); await finish(g) } },
+      { t: 'Encore un truc !', go: async g => { await extra('coeur', g); await finish(g) } },
+      { t: "C'est trop bizarre", go: async g => { await extra('limule', g); await finish(g) } },
+    ];
+    const EXTRA = {
+      coeur:    { lead: 'Tiens, accroche-toi.', r: { mood: 'surpris', rim: 'work', pose: 'saut' }, fact: "Son cœur principal s'arrête de battre quand elle nage. Du coup, elle préfère ramper.", joke: "Moi aussi, je préfère ramper. C'est moins fatigant.", jr: { mood: 'clin', pose: 'creux' } },
+      neurones: { lead: "Celle-là, je l'adore.", r: { mood: 'heureux', rim: 'think', pose: 'pop' }, fact: 'Les deux tiers de ses neurones se trouvent dans ses bras. Chaque bras peut réagir presque tout seul.', joke: 'Imagine si tes bras avaient leur propre avis.', jr: { mood: 'surpris', rim: 'joy', pose: 'secouer' } },
+      couleur:  { lead: 'Et en plus, elle se déguise.', r: { mood: 'curieux', rim: 'done' }, fact: "Elle peut changer de couleur en moins d'une seconde pour se fondre dans le décor.", joke: 'Moi, je ne change que la couleur de mon contour. Regarde !', jr: { mood: 'heureux', rim: 'calm', cycle: true } },
+      bras:     { lead: 'Petite précision de pro.', r: { mood: 'concentre', rim: 'think' }, fact: 'On dit des bras, pas des tentacules : la pieuvre en a huit. Le calmar, lui, a huit bras et deux tentacules.', joke: 'Voilà, tu peux briller au dîner.', jr: { mood: 'heureux', rim: 'joy', pose: 'celebrer' } },
+      limule:   { lead: 'Bizarre ? Attends de connaître le limule.', r: { mood: 'curieux', rim: 'think', pose: 'pop' }, fact: "Le limule a lui aussi le sang bleu, grâce au cuivre. C'est un cousin des araignées, avec une carapace en forme de casque. Son sang sert à repérer des toxines de bactéries dans les vaccins.", joke: 'Bref, la mer est pleine de gens chics.', jr: { scene: 'soleil', ms: 3200 } },
+      incolore: { lead: 'Dernier détail, promis.', r: { mood: 'reflechi', rim: 'work' }, fact: "Sans oxygène, l'hémocyanine perd sa couleur : le sang de la pieuvre devient presque transparent.", joke: 'Bleu ou transparent, jamais rouge. Elle a du style.', jr: { mood: 'clin', rim: 'work', pose: 'salut' } },
+    };
+    const ORDER = ['coeur', 'neurones', 'couleur', 'bras', 'limule', 'incolore'];
+    async function extra(key, g) {
+      const e = EXTRA[key]; shown.add(key);
+      await say(e.lead, e.r, g);
+      await fact('Bonus', e.fact, g, true);
+      await say(e.joke, e.jr, g);
+    }
+
+    /* Fin : récompense et rendez-vous de demain */
+    async function finish(g) {
+      done = true; setStep(3);
+      await say('Et voilà, tu sais tout ! Tiens, ta récompense.', { mood: 'heureux', rim: 'joy', pose: 'celebrer' }, g);
+      await reward(g);
+      await say('Demain, je te pose des questions dessus. Pas de triche !', { mood: 'clin', rim: 'joy' }, g);
+      await teaser(g);
+      offer(LOOP());
+    }
+    function countUp(el, from, to, ms, f) {
+      const t0 = performance.now(), g = gen;
+      const step = (now) => { if (g !== gen) return; const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3); el.textContent = f(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(step) };
+      requestAnimationFrame(step);
+    }
+    async function reward(g) {
+      await pause(320, g);
+      add(node('an-reward', `<div class="an-rw-h"><i>✓</i>Anecdote terminée</div>
+        <div class="an-gains"><div class="an-gain">+40 XP<small>pour l'anecdote</small></div><div class="an-gain">+15 🪙<small>pièces</small></div></div>
+        <div class="an-lv"><b>Niveau 14</b><span id="anecdote-xp">${xp} / ${WORLD.xpMax} XP</span></div>
+        <div class="bar"><span id="anecdote-xpbar"></span></div>
+        <p class="an-rw-note"><span class="an-e">📒</span>Rangée dans ton carnet : c'est ta 47<sup>e</sup> anecdote.<br><span class="an-e">🔥</span>Série gardée : ${WORLD.serie} jours d'affilée.</p>`));
+      await pause(450, g);
+      const x0 = xp, p0 = pieces; xp += 40; pieces += 15;
+      $('anecdote-xpbar').style.width = (xp / WORLD.xpMax * 100) + '%';
+      countUp($('anecdote-xp'), x0, xp, 1000, v => `${v} / ${WORLD.xpMax} XP`);
+      countUp($('anecdote-coins-n'), p0, pieces, 900, fmt);
+      const c = $('anecdote-coins'); c.classList.remove('an-bump'); void c.offsetWidth; c.classList.add('an-bump');
+    }
+    async function teaser(g) {
+      await pause(300, g);
+      add(node('an-teaser', `<span class="an-tz-tag">Demain matin</span>
+        <div class="an-tz-h"><span class="an-em">❓</span><div><b>Quiz de la pieuvre</b><small>3 questions · +30 XP si tu réussis</small></div></div>
+        <div class="an-tz-row"><span>Disponible dans</span><b id="anecdote-count">23:18:00</b></div>
+        <p class="an-tz-hint"><span class="an-e">🦦</span>Et une nouvelle anecdote. Indice : ça dort en se tenant la main.</p>
+        <button class="an-remind" id="anecdote-remind" aria-pressed="false"><span>🔔</span>Me le rappeler à 8 h</button>`));
+      let left = 23 * 3600 + 18 * 60; const pad = (n) => String(n).padStart(2, '0');
+      clearInterval(countT);
+      countT = setInterval(() => {
+        const el = $('anecdote-count'); if (!el) return clearInterval(countT);
+        left = Math.max(0, left - 1); el.textContent = `${pad(left / 3600 | 0)}:${pad(left % 3600 / 60 | 0)}:${pad(left % 60)}`;
+      }, 1000);
+    }
+
+    /* Après la fin : on peut continuer à papoter autant qu'on veut */
+    const LOOP = () => [
+      { t: 'Raconte encore un truc', go: async g => { await more(g); offer(LOOP()) } },
+      { t: 'Teste-moi !', go: practice },
+      { t: 'Merci, Yumi !', go: async g => { const [t, r] = THANKS[thanksI++ % THANKS.length]; await say(t, r, g); offer(LOOP()) } },
+    ];
+    async function more(g) {
+      const key = ORDER.find(k => !shown.has(k));
+      if (key) return extra(key, g);
+      const [t, r] = [["J'ai vidé mon sac ! Reviens demain, j'en aurai d'autres.", { scene: 'siffle', ms: 3000 }], ['Plus rien en stock, promis. Demain, nouvelle anecdote !', { mood: 'clin', rim: 'warn', pose: 'creux' }]][emptyI++ % 2];
+      await say(t, r, g);
+    }
+    const QUIZ = [
+      { q: 'Petit entraînement : de quelle couleur est son sang ?', opts: ['Rouge', 'Bleu', 'Vert'], ok: 'Bleu', yes: 'Exact ! Bleu, grâce au cuivre.', no: 'Hé non : bleu ! Grâce au cuivre.' },
+      { q: 'Petit entraînement : combien de cœurs a-t-elle ?', opts: ['Un', 'Trois', 'Huit'], ok: 'Trois', yes: 'Trois, bravo ! Tu vas tout casser demain.', no: 'Non, trois ! Deux pour les branchies, un pour le corps.' },
+      { q: 'Petit entraînement : quel métal rend son sang bleu ?', opts: ['Le fer', 'Le cuivre', "L'or"], ok: 'Le cuivre', yes: 'Bingo ! Demain, ce sera du gâteau.', no: "Raté : c'est le cuivre. Révise un peu, hein !" },
+    ];
+    async function practice(g) {
+      const q = QUIZ[quizI++ % QUIZ.length];
+      await say(q.q, { mood: 'concentre', rim: 'think' }, g);
+      offer(q.opts.map(o => ({ t: o, go: async g2 => {
+        const ok = o === q.ok;
+        await say(ok ? q.yes : q.no, ok ? { mood: 'heureux', rim: 'done', pose: 'celebrer' } : { mood: 'clin', rim: 'warn', pose: 'boing' }, g2);
+        offer(LOOP());
+      } })));
+    }
+    const THANKS = [
+      ["Avec plaisir ! J'adore te raconter des trucs.", { mood: 'heureux', rim: 'joy', pose: 'ecraser' }],
+      ['De rien. Je suis un puits de science, moi.', { scene: 'soleil', ms: 3200 }],
+      ['Arrête, je vais rougir. Enfin, mon contour va rougir.', { mood: 'clin', rim: 'error', pose: 'creux' }],
+    ];
+    const TAPS = [
+      ['Hihi, ça chatouille !', { mood: 'heureux', rim: 'joy', pose: 'ecraser' }],
+      ['Hé ! Concentre-toi sur la pieuvre.', { mood: 'agace', rim: 'warn', pose: 'pop' }],
+      ["Moi, j'ai un seul cœur. Mais il est énorme.", { mood: 'clin', rim: 'joy', pose: 'salut' }],
+      ['Encore ? Je vais finir en flaque.', { scene: 'epuise', ms: 2600 }],
+    ];
+
+    /* Tout ce qui se touche autour du fil */
+    chat.addEventListener('click', (e) => {
+      const s = e.target.closest('.an-star');
+      if (s) {
+        const on = s.getAttribute('aria-pressed') !== 'true';
+        s.setAttribute('aria-pressed', on); s.textContent = on ? '★' : '☆';
+        quip(on ? 'Bon choix ! Je la garde en favori dans ton carnet.' : 'Retirée des favoris. Snif.', on ? { mood: 'heureux', rim: 'warn', pose: 'pop' } : { mood: 'inquiet' });
+        return;
+      }
+      const r = e.target.closest('#anecdote-remind');
+      if (r) {
+        remind = !remind; r.setAttribute('aria-pressed', remind);
+        r.innerHTML = remind ? '<span>✓</span>Rappel prévu demain à 8 h' : '<span>🔔</span>Me le rappeler à 8 h';
+        quip(remind ? 'Noté ! Je te réveille avec une question.' : "D'accord. Je compte sur ta mémoire, alors.", remind ? { mood: 'heureux', rim: 'done', pose: 'salut' } : { mood: 'clin' });
+      }
+    });
+    $('anecdote-yumi').onclick = () => { const [t, r] = TAPS[tapI++ % TAPS.length]; quip(t, r) };
+    $('anecdote-coins').onclick = () => quip(`${fmt(pieces)} pièces. On est riches ! Enfin, presque.`, { mood: 'heureux', rim: 'warn', pose: 'saut' });
+    $('anecdote-day').onclick = () => quip(`${WORLD.serie} jours d'affilée ! Ne casse pas la série, hein.`, { mood: 'clin', rim: 'warn', pose: 'salut' });
+    $('anecdote-cat').onclick = () => quip('Les animaux, ma catégorie préférée. Juste après les desserts.', { mood: 'heureux', rim: 'warn', pose: 'pop' });
+    $('anecdote-back').onclick = () => {
+      if (done) { toast("Retour à l'accueil"); quip('À plus ! Je garde la pieuvre au chaud.', { mood: 'heureux', pose: 'salut' }) }
+      else quip("Hé, reviens ! Je n'ai pas fini mon histoire.", { mood: 'inquiet', rim: 'warn', pose: 'secouer' });
+    };
+    $('anecdote-replay').onclick = () => { start(); toast('On reprend depuis le début') };
+
+    function start() {
+      gen++; clearInterval(countT); clearTimeout(sceneT);
+      done = false; pieces = WORLD.pieces; xp = WORLD.xp; remind = false; shown = new Set(); quizI = thanksI = emptyI = 0;
+      $('anecdote-coins-n').textContent = fmt(pieces);
+      chat.innerHTML = '';
+      add(node('an-day', "Aujourd'hui · 8:42"));
+      add(node('an-intro', `<span class="an-em">🐙</span><div class="an-intro-t"><b>Les pieuvres</b><small>Anecdote n° 47 · 1 min de lecture</small></div>
+        <div class="an-parts">${PARTS.map((t, i) => `<span>${i + 1} · ${t}</span>`).join('')}</div>
+        <div class="an-prize">À gagner : <b>+40 XP</b> · <b>+15 🪙</b></div>`));
+      yRow("Coucou ! C'est l'heure de l'anecdote du jour.", 'heureux');
+      yRow('Devine combien de cœurs a une pieuvre.', 'curieux');
+      yRow("Indice : elle a huit bras. Mais ça n'a rien à voir.", 'clin');
+      setStep(0);
+      react({ mood: 'curieux', pose: 'salut' });
+      offer(HEARTS());
+    }
+    start();
+  })();</script>
+</section>

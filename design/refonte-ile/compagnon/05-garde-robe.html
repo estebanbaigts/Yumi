@@ -1,0 +1,527 @@
+<section class="shot" id="s-garde-robe">
+  <h2>5 · Garde-robe</h2>
+  <div class="phone"><div class="scr" id="garde-robe-scr"><div class="island"></div>
+    <div class="status"><span>8:42</span><span>●●● ▮</span></div>
+    <div class="body" id="garde-robe-body">
+      <div class="hdr"><span class="name">Garde-robe</span><span class="pill" id="garde-robe-coins">🪙 1 240</span></div>
+
+      <div class="gr-stage">
+        <div class="gr-yh" id="garde-robe-yumi" role="button" tabindex="0" aria-label="Yumi, touche-le"></div>
+        <div class="gr-side">
+          <div class="gr-say" id="garde-robe-say" aria-live="polite">Habille-moi ! Je suis prêt pour un défilé.</div>
+          <button class="gr-trial" id="garde-robe-trial" hidden></button>
+        </div>
+      </div>
+
+      <div class="gr-slots" id="garde-robe-slots"></div>
+      <div class="gr-acts">
+        <button id="garde-robe-rand">🎲 Au hasard</button>
+        <button id="garde-robe-clear">↺ Tout enlever</button>
+        <button id="garde-robe-save">♡ Enregistrer</button>
+      </div>
+
+      <div class="gr-coll">
+        <div class="gr-coll-h"><b id="garde-robe-count">37 / 412</b><small>dans ta collection</small><span class="bar"><span id="garde-robe-cbar"></span></span></div>
+        <p id="garde-robe-combos"></p>
+      </div>
+
+      <div class="sec">Mes looks <small>Touche pour l'enfiler</small></div>
+      <div class="gr-looks" id="garde-robe-looks"></div>
+
+      <div class="gr-chips" id="garde-robe-chips" role="tablist"></div>
+      <div class="gr-cathd"><div><b id="garde-robe-catname"></b><small id="garde-robe-catdesc"></small></div><span id="garde-robe-catcount"></span></div>
+      <div class="gr-filt" id="garde-robe-filt"></div>
+      <div class="gr-grid" id="garde-robe-grid"></div>
+      <p class="gr-empty" id="garde-robe-empty" hidden></p>
+      <button class="gr-more" id="garde-robe-more" hidden></button>
+      <div class="gr-leg" id="garde-robe-leg"></div>
+    </div>
+    <nav class="tabbar" data-tab="Garde-robe"></nav>
+
+    <div class="gr-scrim" id="garde-robe-scrim"></div>
+    <div class="gr-sheet" id="garde-robe-sheet" role="dialog" aria-label="Pièce de garde-robe" aria-hidden="true">
+      <div class="gr-grab"></div>
+      <div class="gr-sh-top"><span class="gr-rp" id="garde-robe-sh-rar"></span><button class="gr-x" id="garde-robe-sh-x" aria-label="Fermer">✕</button></div>
+      <div class="gr-sh-y" id="garde-robe-sh-y"></div>
+      <div class="gr-sh-n" id="garde-robe-sh-n"></div>
+      <div class="gr-meta" id="garde-robe-sh-meta"></div>
+      <div class="gr-info" id="garde-robe-sh-info"></div>
+      <div class="gr-sh-btns"><button class="gr-ghost" id="garde-robe-sh-try">Essayer</button><button class="gr-buy" id="garde-robe-sh-buy"></button></div>
+    </div>
+  </div></div>
+  <p class="cap">412 pièces dans huit rayons, du bonnet commun à la couronne légendaire : touche une pièce pour habiller Yumi, l'essayer ou l'acheter. Contour, chapeau, lunettes, écharpe et tenue se combinent en plus d'un milliard de looks, et il commente chacun d'eux.</p>
+
+  <style>
+    #s-garde-robe [hidden] { display: none !important }
+    #s-garde-robe .body > * { flex-shrink: 0 }
+    #s-garde-robe #garde-robe-coins.bump { animation: garde-robe-bump .45s var(--spring) }
+    #s-garde-robe .gr-stage { display: flex; align-items: center; gap: 4px; margin-top: 2px }
+    #s-garde-robe .gr-yh { width: 136px; height: 152px; flex: none; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; cursor: pointer; border-radius: 20px }
+    #s-garde-robe .gr-yh:focus-visible { outline: 2px solid var(--blue) }
+    #s-garde-robe .gr-side { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px }
+    #s-garde-robe .gr-say { background: var(--card-hi); border-radius: 16px 16px 16px 5px; padding: 9px 11px; font-size: 13px; line-height: 1.4; min-height: 58px }
+    #s-garde-robe .gr-trial { min-height: 36px; border-radius: 99px; padding: 0 11px; background: rgba(255,181,71,.16); color: #FFD08A; font-size: 11.5px; font-weight: 700; text-align: left; line-height: 1.25 }
+    #s-garde-robe .gr-slots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 4px }
+    #s-garde-robe .gr-slot { min-height: 50px; border-radius: 12px; background: var(--card); border: 1.5px solid transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 1px; font-size: 11px; font-weight: 600; letter-spacing: -.15px; min-width: 0 }
+    #s-garde-robe .gr-slot i { font-style: normal; font-size: 15px; line-height: 1 }
+    #s-garde-robe .gr-slot span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted) }
+    #s-garde-robe .gr-slot.on { border-color: rgba(255,255,255,.22) }
+    #s-garde-robe .gr-slot.on span { color: var(--fg) }
+    #s-garde-robe .gr-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 7px }
+    #s-garde-robe .gr-acts button { min-height: 38px; border-radius: 12px; background: var(--card); font-size: 12px; font-weight: 600; transition: transform .15s }
+    #s-garde-robe .gr-acts button:active, #s-garde-robe .gr-look:active, #s-garde-robe .gr-slot:active { transform: scale(.95) }
+    #s-garde-robe .gr-coll { background: var(--card); border-radius: 16px; padding: 10px 12px; margin-top: 10px }
+    #s-garde-robe .gr-coll-h { display: flex; align-items: baseline; gap: 6px }
+    #s-garde-robe .gr-coll-h b { font: 800 17px var(--round) }
+    #s-garde-robe .gr-coll-h small { font-size: 12px; color: var(--muted) }
+    #s-garde-robe .gr-coll-h .bar { margin-left: auto; width: 64px; align-self: center }
+    #s-garde-robe #garde-robe-cbar { background: linear-gradient(90deg, var(--blue), var(--pink)); transition: width .5s ease }
+    #s-garde-robe #garde-robe-combos { margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted) }
+    #s-garde-robe #garde-robe-combos b { color: var(--fg) }
+    #s-garde-robe .gr-looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px }
+    #s-garde-robe .gr-look { min-height: 88px; border-radius: 14px; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; padding: 6px 4px 8px; font-size: 11.5px; font-weight: 600; transition: transform .15s }
+    #s-garde-robe .gr-look .yumi { pointer-events: none }
+    #s-garde-robe .gr-look.empty { background: transparent; border: 1.5px dashed rgba(255,255,255,.2); color: var(--muted); justify-content: center }
+    #s-garde-robe .gr-look.empty b { font-size: 20px; font-weight: 400; color: var(--fg) }
+    #s-garde-robe .gr-chips { display: flex; gap: 6px; overflow-x: auto; margin: 16px -16px 0; padding: 0 16px 2px; scrollbar-width: none }
+    #s-garde-robe .gr-chips::-webkit-scrollbar { display: none }
+    #s-garde-robe .gr-chip { flex: none; min-height: 36px; padding: 0 12px; border-radius: 99px; background: var(--card); display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; white-space: nowrap }
+    #s-garde-robe .gr-chip small { font-size: 11px; color: var(--muted); font-weight: 600 }
+    #s-garde-robe .gr-chip.on { background: var(--fg); color: #000 }
+    #s-garde-robe .gr-chip.on small { color: #3A3D4A }
+    #s-garde-robe .gr-cathd { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin: 12px 0 8px }
+    #s-garde-robe .gr-cathd b { display: block; font: 700 15px var(--round) }
+    #s-garde-robe .gr-cathd small { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 2px }
+    #s-garde-robe #garde-robe-catcount { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap }
+    #s-garde-robe .gr-filt { display: flex; gap: 4px; margin-bottom: 9px }
+    #s-garde-robe .gr-filt button { flex: 1; min-height: 36px; border-radius: 10px; border: 1px solid rgba(255,255,255,.13); font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; padding: 0 2px }
+    #s-garde-robe .gr-filt small { font-size: 11px }
+    #s-garde-robe .gr-filt button.on { background: var(--card-hi); border-color: transparent; color: var(--fg) }
+    #s-garde-robe .gr-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px }
+    #s-garde-robe .gr-t { --rc: #A9AFC4; position: relative; overflow: hidden; background: var(--card); border: 1.5px solid transparent; border-radius: 14px; padding: 6px 4px 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; transition: transform .15s, border-color .2s; min-width: 0 }
+    #s-garde-robe .gr-t:active { transform: scale(.95) }
+    #s-garde-robe .gr-t::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--rc) }
+    #s-garde-robe .gr-rd { position: absolute; top: 7px; left: 7px; width: 7px; height: 7px; border-radius: 9px; background: var(--rc) }
+    #s-garde-robe .gr-badge { position: absolute; top: 5px; right: 5px; font-size: 11px; font-weight: 700; background: rgba(61,220,151,.16); color: #9BF0C8; border-radius: 6px; padding: 1px 5px }
+    #s-garde-robe .gr-ty { height: 56px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px }
+    #s-garde-robe .gr-t .yumi { pointer-events: none }
+    #s-garde-robe .gr-tn { font-size: 11px; font-weight: 600; line-height: 1.25; min-height: 28px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; max-width: 100% }
+    #s-garde-robe .gr-ts { font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.25 }
+    #s-garde-robe .gr-t.own .gr-ts { color: var(--green) }
+    #s-garde-robe .gr-t.on { border-color: var(--fg) }
+    #s-garde-robe .gr-t.on .gr-ts { color: var(--fg) }
+    #s-garde-robe .gr-t.bump { animation: garde-robe-bump .45s var(--spring) }
+    #s-garde-robe .gr-t.no { animation: garde-robe-no .4s }
+    #s-garde-robe .gr-empty { text-align: center; color: var(--muted); font-size: 13px; margin: 18px 0 }
+    #s-garde-robe .gr-more { width: 100%; min-height: 40px; margin-top: 9px; border-radius: 12px; background: var(--card); font-size: 12.5px; font-weight: 600 }
+    #s-garde-robe .gr-leg { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin: 12px 0 18px; font-size: 11px; color: var(--muted) }
+    #s-garde-robe .gr-leg span { display: inline-flex; align-items: center; gap: 5px }
+    #s-garde-robe .gr-leg i { width: 8px; height: 8px; border-radius: 9px; display: block }
+    #s-garde-robe .gr-scrim { position: absolute; inset: 0; z-index: 8; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .25s }
+    #s-garde-robe .gr-scrim.open { opacity: 1; pointer-events: auto }
+    #s-garde-robe .gr-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 9; max-height: 84%; overflow-y: auto; scrollbar-width: none; background: #15161D; border-radius: 26px 26px 0 0; padding: 8px 18px 28px; transform: translateY(105%); transition: transform .35s var(--spring); visibility: hidden }
+    #s-garde-robe .gr-sheet.open { transform: none; visibility: visible }
+    #s-garde-robe .gr-grab { width: 38px; height: 5px; border-radius: 9px; background: rgba(255,255,255,.18); margin: 0 auto 6px }
+    #s-garde-robe .gr-sh-top { display: flex; justify-content: space-between; align-items: center }
+    #s-garde-robe .gr-x { width: 36px; height: 36px; border-radius: 99px; background: var(--card-hi); font-size: 14px }
+    #s-garde-robe .gr-rp { --rc: #A9AFC4; border: 1.5px solid var(--rc); color: var(--rc); border-radius: 99px; padding: 3px 10px; font-size: 11px; font-weight: 700 }
+    #s-garde-robe .gr-sh-y { height: 124px; display: flex; align-items: flex-end; justify-content: center }
+    #s-garde-robe .gr-sh-n { font: 800 19px var(--round); text-align: center; margin-top: 8px }
+    #s-garde-robe .gr-meta { text-align: center; font-size: 12px; color: var(--muted); margin: 4px 0 12px }
+    #s-garde-robe .gr-info { background: var(--card); border-radius: 14px; padding: 10px 12px; font-size: 13px; line-height: 1.45 }
+    #s-garde-robe .gr-info .bar { margin-top: 8px }
+    #s-garde-robe .gr-info .bar span { background: linear-gradient(90deg, var(--blue), var(--pink)) }
+    #s-garde-robe .gr-info small { display: block; color: var(--muted); font-size: 12px; margin-top: 4px }
+    #s-garde-robe .gr-sh-btns { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; margin-top: 12px }
+    #s-garde-robe .gr-sh-btns button { min-height: 46px; border-radius: 14px; font-size: 14px; font-weight: 700 }
+    #s-garde-robe .gr-ghost { background: var(--card-hi) }
+    #s-garde-robe .gr-buy { background: var(--fg); color: #000 }
+    #s-garde-robe .gr-buy.poor { background: rgba(255,255,255,.1); color: var(--fg) }
+    @keyframes garde-robe-bump { 40% { transform: scale(1.12) } }
+    @keyframes garde-robe-no { 20%, 60% { transform: translateX(-4px) } 40%, 80% { transform: translateX(4px) } }
+  </style>
+
+  <script>(() => {
+    const q = (s) => $('garde-robe-' + s);
+    const fmt = (n) => n.toLocaleString('fr-FR').replace(/\s/g, '\u00A0');
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+    const shade = (hex, t, to) => { const n = parseInt(hex.slice(1), 16), f = (x) => Math.round(x + (to - x) * t); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})` };
+
+    /* ---------- Couleurs et raretés ---------- */
+    const COL = { framboise: '#FF5D8F', menthe: '#3DDC97', citron: '#FFD84D', lavande: '#B49BFF', 'océan': '#4FA0FF', corail: '#FF7A59', 'crème': '#F2E8D5', nuit: '#4A52A0', cerise: '#E8344E', pistache: '#A8D86B', caramel: '#D9924A', ardoise: '#8A91A8', or: '#FFC94A', potiron: '#FF8A3D' };
+    const RAR = { c: { n: 'Commun', col: '#A9AFC4' }, r: { n: 'Rare', col: '#6E9BFF' }, e: { n: 'Épique', col: '#BE94FF' }, l: { n: 'Légendaire', col: '#FFB547' } };
+    const SLOT = { contour: ['🎨', 'Contour'], tete: ['🎩', 'Chapeau'], yeux: ['👓', 'Lunettes'], cou: ['🧣', 'Écharpe'], corps: ['👕', 'Tenue'] };
+    const WHERE = { contour: 'Change sa lueur', tete: 'Se porte sur la tête', yeux: 'Se porte sur le visage', cou: 'Se porte autour du cou', corps: 'Se porte sur le corps' };
+
+    /* ---------- Accessoires dessinés en code (viewBox 100 × 84, yeux en 37/63,45) ---------- */
+    const H = 'M0 7C-6 2-10-1-10-4.5-10-7.5-7.5-9-5-9-2.5-9-1-7.5 0-6 1-7.5 2.5-9 5-9 7.5-9 10-7.5 10-4.5 10-1 6 2 0 7Z';
+    const flower = (x, y, s, c, k) => { let p = ''; for (let a = 0; a < 5; a++) { const t = a * 1.2566 - 1.5708; p += `<circle cx="${(x + Math.cos(t) * 4.2 * s).toFixed(1)}" cy="${(y + Math.sin(t) * 4.2 * s).toFixed(1)}" r="${(3.6 * s).toFixed(1)}" fill="${c}"/>` } return p + `<circle cx="${x}" cy="${y}" r="${(2.6 * s).toFixed(1)}" fill="${k}"/>` };
+    const onCurve = (n, x0, y0, cx, cy, x1, y1, fn) => { let p = ''; for (let i = 0; i < n; i++) { const t = (i + .5) / n, u = 1 - t; p += fn(u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1, i) } return p };
+    const scarf = (c, k) => `<path d="M11 60Q50 73 89 60L88 68Q50 81 12 68Z" fill="${c}"/><path d="M63 69.5 61 84h9l1-15Z" fill="${c}"/><path d="M61.4 78.5h9" stroke="${k}" stroke-width="2"/><path d="M24 64.6v6.5M36 67.3v6.5M48 68v6.5M77 65.8v6.5" stroke="${k}" stroke-width="2.2" opacity=".75"/>`;
+    const mask = (c) => `<path fill-rule="evenodd" d="M17 39Q50 29 83 39L81 52Q50 60 19 52ZM28 45a9 7.5 0 1 0 18 0a9 7.5 0 1 0-18 0ZM54 45a9 7.5 0 1 0 18 0a9 7.5 0 1 0-18 0Z" fill="${c}"/>`;
+    const A = {
+      /* tête */
+      bonnet: (c, k) => `<path d="M23 21C23 5 35-2 50-2s27 7 27 23Z" fill="${c}"/><rect x="21" y="16" width="58" height="8" rx="4" fill="${k}"/><circle cx="50" cy="-4" r="5" fill="${k}"/>`,
+      casquette: (c, k, d) => `<path d="M26 20C26 6 37 0 50 0s24 6 24 20Z" fill="${c}"/><path d="M71 18c9-1.5 18 .5 23 5.5-9 2-17 1-24-1.5Z" fill="${d}"/><circle cx="50" cy=".6" r="2.2" fill="${d}"/>`,
+      beret: (c) => `<ellipse cx="46" cy="9" rx="27" ry="9" fill="${c}" transform="rotate(-10 46 9)"/><path d="M47 1l1-6" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`,
+      paille: (c, k, d) => `<ellipse cx="50" cy="14" rx="40" ry="6.5" fill="${c}"/><path d="M30 14C30 0 39-5 50-5s20 5 20 19Z" fill="${c}"/><path d="M30.5 8h39" stroke="${d}" stroke-width="4"/>`,
+      noeud: (c, k) => `<path d="M66 9 55 1.5v15ZM66 9l11-7.5v15Z" fill="${c}"/><circle cx="66" cy="9" r="3" fill="${k}"/>`,
+      fleur: (c, k) => flower(66, 9, 1, c, k),
+      pousse: (c) => `<path d="M50 9V0" stroke="#3DDC97" stroke-width="2.4" stroke-linecap="round"/><path d="M50 1C43 1 39-3 39-8c7 0 11 4 11 9ZM50 0c6 0 10-4 10-9-6 0-10 4-10 9Z" fill="${c}"/>`,
+      toque: (c, k, d) => `<circle cx="38" cy="1" r="9" fill="${c}"/><circle cx="62" cy="1" r="9" fill="${c}"/><circle cx="50" cy="-4" r="10.5" fill="${c}"/><rect x="33" y="2" width="34" height="14" rx="3" fill="${c}"/><path d="M33 11h34" stroke="${d}" stroke-width="2"/>`,
+      hautforme: (c, k, d) => `<rect x="35" y="-18" width="30" height="31" rx="3" fill="${c}"/><ellipse cx="50" cy="13" rx="26" ry="4.5" fill="${c}"/><rect x="35" y="5" width="30" height="5" fill="${d}"/>`,
+      chat: (c, k) => `<path d="M22 24 25 1l16 11ZM78 24 75 1 59 12Z" fill="${c}"/><path d="M27 17l1.5-9 7 5ZM73 17l-1.5-9-7 5Z" fill="${k}"/>`,
+      antennes: (c, k) => `<path d="M42 10 36-6M58 10l6-16" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><circle cx="36" cy="-7" r="4.2" fill="${k}"/><circle cx="64" cy="-7" r="4.2" fill="${k}"/>`,
+      casque: (c, k, d) => `<path d="M11 44C11 14 29 0 50 0s39 14 39 44" fill="none" stroke="${c}" stroke-width="4.4" stroke-linecap="round"/><rect x="3" y="35" width="12" height="21" rx="5.5" fill="${d}" stroke="${c}" stroke-width="1.6"/><rect x="85" y="35" width="12" height="21" rx="5.5" fill="${d}" stroke="${c}" stroke-width="1.6"/>`,
+      sorcier: (c, k) => `<path d="M31 16 53-28c2-3 5-2 5 1L70 16Z" fill="${c}"/><ellipse cx="50" cy="16" rx="31" ry="5" fill="${c}"/><path d="M33 11.5h35" stroke="${k}" stroke-width="3"/><path d="${STAR_D}" transform="translate(53 -4) scale(.9)" fill="${k}"/>`,
+      aureole: (c) => `<ellipse cx="50" cy="-5" rx="18" ry="4.5" fill="none" stroke="${c}" stroke-width="3"/>`,
+      corne: (c, k) => `<path d="M44 12 52-22 58 12Z" fill="${c}"/><path d="M46 5l11-3M48-4l8-2M50-13l5-1.5" stroke="${k}" stroke-width="1.8" stroke-linecap="round"/>`,
+      couronne: (c, k, d) => `<path d="M31 16V0l9.5 8L50-5l9.5 13L69 0v16Z" fill="${c}" stroke="${d}" stroke-width="1.2" stroke-linejoin="round"/><circle cx="50" cy="10" r="2.4" fill="#FF5D6C"/><circle cx="39.5" cy="11" r="1.7" fill="#5B8CFF"/><circle cx="60.5" cy="11" r="1.7" fill="#3DDC97"/>`,
+      cacheor: (c, k, d) => `<path d="M17 32C17 8 33-2 50-2s33 10 33 34" fill="none" stroke="${d}" stroke-width="3"/><circle cx="14" cy="34" r="8.5" fill="${c}"/><circle cx="86" cy="34" r="8.5" fill="${c}"/><circle cx="11.5" cy="31.5" r="2.5" fill="${k}"/><circle cx="83.5" cy="31.5" r="2.5" fill="${k}"/>`,
+      fleurs: (c, k) => `<path d="M22 20Q50 0 78 20" fill="none" stroke="#3DB37A" stroke-width="2.4"/>` + [[24, 18], [36, 10], [50, 7.5], [64, 10], [76, 18]].map(([x, y], i) => flower(x, y, .62, i % 2 ? k : c, i % 2 ? c : '#FFD84D')).join(''),
+      cocci: (c) => `<circle cx="55" cy="4.5" r="3" fill="#2B2E3F"/><ellipse cx="62" cy="5" rx="8" ry="6.5" fill="${c}"/><path d="M62-1.5V11.5" stroke="#0A0B10" stroke-width="1.2"/><g fill="#0A0B10"><circle cx="58.5" cy="4" r="1.5"/><circle cx="65.5" cy="7" r="1.5"/><circle cx="59" cy="8.5" r="1.2"/><circle cx="66" cy="2.5" r="1.2"/></g>`,
+      parapluie: (c, k) => `<path d="M50-4V9" stroke="${k}" stroke-width="1.8" stroke-linecap="round"/><path d="M27-4Q50-30 73-4Q67-8 61-4 55-8 50-4 45-8 39-4 33-8 27-4Z" fill="${c}"/>`,
+      erable: (c) => `<path d="M62-8l2.5 5 4-2-1 5 5 1-4 3 2 3-5-.5V9h-1.6V5.5l-5 .5 2-3-4-3 5-1-1-5 4 2Z" fill="${c}"/>`,
+      champi: (c) => `<path d="M28 18C28 0 38-6 50-6s22 6 22 24Z" fill="${c}"/><g fill="#fff"><circle cx="40" cy="4" r="3.2"/><circle cx="55" cy="0" r="2.6"/><circle cx="62" cy="10" r="2.2"/><circle cx="46" cy="12" r="1.8"/></g>`,
+      noel: (c) => `<path d="M24 20C26 4 40-4 54-3c13 1 25 8 33 18l-7 3c-6-7-12-10-17-10 7 4 12 9 13 12Z" fill="${c}"/><rect x="21" y="15" width="58" height="8" rx="4" fill="#F4F5F8"/><circle cx="87" cy="17" r="5" fill="#F4F5F8"/>`,
+      renne: (c) => `<path d="M40 11 33-5M34-1l-7-4M36 4l-7 2M60 11l7-16M66-1l7-4M64 4l7 2" stroke="${c}" stroke-width="3" stroke-linecap="round" fill="none"/>`,
+      citrouille: (c, k, d) => `<ellipse cx="50" cy="2" rx="14" ry="10.5" fill="${c}"/><path d="M44-7Q40 2 44 12M56-7Q60 2 56 12M50-8V12" stroke="${d}" stroke-width="1.4" fill="none"/><path d="M50-8q1-5 4-6" stroke="#3DB37A" stroke-width="2.4" stroke-linecap="round" fill="none"/>`,
+      cone: (c, k) => `<path d="M38 12 52-24 64 12Z" fill="${c}"/><path d="M41.5 3h19.5M45-6h13M48.5-15h6" stroke="${k}" stroke-width="2.6"/><circle cx="52" cy="-25" r="3.6" fill="${k}"/>`,
+      cadeau: (c, k) => `<path d="M50 8C40-6 30 0 36 6ZM50 8C60-6 70 0 64 6Z" fill="${c}"/><path d="M50 8 44 18M50 8l6 10" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="7" r="3.4" fill="${k}"/>`,
+      coeurs: (c, k) => `<path d="M22 20Q50 0 78 20" fill="none" stroke="${k}" stroke-width="1.6"/>` + [[25, 17, .5], [37, 10, .6], [50, 7, .75], [63, 10, .6], [75, 17, .5]].map(([x, y, s], i) => `<path d="${H}" transform="translate(${x} ${y}) scale(${s})" fill="${i % 2 ? k : c}"/>`).join(''),
+      lapin: (c, k) => `<ellipse cx="40" cy="-6" rx="5.5" ry="15" fill="${c}" transform="rotate(-12 40 -6)"/><ellipse cx="60" cy="-6" rx="5.5" ry="15" fill="${c}" transform="rotate(12 60 -6)"/><ellipse cx="40" cy="-5" rx="2.5" ry="10" fill="${k}" transform="rotate(-12 40 -5)"/><ellipse cx="60" cy="-5" rx="2.5" ry="10" fill="${k}" transform="rotate(12 60 -5)"/>`,
+      plume: (c, k) => `<path d="M58 9C56-6 64-18 76-22 74-10 68 0 58 9Z" fill="${c}"/><path d="M58 9C63-2 68-10 74-19" stroke="${k}" stroke-width="1.4" fill="none"/>`,
+      /* visage */
+      rondes: (c) => `<g fill="none" stroke="${c}" stroke-width="2"><circle cx="37" cy="45" r="11.5"/><circle cx="63" cy="45" r="11.5"/><path d="M48.5 44q1.5-1.6 3 0"/></g>`,
+      soleil: (c) => `<g stroke="${c}" stroke-width="1.8"><rect x="24" y="37" width="24" height="15" rx="6" fill="#0A0B10"/><rect x="52" y="37" width="24" height="15" rx="6" fill="#0A0B10"/><path d="M48 42q2-1.6 4 0" fill="none"/></g><path d="M29 47l6-6M57 47l6-6" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>`,
+      etoiles: (c) => `<g fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width=".7"><path d="${STAR_D}" transform="translate(37 45) scale(2.7)"/><path d="${STAR_D}" transform="translate(63 45) scale(2.7)"/></g>`,
+      lcoeurs: (c) => `<g fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="1.2"><path d="${H}" transform="translate(37 46) scale(1.35)"/><path d="${H}" transform="translate(63 46) scale(1.35)"/></g><path d="M48.5 43q1.5-1.6 3 0" fill="none" stroke="${c}" stroke-width="1.6"/>`,
+      monocle: (c) => `<circle cx="63" cy="45" r="12" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-width="2.2"/><path d="M73 51q6 8 2 18" fill="none" stroke="${c}" stroke-width="1.2" stroke-dasharray="2 1.6"/>`,
+      masque: (c) => mask(c),
+      ski: (c, k) => `<path d="M19 45H9M81 45h10" stroke="${c}" stroke-width="3.5"/><rect x="19" y="35" width="62" height="21" rx="10.5" fill="${c}" fill-opacity=".42" stroke="${k}" stroke-width="2"/><path d="M26 41q6-3 12-3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7" fill="none"/>`,
+      moustache: (c) => `<path d="M50 61c-3-4-10-5-15-1-3 2-6 1-7-1 0 5 6 8 12 6 4-1 7-3 10-4 3 1 6 3 10 4 6 2 12-1 12-6-1 2-4 3-7 1-5-4-12-3-15 1Z" fill="${c}"/>`,
+      pixel: (c) => `<path d="M22 38h56v5h-3v5h-3v4H55v-4h-3v-5h-4v5h-3v4H28v-4h-3v-5h-3Z" fill="#0A0B10" stroke="${c}" stroke-width="1.2"/><path d="M30 41h3v3h-3zM58 41h3v3h-3z" fill="#fff"/>`,
+      plumes: (c, k) => mask(c) + `<path d="M80 38c6-10 14-12 18-10-3 6-9 10-18 12Z" fill="${k}"/><path d="M80 40c8-4 14-2 16 1-5 3-11 2-16-1Z" fill="${c}"/>`,
+      /* cou */
+      echarpe: (c, k) => scarf(c, k),
+      foulard: (c, k) => `<path d="M15 60Q50 71 85 60L50 82Z" fill="${c}"/><g fill="${k}"><circle cx="38" cy="67" r="1.6"/><circle cx="50" cy="70" r="1.6"/><circle cx="62" cy="67" r="1.6"/><circle cx="50" cy="77" r="1.4"/><circle cx="44" cy="73" r="1.4"/><circle cx="56" cy="73" r="1.4"/></g>`,
+      papillon: (c, k) => `<path d="M50 66 37 58.5v15ZM50 66l13-7.5v15Z" fill="${c}"/><rect x="46.5" y="62.5" width="7" height="7" rx="2.4" fill="${k}"/>`,
+      perles: (c, k) => onCurve(13, 14, 61, 50, 80, 86, 61, (x, y) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="${c}"/><circle cx="${(x - .8).toFixed(1)}" cy="${(y - .8).toFixed(1)}" r=".8" fill="${k}"/>`),
+      cravate: (c, k) => `<path d="M46 61h8l-2.5 5L56 80l-6 4-6-4 4.5-14Z" fill="${c}"/><path d="M47 72l6-3M46.5 77l7-3.5" stroke="${k}" stroke-width="1.6"/>`,
+      collerette: (c) => `<path d="M13 59Q50 71 87 59L84 66Q78 71 72 67 66 72 60 68 55 73 50 69 45 73 40 68 34 72 28 67 22 71 16 66Z" fill="${c}"/>`,
+      clochette: (c) => `<path d="M13 60Q50 72 87 60" stroke="${c}" stroke-width="4.5" fill="none"/><path d="M44.5 74a5.5 5.5 0 0 1 11 0v3h-11Z" fill="#FFC94A"/><circle cx="50" cy="79" r="1.6" fill="#C9962A"/>`,
+      carreaux: (c, k, d) => scarf(c, k) + `<path d="M20 63l4 9M32 66l3 9M44 68l2 8M56 68l-1 8M68 66.5l-2 8M80 63l-3 8" stroke="${d}" stroke-width="1.6"/>`,
+      guirlande: (c) => `<path d="M12 61Q50 76 88 61" stroke="#2F7A4F" stroke-width="2.4" fill="none"/>` + onCurve(8, 12, 61, 50, 76, 88, 61, (x, y, i) => `<ellipse cx="${x.toFixed(1)}" cy="${(y + 2.6).toFixed(1)}" rx="2.2" ry="3" fill="${[c, '#FFD84D', '#5B8CFF', '#FF5D6C', '#3DDC97'][i % 5]}"/>`),
+      medaille: (c, k, d) => `<path d="M38 58 50 72 62 58" stroke="${k}" stroke-width="4" fill="none"/><circle cx="50" cy="74" r="6.5" fill="${c}" stroke="${d}" stroke-width="1.2"/><path d="${STAR_D}" transform="translate(50 74) scale(.75)" fill="${d}"/>`,
+      /* corps */
+      tablier: (c, k) => `<path d="M29 59 18 49M71 59l11-10" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><path d="M29 58h42v18c-6 1.5-36 1.5-42 0Z" fill="${c}"/><rect x="42" y="64" width="16" height="8" rx="2.5" fill="none" stroke="${k}" stroke-width="1.6"/>`,
+      raye: (c) => `<path d="M8.5 61H91.5M10 67H90M14 72.5H86" stroke="${c}" stroke-width="3.2" opacity=".9"/>`,
+      salopette: (c, k) => `<path d="M34 61 22 50M66 61l12-11" stroke="${c}" stroke-width="3" stroke-linecap="round"/><path d="M34 60h32v16.5c-10 1-22 1-32 0Z" fill="${c}"/><circle cx="37.5" cy="63.5" r="1.8" fill="${k}"/><circle cx="62.5" cy="63.5" r="1.8" fill="${k}"/><rect x="44" y="65" width="12" height="7" rx="2" fill="none" stroke="${k}" stroke-width="1.4"/>`,
+      tutu: (c) => `<path d="M8 64Q50 72 92 64L93 70 88 74 82 72 76 77 70 74 64 78 57 75 50 79 43 75 36 78 30 74 24 77 18 72 12 74 7 70Z" fill="${c}" fill-opacity=".85"/>`,
+      gilet: (c, k) => `<path d="M14 54Q24 60 38 61V76H18Q11 70 10 62ZM86 54Q76 60 62 61V76H82Q89 70 90 62Z" fill="${c}"/><path d="M13 66h25M62 66h25" stroke="${k}" stroke-width="2.4"/>`,
+      cape: (c, k) => `<path d="M10 56 32 64 16 74ZM90 56 68 64 84 74Z" fill="${c}"/><path d="M32 64Q50 68 68 64" stroke="${c}" stroke-width="2" fill="none"/><circle cx="50" cy="66" r="3.4" fill="${k}"/>`,
+      ceinture: (c, k, d) => `<path d="M9 66Q50 74 91 66V71.5Q50 79.5 11 71.5Z" fill="${d}"/><rect x="40" y="65" width="20" height="13" rx="4" fill="${c}" stroke="${k}" stroke-width="1.4"/><path d="${STAR_D}" transform="translate(50 71.5) scale(.9)" fill="${k}"/>`,
+      sweat: (c, k, d) => `<path d="M9 60Q50 70 91 60V64Q88 74 50 76 12 74 9 64Z" fill="${c}" fill-opacity=".9"/><path d="M44 63v8M56 63v8" stroke="${k}" stroke-width="1.6" stroke-linecap="round"/><rect x="38" y="69" width="24" height="5.5" rx="2.7" fill="${d}"/>`,
+      bouee: (c) => `<ellipse cx="50" cy="70" rx="45" ry="8.5" fill="none" stroke="${c}" stroke-width="7"/><ellipse cx="50" cy="70" rx="45" ry="8.5" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="10 22" opacity=".9"/>`,
+    };
+
+    /* ---------- Le catalogue : 412 pièces générées depuis ces tableaux ---------- */
+    const ITEMS = [], byId = {};
+    const put = (o) => { o.id = 'i' + ITEMS.length; ITEMS.push(o); byId[o.id] = o; return o };
+
+    const CATS = [
+      { key: 'contours', n: 'Contours', desc: 'La couleur de sa lueur. Il en porte toujours une.' },
+      { key: 'chapeaux', n: 'Chapeaux', desc: 'Tout ce qui tient sur sa tête (ou presque).', slot: 'tete', total: 96, colors: ['framboise', 'menthe', 'citron', 'lavande', 'océan', 'nuit'], own: [0, 3, 5, 10, 17, 22, 30, 41, 52],
+        bases: [['Bonnet', 'bonnet', 'c'], ['Casquette', 'casquette', 'c'], ['Béret', 'beret', 'c'], ['Chapeau de paille', 'paille', 'c'], ['Nœud', 'noeud', 'c'], ['Fleur', 'fleur', 'c'], ['Pousse', 'pousse', 'c'], ['Toque', 'toque', 'r'], ['Haut-de-forme', 'hautforme', 'r'], ['Oreilles de chat', 'chat', 'r'], ['Antennes', 'antennes', 'r'], ['Casque audio', 'casque', 'r'], ['Chapeau de sorcier', 'sorcier', 'e'], ['Auréole', 'aureole', 'e'], ['Corne', 'corne', 'e'], ['Couronne', 'couronne', 'l']] },
+      { key: 'lunettes', n: 'Lunettes', desc: 'Pour voir la vie en étoiles (ou en cœurs).', slot: 'yeux', total: 64, colors: ['framboise', 'menthe', 'citron', 'lavande', 'océan', 'corail', 'caramel', 'or'], own: [0, 1, 3, 9, 15, 20],
+        bases: [['Lunettes rondes', 'rondes', 'c'], ['Lunettes de soleil', 'soleil', 'c'], ['Lunettes étoiles', 'etoiles', 'r'], ['Lunettes cœurs', 'lcoeurs', 'r'], ['Monocle', 'monocle', 'e'], ['Masque', 'masque', 'r'], ['Masque de ski', 'ski', 'c'], ['Moustache', 'moustache', 'c']] },
+      { key: 'echarpes', n: 'Écharpes', desc: 'Autour du cou, bien au chaud.', slot: 'cou', total: 58, colors: ['framboise', 'menthe', 'citron', 'lavande', 'océan', 'corail', 'crème', 'nuit', 'cerise'], own: [0, 2, 4, 8, 13, 19],
+        bases: [['Écharpe', 'echarpe', 'c'], ['Foulard', 'foulard', 'c'], ['Nœud papillon', 'papillon', 'c'], ['Collier de perles', 'perles', 'r'], ['Cravate', 'cravate', 'c'], ['Collerette', 'collerette', 'r'], ['Clochette', 'clochette', 'e']] },
+      { key: 'tenues', n: 'Tenues', desc: 'Le grand chic, du tablier au tutu.', slot: 'corps', total: 62, colors: ['framboise', 'menthe', 'citron', 'lavande', 'océan', 'corail', 'nuit', 'ardoise'], own: [0, 1, 5, 10, 19],
+        bases: [['Tablier', 'tablier', 'c'], ['Maillot rayé', 'raye', 'c'], ['Salopette', 'salopette', 'c'], ['Tutu', 'tutu', 'r'], ['Gilet de sauvetage', 'gilet', 'r'], ['Cape', 'cape', 'e'], ['Ceinture de champion', 'ceinture', 'e'], ['Sweat à capuche', 'sweat', 'c']] },
+      { key: 'saisons', n: 'Saisons', desc: 'Hiver, printemps, été, automne : chaque saison a son rayon.', total: 48, own: [0, 2, 6, 8],
+        bases: [['Bonnet à pompon', 'bonnet', 'c', 'tete', ['cerise', 'crème', 'nuit', 'menthe'], 'hiver'], ['Cache-oreilles', 'cacheor', 'c', 'tete', ['crème', 'framboise', 'océan', 'lavande'], 'hiver'], ['Écharpe de laine', 'echarpe', 'c', 'cou', ['cerise', 'nuit', 'caramel', 'crème'], 'hiver'],
+          ['Couronne de fleurs', 'fleurs', 'r', 'tete', ['framboise', 'citron', 'lavande', 'crème'], 'printemps'], ['Coccinelle', 'cocci', 'c', 'tete', ['cerise', 'citron', 'menthe', 'océan'], 'printemps'], ['Parapluie', 'parapluie', 'r', 'tete', ['citron', 'océan', 'framboise', 'menthe'], 'printemps'],
+          ['Chapeau de paille', 'paille', 'c', 'tete', ['crème', 'caramel', 'corail', 'citron'], 'été'], ['Bouée', 'bouee', 'c', 'corps', ['cerise', 'océan', 'menthe', 'citron'], 'été'], ['Lunettes de soleil', 'soleil', 'c', 'yeux', ['corail', 'océan', 'citron', 'menthe'], 'été'],
+          ["Feuille d'érable", 'erable', 'c', 'tete', ['corail', 'caramel', 'cerise', 'citron'], 'automne'], ['Champignon', 'champi', 'r', 'tete', ['cerise', 'caramel', 'crème', 'lavande'], 'automne'], ['Écharpe à carreaux', 'carreaux', 'r', 'cou', ['caramel', 'cerise', 'pistache', 'ardoise'], 'automne']] },
+      { key: 'evenements', n: 'Événements', desc: 'Noël, Halloween, ton anniversaire… Ils reviennent chaque année.', total: 36, own: [0, 6],
+        bases: [['Bonnet de Noël', 'noel', 'r', 'tete', ['cerise', 'menthe', 'or'], 'Noël'], ['Bois de renne', 'renne', 'r', 'tete', ['caramel', 'or', 'crème'], 'Noël'], ['Guirlande', 'guirlande', 'e', 'cou', ['cerise', 'or', 'océan'], 'Noël'],
+          ['Citrouille', 'citrouille', 'r', 'tete', ['potiron', 'lavande', 'pistache'], 'Halloween'], ['Chapeau de sorcière', 'sorcier', 'e', 'tete', ['nuit', 'lavande', 'potiron'], 'Halloween'], ['Masque à plumes', 'plumes', 'e', 'yeux', ['lavande', 'cerise', 'or'], 'Carnaval'],
+          ['Cône de fête', 'cone', 'c', 'tete', ['framboise', 'citron', 'océan'], 'Anniversaire'], ['Nœud cadeau', 'cadeau', 'r', 'tete', ['cerise', 'or', 'menthe'], 'Anniversaire'], ['Couronne de cœurs', 'coeurs', 'e', 'tete', ['framboise', 'cerise', 'crème'], 'Saint-Valentin'],
+          ['Lunettes cœurs', 'lcoeurs', 'r', 'yeux', ['framboise', 'cerise', 'lavande'], 'Saint-Valentin'], ['Oreilles de lapin', 'lapin', 'r', 'tete', ['crème', 'lavande', 'citron'], 'Pâques'], ['Casque de DJ', 'casque', 'e', 'tete', ['océan', 'citron', 'framboise'], 'Fête de la musique']] },
+      { key: 'rares', n: 'Rares', desc: 'Très difficiles à obtenir. Il en rêve la nuit.' },
+    ];
+    const EVENT_LOCK = { Halloween: ['📅 31 oct.', 'Revient le 31 octobre pour Halloween.'], Carnaval: ['📅 févr.', 'Revient en février pour le carnaval.'], Anniversaire: ['🎂 Ton anniv', "Offert le jour de ton anniversaire. Yumi a noté la date, promis."], 'Saint-Valentin': ['📅 14 févr.', 'Revient le 14 février pour la Saint-Valentin.'], 'Pâques': ['📅 printemps', 'Revient au printemps pour Pâques.'], 'Fête de la musique': ['📅 21 juin', 'Revient le 21 juin pour la fête de la musique.'] };
+
+    /* Contours : les lueurs de base + des lueurs en plus */
+    const RIM_NEW = { gr_lagon: ['#16C1C8', '#3FE0D0', '#9BF6E8'], gr_citron: ['#E8D22A', '#FFE45C', '#FFF3A8'], gr_corail: ['#FF6B5A', '#FF8F70', '#FFC2A8'], gr_glacier: ['#8FD8FF', '#BFE9FF', '#FFFFFF'], gr_lave: ['#FF3D1F', '#FF7A1A', '#FFC23D'], gr_aurore: ['#3DDC97', '#5B8CFF', '#B07BFF'], gr_foret: ['#1F8F5A', '#3DB37A', '#A8D86B'], gr_peche: ['#FF9F80', '#FFBFA0', '#FFE0CC'], gr_orage: ['#5A6078', '#7B8299', '#9BB8FF'], gr_prune: ['#7A2E8F', '#A24FC0', '#D98AF0'], gr_sorbet: ['#FF8AD9', '#FFD84D', '#7FE0C0'], gr_neon: ['#39FF88', '#3FE0FF', '#FF4DD2'], gr_pistache: ['#8CC63F', '#A8D86B', '#D9F0A8'], gr_crepuscule: ['#FF7A59', '#C04FB0', '#4A52A0'], gr_ocean: ['#0E5FA8', '#2E8BE0', '#7FD0FF'], gr_ambre: ['#C9731A', '#E8A03D', '#FFD08A'], gr_rubis: ['#B0102E', '#E8344E', '#FF8AA0'], gr_saphir: ['#1C3FAA', '#3F6BFF', '#9BB0FF'], gr_opale: ['#F2E8D5', '#C9E8F0', '#F5C8E8'], gr_or: ['#B8860B', '#FFC94A', '#FFF0B0'] };
+    Object.assign(RIMS, RIM_NEW);
+    [['calm', 'Calme', 'c', 1], ['work', 'Bleu boulot', 'c', 1], ['think', 'Lavande', 'c'], ['warn', 'Abricot', 'c'], ['error', 'Cerise', 'c'], ['done', 'Menthe', 'c', 1], ['joy', 'Bonbon', 'r', 1], ['cosmos', 'Cosmos', 'l'],
+     ['gr_lagon', 'Lagon', 'r'], ['gr_citron', 'Citron', 'c'], ['gr_corail', 'Corail', 'c'], ['gr_glacier', 'Glacier', 'r'], ['gr_lave', 'Lave', 'e'], ['gr_aurore', 'Aurore', 'e'], ['gr_foret', 'Forêt', 'c'], ['gr_peche', 'Pêche', 'c'], ['gr_orage', "Ciel d'orage", 'r'], ['gr_prune', 'Prune', 'r'],
+     ['gr_sorbet', 'Sorbet', 'r'], ['gr_neon', 'Néon', 'e'], ['gr_pistache', 'Pistache', 'c'], ['gr_crepuscule', 'Crépuscule', 'e'], ['gr_ocean', 'Océan', 'c'], ['gr_ambre', 'Ambre', 'r'], ['gr_rubis', 'Rubis', 'e'], ['gr_saphir', 'Saphir', 'e'], ['gr_opale', 'Opale', 'l'], ['gr_or', 'Or massif', 'l']]
+      .forEach(([rim, n, r, own]) => put({ cat: 'contours', slot: 'contour', name: 'Contour ' + n, short: n, rim, r, owned: !!own }));
+
+    /* Rayons générés : chaque forme dans plusieurs coloris, mélangés pour que chaque page soit variée */
+    CATS.filter(c => c.bases).forEach(cat => {
+      const list = [], rounds = Math.max(...cat.bases.map(b => (b[4] || cat.colors).length));
+      for (let r = 0; r < rounds; r++) cat.bases.forEach(([n, f, rar, slot, cols, tag], b) => {
+        const pal = cols || cat.colors; if (r >= pal.length) return;
+        const cn = cols ? cols[r] : pal[(b + r) % pal.length];
+        list.push({ cat: cat.key, slot: slot || cat.slot, name: `${n} ${cn}`, short: n, f, c: COL[cn], r: rar, tag });
+      });
+      list.slice(0, cat.total).forEach((o, i) => { o.owned = cat.own.includes(i); put(o) });
+    });
+
+    /* Rares : des pièces uniques, chacune avec sa façon de l'obtenir */
+    [['Couronne cosmique', 'couronne', '#9B7BFF', 'l', 'tete', { lvl: 50 }], ['Auréole dorée', 'aureole', '#FFC94A', 'l', 'tete', { need: 'serie' }], ['Corne arc-en-ciel', 'corne', '#FF8AD9', 'l', 'tete', { lvl: 40 }],
+     ['Lunettes pixel', 'pixel', '#3FE0FF', 'e', 'yeux', { price: 650 }], ['Cape de comète', 'cape', '#3FE0FF', 'l', 'corps', { lvl: 30 }], ['Monocle en or', 'monocle', '#FFC94A', 'e', 'yeux', { price: 900 }],
+     ['Chapeau de sorcier étoilé', 'sorcier', '#2E2A6E', 'l', 'tete', { lvl: 40 }], ['Toque du grand chef', 'toque', '#F4F5F8', 'e', 'tete', { price: 700 }], ['Ceinture de champion', 'ceinture', '#FFC94A', 'l', 'corps', { need: 'anecdotes' }],
+     ['Lunettes diamant', 'etoiles', '#BFE9FF', 'l', 'yeux', { lvl: 50 }], ['Écharpe aurore', 'echarpe', '#5BD6B0', 'e', 'cou', { price: 800 }], ['Antennes de martien', 'antennes', '#39FF88', 'e', 'tete', { need: 'parties' }],
+     ['Couronne de glace', 'couronne', '#BFE9FF', 'l', 'tete', { lvl: 30 }], ["Médaille d'or", 'medaille', '#FFC94A', 'e', 'cou', { need: 'serie' }], ['Pousse dorée', 'pousse', '#FFC94A', 'e', 'tete', { owned: true }],
+     ['Nœud diamant', 'noeud', '#BFE9FF', 'l', 'tete', { price: 1500 }], ['Haut-de-forme de magicien', 'hautforme', '#2B2E3F', 'e', 'tete', { price: 750 }], ['Casque néon', 'casque', '#FF4DD2', 'e', 'tete', { lvl: 25 }],
+     ['Masque de super-héros', 'masque', '#E8344E', 'e', 'yeux', { price: 600 }], ['Plume de phénix', 'plume', '#FF7A1A', 'l', 'tete', { lvl: 50 }]]
+      .forEach(([name, f, c, r, slot, o]) => put({ cat: 'rares', slot, name, short: name, f, c, r, owned: !!o.owned, price: o.price, lvl: o.lvl, need: o.need }));
+
+    /* Prix et verrous : déterministes, pour que l'écran soit le même à chaque ouverture */
+    const NEEDS = { serie: ['🔥 Série 30 j', 'Garde ta série 30 jours d’affilée.', 12, 30, 'jours'], anecdotes: ['📖 100 anecdotes', 'Apprends 100 anecdotes avec Yumi.', 47, 100, 'anecdotes'], parties: ['🎮 50 parties', 'Joue 50 parties dans les jeux.', 31, 50, 'parties'] };
+    ITEMS.forEach((it, n) => {
+      if (it.owned) return;
+      const h = (n * 7 + 3) % 12;
+      if (it.cat === 'evenements' && it.tag !== 'Noël') { it.lock = EVENT_LOCK[it.tag][0]; it.why = EVENT_LOCK[it.tag][1] }
+      else if (it.need) { const d = NEEDS[it.need]; it.lock = d[0]; it.why = d[1]; it.prog = d.slice(2) }
+      else if (!it.price && !it.lvl) {
+        if (it.r === 'l' && h < 9) it.lvl = [30, 40, 50][h % 3];
+        else if (it.r === 'e' && h % 3 === 0) it.lvl = h % 2 ? 20 : 25;
+        else if (it.r === 'r' && h === 5) it.lvl = 18;
+      }
+      if (it.lvl) { it.lock = 'Niv. ' + it.lvl; it.why = `Atteins le niveau ${it.lvl}.`; it.prog = [WORLD.niveau, it.lvl, 'niveaux'] }
+      if (!it.lock && !it.price) it.price = { c: 60 + (h % 6) * 10, r: 180 + (h % 5) * 20, e: 420 + (h % 4) * 60, l: 1000 + (h % 3) * 250 }[it.r];
+      if (it.cat === 'evenements' && it.tag === 'Noël') it.badge = 'Noël';
+    });
+
+    /* ---------- État ---------- */
+    let coins = WORLD.pieces, cat = 'chapeaux', filt = 'tout', page = 1, trial = null, cur = null;
+    const ownedOf = (slot) => ITEMS.filter(i => i.owned && i.slot === slot);
+    const findOwned = (f, slot) => ITEMS.find(i => i.owned && i.f === f && (!slot || i.slot === slot));
+    const rimId = (rim) => ITEMS.find(i => i.rim === rim).id;
+    const worn = { contour: rimId('calm'), tete: findOwned('bonnet').id, yeux: null, cou: findOwned('echarpe', 'cou').id, corps: null };
+    const looks = [
+      { n: 'Dimanche', o: { contour: rimId('joy'), tete: findOwned('fleur').id, yeux: findOwned('lcoeurs').id, cou: null, corps: findOwned('tutu').id } },
+      { n: 'Explorateur', o: { contour: rimId('done'), tete: findOwned('paille').id, yeux: findOwned('soleil').id, cou: findOwned('foulard').id, corps: null } },
+      null,
+    ];
+    const LOOK_NAMES = ['Grand soir', 'Week-end', 'Pyjama chic', 'Gala', 'Rentrée', 'Super-héros'];
+    let lookTurn = 0;
+
+    const art = (it) => it.art || (it.art = it.f ? A[it.f](it.c, shade(it.c, .45, 255), shade(it.c, .45, 0)) : '');
+    const dressOf = (o) => { const g = (s) => o[s] ? byId[o[s]] : null; return { rim: g('contour').rim, top: g('tete') ? art(g('tete')) : '', face: ['corps', 'cou', 'yeux'].map(s => g(s) ? art(g(s)) : '').join('') } };
+    const current = () => { const o = { ...worn }; if (trial) o[byId[trial].slot] = trial; return o };
+    const rimNow = () => dressOf(current()).rim;
+
+    /* ---------- Yumi en direct ---------- */
+    const host = q('yumi'), say = q('say');
+    const yEl = liveEvo(host, 'enfant', { size: 130, mood: 'heureux', ...dressOf(worn) });
+    let moodT, sceneT, lastLine = '';
+    function paint() {
+      const d = dressOf(current()), G = `url(#${yEl.querySelector('linearGradient').id})`;
+      yEl.querySelectorAll('.evo-x').forEach(n => n.remove());
+      if (d.top) yEl.querySelector('.tops').insertAdjacentHTML('afterbegin', `<g class="evo-x">${d.top.replaceAll('{G}', G)}</g>`);
+      if (d.face) yEl.querySelector('.props').insertAdjacentHTML('afterbegin', `<g class="evo-x">${d.face.replaceAll('{G}', G)}</g>`);
+      setMood(yEl, yEl._mood || 'heureux', d.rim);
+    }
+    function talk(t) { if (Array.isArray(t)) { const pool = t.filter(x => x !== lastLine); t = pick(pool.length ? pool : t) } lastLine = t; say.textContent = t }
+    function react(mood, pose, line) {
+      if (yEl._blob && yEl.dataset.scene) { clearTimeout(sceneT); yEl._blob.setScene(null) }
+      setMood(yEl, mood, rimNow()); if (pose) playPose(yEl, pose); if (line) talk(line);
+      clearTimeout(moodT); moodT = setTimeout(() => setMood(yEl, 'heureux', rimNow()), 2800);
+    }
+    function scene(name, ms, line) {
+      clearTimeout(moodT); clearTimeout(sceneT); yEl._blob.setScene(name); if (line) talk(line);
+      sceneT = setTimeout(() => { yEl._blob.setScene(null); setMood(yEl, 'neutre', rimNow()) }, ms);
+    }
+
+    const LINES = {
+      contour: ['Nouvelle couleur, nouveau moi !', 'Je brille autrement, tu trouves pas ?', 'Ça change tout, hein ?', 'Je suis plus lumineux que le soleil.'],
+      tete: ['Ça me va trop bien, non ?', 'Je me sens plus grand avec ça.', 'Attention, chapeau de compétition.', 'Tu crois que ça tient si je saute ?'],
+      yeux: ['Je vois la vie autrement.', 'Regarde-moi ce style !', "Je ne vois plus rien, mais c'est joli.", 'Très classe. Très moi.'],
+      cou: ['Tout doux autour du cou.', 'Parfait pour les courants d’air.', 'Je suis prêt pour un défilé.', 'Ça gratte un peu, mais j’assume.'],
+      corps: ['Tenue validée !', 'On va où, habillé comme ça ?', 'Je peux garder ça pour dormir ?', 'Je me sens tout neuf.'],
+    };
+    const SPECIAL = { couronne: 'Inclinez-vous, je suis le roi.', sorcier: 'Abracadabra… Raté, je suis toujours là.', moustache: 'Bonjour, je suis un monsieur très sérieux.', monocle: 'Fort intéressant, très cher.', tutu: 'Je fais des pointes, regarde !', casque: 'Mets du son !', bouee: "Il est où, l'océan ?", parapluie: 'Comme ça, plus de nuage sur ma tête.', aureole: 'Je suis un ange. Enfin, presque.', noel: 'C’est bientôt Noël, je le sens !', citrouille: 'Bouh ! Tu as eu peur ?', cone: "C'est ma fête ? Non ? Dommage.", lapin: 'Je saute plus haut avec, regarde !', toque: 'Chef Yumi, à votre service.', pixel: 'Trop facile.', chat: 'Miaou. Enfin, je crois.', antennes: 'Je capte la radio des martiens.', cape: 'Super-Yumi, prêt à décoller !', tablier: 'On cuisine quoi ? De la fraise ?', ceinture: 'Champion du monde de la sieste.', pousse: 'Si tu m’arroses, je grandis ?', renne: 'Le traîneau, c’est par où ?' };
+    const POSE = { contour: 'pop', tete: 'saut', yeux: 'boing', cou: 'etirer', corps: 'secouer' };
+    function cheer(it) {
+      const line = it.r === 'l' ? 'Légendaire. Comme moi.' : SPECIAL[it.f] && Math.random() < .7 ? SPECIAL[it.f] : LINES[it.slot];
+      react(it.f === 'moustache' ? 'concentre' : it.slot === 'yeux' && Math.random() < .5 ? 'clin' : 'heureux', it.r === 'l' ? 'celebrer' : POSE[it.slot], line);
+    }
+
+    /* ---------- Mettre et enlever ---------- */
+    function equip(it) {
+      worn[it.slot] = it.id; if (trial && byId[trial].slot === it.slot) trial = null;
+      paint(); cheer(it); refresh(it.slot === 'contour');
+    }
+    function unequip(slot) {
+      if (slot === 'contour') { react('agace', 'secouer', 'Il me faut bien une couleur ! Choisis-en une autre.'); return }
+      worn[slot] = null; if (trial && byId[trial].slot === slot) trial = null;
+      paint(); react('curieux', 'secouer', pick(['Ah, tu me l’enlèves ?', 'Bon, je le range.', 'Je l’aimais bien, moi.'])); refresh();
+    }
+
+    /* ---------- Rendu ---------- */
+    const coinsEl = q('coins');
+    function setCoins(n) { coins = n; coinsEl.textContent = '🪙 ' + fmt(coins); coinsEl.classList.remove('bump'); void coinsEl.offsetWidth; coinsEl.classList.add('bump') }
+    function big(n) { return n >= 1e9 ? `${(n / 1e9).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} milliard${n >= 2e9 ? 's' : ''}` : n >= 1e6 ? `${(n / 1e6).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} million${n >= 2e6 ? 's' : ''}` : fmt(n) }
+    function collection() {
+      const own = ITEMS.filter(i => i.owned).length;
+      q('count').textContent = `${own} / ${ITEMS.length}`; q('cbar').style.width = (own / ITEMS.length * 100).toFixed(1) + '%';
+      const all = ['tete', 'yeux', 'cou', 'corps'].reduce((p, s) => p * (ITEMS.filter(i => i.slot === s).length + 1), ITEMS.filter(i => i.slot === 'contour').length);
+      const mine = ['tete', 'yeux', 'cou', 'corps'].reduce((p, s) => p * (ownedOf(s).length + 1), ownedOf('contour').length);
+      q('combos').innerHTML = `Combinaisons possibles : <b>${big(all)}</b>. Rien qu'avec tes pièces : <b>${fmt(mine)}</b> looks.`;
+    }
+    function slots() {
+      const o = current();
+      q('slots').innerHTML = Object.keys(SLOT).map(s => { const it = o[s] && byId[o[s]]; return `<button class="gr-slot${it ? ' on' : ''}" data-s="${s}" aria-label="${SLOT[s][1]}${it ? ' : ' + it.name : ', vide'}"><i>${SLOT[s][0]}</i><span>${it ? it.short : SLOT[s][1]}</span></button>` }).join('');
+      const tb = q('trial'); if (trial) { tb.hidden = false; tb.textContent = `À l'essai : ${byId[trial].name}  ✕` } else tb.hidden = true;
+    }
+    function renderLooks() {
+      q('looks').innerHTML = looks.map((l, i) => l ? `<button class="gr-look" data-l="${i}" aria-label="Enfiler le look ${l.n}">${evo('enfant', { size: 50, mood: 'heureux', ...dressOf(l.o) })}<span>${l.n}</span></button>` : `<button class="gr-look empty" data-l="${i}"><b>+</b><span>Enregistrer ici</span></button>`).join('');
+    }
+    function chips() {
+      q('chips').innerHTML = CATS.map(c => { const all = ITEMS.filter(i => i.cat === c.key); return `<button class="gr-chip${c.key === cat ? ' on' : ''}" role="tab" aria-selected="${c.key === cat}" data-c="${c.key}">${c.n} <small>${all.filter(i => i.owned).length}/${all.length}</small></button>` }).join('');
+    }
+    const FILTERS = [['tout', 'Tout'], ['moi', 'À toi'], ['achat', 'En vente'], ['bloque', 'Bloqués']];
+    const pass = (i) => filt === 'tout' || (filt === 'moi' && i.owned) || (filt === 'achat' && !i.owned && !i.lock) || (filt === 'bloque' && !i.owned && i.lock);
+    function status(it, o) { return o[it.slot] === it.id ? (trial === it.id ? "À l'essai" : '✓ Porté') : it.owned ? '✓ À toi' : it.lock ? (it.lvl ? '🔒 ' : '') + it.lock : '🪙 ' + fmt(it.price) }
+    function tile(it, o, rim) {
+      const d = it.slot === 'contour' ? { rim: it.rim } : { rim, top: it.slot === 'tete' ? art(it) : '', face: it.slot === 'tete' ? '' : art(it) };
+      const on = o[it.slot] === it.id;
+      return `<button class="gr-t${it.owned ? ' own' : ''}${on ? ' on' : ''}" style="--rc:${RAR[it.r].col}" data-i="${it.id}" aria-label="${it.name}, ${RAR[it.r].n}, ${status(it, o)}">
+        <span class="gr-rd"></span>${it.badge ? `<span class="gr-badge">${it.badge}</span>` : ''}
+        <span class="gr-ty">${evo('enfant', { size: 44, mood: it.lock && !it.owned ? 'sommeil' : 'neutre', cls: it.lock && !it.owned ? 'locked' : '', ...d })}</span>
+        <span class="gr-tn">${it.name}</span><span class="gr-ts">${status(it, o)}</span></button>`;
+    }
+    function grid() {
+      const c = CATS.find(x => x.key === cat), all = ITEMS.filter(i => i.cat === cat), list = all.filter(pass), shown = list.slice(0, page * 24), o = current(), rim = rimNow();
+      q('catname').textContent = c.n; q('catdesc').textContent = c.desc;
+      q('catcount').textContent = `${all.filter(i => i.owned).length} / ${all.length} à toi`;
+      q('filt').innerHTML = FILTERS.map(([k, n]) => `<button class="${k === filt ? 'on' : ''}" data-f="${k}">${n} <small>${all.filter(i => { const f = filt; filt = k; const p = pass(i); filt = f; return p }).length}</small></button>`).join('');
+      q('grid').innerHTML = shown.map(it => tile(it, o, rim)).join('');
+      const em = q('empty'); em.hidden = !!list.length;
+      em.textContent = filt === 'moi' ? 'Rien à toi dans ce rayon pour l’instant. Ça viendra !' : filt === 'bloque' ? 'Rien de bloqué ici, tout est à portée.' : 'Tu as déjà tout ce rayon. Bravo !';
+      const more = q('more'), rest = list.length - shown.length; more.hidden = rest <= 0;
+      more.textContent = `Voir ${Math.min(24, rest)} de plus (encore ${rest})`;
+    }
+    function refresh(full) {
+      slots(); collection(); chips();
+      if (full) { grid(); return }
+      const o = current();
+      q('grid').querySelectorAll('.gr-t').forEach(b => { const it = byId[b.dataset.i]; b.classList.toggle('on', o[it.slot] === it.id); b.classList.toggle('own', !!it.owned); b.querySelector('.gr-ts').textContent = status(it, o) });
+    }
+    q('leg').innerHTML = Object.values(RAR).map(r => `<span><i style="background:${r.col}"></i>${r.n}</span>`).join('');
+
+    /* ---------- Fiche d'une pièce ---------- */
+    const sheet = q('sheet'), scrim = q('scrim'), buy = q('sh-buy'); let shY = null;
+    function openSheet(it) {
+      cur = it; const o = { ...current(), [it.slot]: it.id };
+      if (shY) { const k = LIVE.indexOf(shY._blob); if (k >= 0) LIVE.splice(k, 1) }
+      shY = liveEvo(q('sh-y'), 'enfant', { size: 112, mood: it.lock ? 'curieux' : 'heureux', ...dressOf(o) });
+      const rp = q('sh-rar'); rp.textContent = RAR[it.r].n; rp.style.setProperty('--rc', RAR[it.r].col);
+      q('sh-n').textContent = it.name;
+      const c = CATS.find(x => x.key === it.cat);
+      q('sh-meta').textContent = [WHERE[it.slot], c.n, it.tag && (it.cat === 'saisons' ? 'saison : ' + it.tag : it.tag)].filter(Boolean).join(' · ');
+      let info;
+      if (it.lock) {
+        const p = it.prog;
+        info = `<b>🔒 ${it.why}</b>` + (p ? `<div class="bar"><span style="width:${Math.min(100, p[0] / p[1] * 100).toFixed(0)}%"></span></div><small>${p[0]} / ${p[1]} ${p[2]}${p[2] === 'niveaux' ? ` · encore ${p[1] - p[0]} niveaux, une anecdote rapporte 40 XP` : ''}</small>` : '<small>En attendant, tu peux toujours l’essayer.</small>');
+        buy.textContent = 'Compris'; buy.className = 'gr-buy';
+      } else if (coins >= it.price) {
+        info = `Prix : <b>🪙 ${fmt(it.price)}</b><small>Il te restera 🪙 ${fmt(coins - it.price)}.${it.badge ? ' En boutique jusqu’au 31 décembre.' : ''}</small>`;
+        buy.textContent = `Acheter · 🪙 ${fmt(it.price)}`; buy.className = 'gr-buy';
+      } else {
+        info = `Prix : <b>🪙 ${fmt(it.price)}</b><small>Il te manque 🪙 ${fmt(it.price - coins)}. Un quiz réussi ou quelques parties, et ça vient vite.</small>`;
+        buy.textContent = `Il manque 🪙 ${fmt(it.price - coins)}`; buy.className = 'gr-buy poor';
+      }
+      q('sh-info').innerHTML = info;
+      sheet.classList.add('open'); scrim.classList.add('open'); sheet.setAttribute('aria-hidden', 'false');
+      if (it.lock) react('curieux', 'boing', pick(['Celui-là, je le veux trop.', 'Un jour il sera à moi. Un jour…', 'Patience, on y arrive.']));
+      else react('surpris', 'pop', pick(['Oh ! Il est beau, celui-là.', 'On le prend ? Dis oui.', 'Je me vois déjà avec.']));
+    }
+    function closeSheet() { sheet.classList.remove('open'); scrim.classList.remove('open'); sheet.setAttribute('aria-hidden', 'true'); cur = null }
+    q('sh-x').onclick = closeSheet; scrim.onclick = closeSheet;
+    addEventListener('keydown', e => { if (e.key === 'Escape' && cur) closeSheet() });
+    q('sh-try').onclick = () => {
+      const it = cur; if (!it) return; trial = it.id; closeSheet(); paint(); refresh(it.slot === 'contour');
+      react('curieux', 'pop', pick(['Pas mal… Je le garde ?', 'Miroir, mon beau miroir…', "C'est moi, ça ? Waouh."]));
+    };
+    buy.onclick = () => {
+      const it = cur; if (!it) return;
+      if (it.lock) { closeSheet(); react('neutre', null, it.lvl ? `Niveau ${it.lvl} ? Encore ${it.lvl - WORLD.niveau} niveaux, j'y crois.` : 'On s’en occupe. Je note.'); return }
+      if (coins < it.price) {
+        buy.classList.remove('bump'); closeSheet(); scene('nuage', 2600, `Il manque ${fmt(it.price - coins)} pièces… On fait une partie ?`);
+        const b = q('grid').querySelector(`[data-i="${it.id}"]`); if (b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no') } return;
+      }
+      setCoins(coins - it.price); it.owned = true; closeSheet();
+      worn[it.slot] = it.id; if (trial && byId[trial].slot === it.slot) trial = null;
+      paint(); refresh(true);
+      react('heureux', 'celebrer', it.r === 'l' ? 'LÉGENDAIRE ! Je vais le montrer à tout le monde.' : pick(['Merci ! Je le mets tout de suite.', 'À moi ! Il est à moi !', 'Tu es la meilleure personne du monde.']));
+      const b = q('grid').querySelector(`[data-i="${it.id}"]`); if (b) b.classList.add('bump');
+    };
+
+    /* ---------- Interactions ---------- */
+    /* Défile seulement dans l'écran du téléphone, jamais la page autour */
+    function centerChip(smooth) {
+      const ch = q('chips'), on = ch.querySelector('.on'); if (!on) return;
+      const a = ch.getBoundingClientRect(), r = on.getBoundingClientRect();
+      ch.scrollTo({ left: ch.scrollLeft + r.left - a.left - (a.width - r.width) / 2, behavior: smooth ? 'smooth' : 'auto' });
+    }
+    q('grid').onclick = (e) => {
+      const b = e.target.closest('.gr-t'); if (!b) return; const it = byId[b.dataset.i];
+      if (!it.owned) { openSheet(it); return }
+      if (worn[it.slot] === it.id && trial !== it.id && !(trial && byId[trial].slot === it.slot)) unequip(it.slot); else equip(it);
+      b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+    };
+    q('chips').onclick = (e) => {
+      const b = e.target.closest('.gr-chip'); if (!b) return; cat = b.dataset.c; page = 1; chips(); grid();
+      centerChip(true);
+      const c = CATS.find(x => x.key === cat);
+      react('curieux', null, { contours: 'Les couleurs ! Mon rayon préféré.', chapeaux: 'Un chapeau, c’est la moitié du style.', lunettes: 'Des lunettes pour avoir l’air intelligent.', echarpes: 'Il fait frais, en plus.', tenues: 'Défilé ! Défilé !', saisons: "C'est l'hiver bientôt, je dis ça…", evenements: 'Noël arrive, regarde le rayon !', rares: 'Chut… Ici, c’est le rayon des trésors.' }[c.key]);
+    };
+    q('filt').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; filt = b.dataset.f; page = 1; grid() };
+    q('more').onclick = () => { page++; grid(); talk(['Et c’est pas fini !', 'Encore plus de trucs à essayer.', 'Ma garde-robe est immense, hein ?']) };
+    q('slots').onclick = (e) => {
+      const b = e.target.closest('.gr-slot'); if (!b) return; const s = b.dataset.s, o = current();
+      if (o[s] && s !== 'contour') { unequip(s); return }
+      const target = { contour: 'contours', tete: 'chapeaux', yeux: 'lunettes', cou: 'echarpes', corps: 'tenues' }[s];
+      cat = target; page = 1; filt = 'moi'; chips(); grid();
+      centerChip(false);
+      const bd = q('body'); bd.scrollTo({ top: bd.scrollTop + q('chips').getBoundingClientRect().top - bd.getBoundingClientRect().top - 8, behavior: 'smooth' });
+      react('curieux', 'boing', s === 'contour' ? 'Tu veux me changer de couleur ? Vas-y.' : `Choisis-moi ${{ tete: 'un chapeau', yeux: 'des lunettes', cou: 'une écharpe', corps: 'une tenue' }[s]} !`);
+    };
+    q('trial').onclick = () => { trial = null; paint(); refresh(true); react('neutre', 'secouer', 'Bon, je le rends. Snif.') };
+    q('rand').onclick = () => {
+      trial = null; const rc = ownedOf('contour'); worn.contour = pick(rc.filter(i => i.id !== worn.contour)).id;
+      ['tete', 'yeux', 'cou', 'corps'].forEach(s => { worn[s] = Math.random() < .7 ? pick(ownedOf(s)).id : null });
+      paint(); refresh(true); react('heureux', 'saut', pick(['Surprise ! Alors, verdict ?', 'Je me suis habillé tout seul !', 'Audacieux. J’adore.', 'On dirait un artiste.']));
+    };
+    q('clear').onclick = () => {
+      if (!worn.tete && !worn.yeux && !worn.cou && !worn.corps && !trial) { react('curieux', 'boing', 'Je suis déjà tout nu, tu sais.'); return }
+      trial = null; worn.tete = worn.yeux = worn.cou = worn.corps = null; paint(); refresh();
+      scene('siffle', 2200, 'Tout nu ? Bon, d’accord. La la la…');
+    };
+    function saveLook(i) {
+      if (trial) { react('agace', 'secouer', "Je ne fais que l’essayer, celui-là. Il faut qu’il soit à moi pour l’enregistrer."); return }
+      const n = LOOK_NAMES[lookTurn++ % LOOK_NAMES.length]; const replaced = looks[i];
+      looks[i] = { n, o: { ...worn } }; renderLooks();
+      react('heureux', 'celebrer', replaced ? `J'ai remplacé « ${replaced.n} » par « ${n} ».` : `Look enregistré : « ${n} ». Classe.`);
+    }
+    q('save').onclick = () => { const i = looks.indexOf(null); saveLook(i >= 0 ? i : (lookTurn % 3)) };
+    q('looks').onclick = (e) => {
+      const b = e.target.closest('.gr-look'); if (!b) return; const l = looks[+b.dataset.l];
+      if (!l) { saveLook(+b.dataset.l); return }
+      trial = null; Object.assign(worn, l.o); paint(); refresh(true);
+      react('heureux', 'saut', `Look « ${l.n} » enfilé !`);
+    };
+    const poke = () => react(pick(['heureux', 'clin', 'surpris']), 'boing', ['Je suis beau, hein ?', 'Arrête, tu me chatouilles.', 'Prends une photo, ça dure plus longtemps.', 'Tu me trouves comment ?']);
+    host.onclick = poke; host.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); poke() } };
+
+    slots(); collection(); renderLooks(); chips(); grid();
+  })();</script>
+</section>

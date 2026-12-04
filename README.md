@@ -34,7 +34,7 @@
   with it. Do not stage it: record the real app.
 -->
 <p align="center">
-  <img src="docs/images/parler.png" alt="The chat in the notch: asked for a short welcome note, Yumi writes it and saves bienvenue.txt in Downloads" width="640">
+  <img src="docs/images/ile.png" alt="The island open under the notch: Yumi in the middle, his modules around him (Chat, Claude Code, Agenda, Notes, Focus, Music, Weather, GitHub), and Talk and Drop at the top" width="760">
 </p>
 
 ---
@@ -59,20 +59,22 @@ He does **not** control your whole Mac. He never deletes, moves, sends a message
 
 ## Yumi on your iPhone
 
-The same Yumi lives on the iPhone: your day as long cards (calendar, weather, reminders, agents, mail, GitHub), Yumi at the bottom of every screen to talk to him, and his weather moods.
+On the iPhone, Yumi is a pocket companion of his own, for every age, in French and English. You look after him, he grows up, and he teaches you something new every day.
 
 <p align="center">
-  <img src="docs/images/iphone.png" alt="Yumi on iPhone: Today, the agents of the Mac with a request to allow, the weather with its mood, and the conversation" width="860">
+  <img src="docs/images/iphone.png" alt="Yumi on iPhone: his home screen with his needs, the fact of the day told as a chat, the Games tab, Attrape-fraises, and his widgets on the Home Screen" width="900">
 </p>
 
-- **Linked to your Mac through your own iCloud** (no server of ours): your coding agents and their requests on the iPhone, Allow or Refuse from the Lock Screen or the Dynamic Island, and the Mac checks every answer before acting.
-- **Thinks with your Mac's Claude Code**, on your own subscription: no API key. Without the Mac, Gemini with its free key, or Apple's on-device model.
-- **Give him a file or a photo** (an invoice, a letter): he says what it is and what to do. Only what you pick reaches him.
-- **Widgets and Live Activities**: the next thing of your day, your agents, and Yumi in the weather.
+- **Look after him**: five needs (hunger, sleep, hygiene, mood, health) that go down with real time. Feed him, cuddle him, wash him, put him to bed with a lullaby, a story or the night light. He tells you what he fancies, and he never dies: at worst, he sulks.
+- **A fun fact every day**: told as a little chat, with a quiz the next day. 136 facts, each checked against a reliable source.
+- **He grows up**: levels with a reward each, then he evolves at levels 10, 25 and 50. As a teen he becomes a foodie, a sporty or a brainy Yumi, depending on how you care for him.
+- **Plenty to discover**: a pantry of about 60 dishes and his tastes to find out, a kitchen with secret recipes, a wardrobe of pieces that combine, 6 mini-games and 24 cuddles he reacts to his own way.
+- **Widgets**: his needs and the fact of the day on your Home Screen and Lock Screen.
+- **Nothing leaves your iPhone**: no account, no server, no ads.
 
 ## Why Yumi?
 
-**Lives in your notch.** Not another chat window: he sits at the top of your screen, shows what matters now, and sometimes speaks first (a meeting coming, two hours without a break).
+**Lives in your notch.** Not another chat window: he sits at the top of your screen, shows what matters now, and sometimes speaks first (a meeting coming, two hours without a break). Open the island and he sits in the middle, your modules around him: Chat, Claude Code, Agenda, Notes, Focus, Music, Weather, GitHub. Hold the right ⌥ key to talk to him, or drop a file on him.
 
 **Does small things for you.** Reminders, events, notes, Notion tasks. Real changes in your real apps, not just answers.
 
@@ -92,14 +94,14 @@ Details: [How the safety model works](#how-the-safety-model-works) and [Privacy]
 
 ## For developers: Claude Code in your notch
 
-Every session, in every terminal and editor, appears in the notch with **what it is working on**: your request, the current task of Claude's todo list and its progress (« 3/7 »), the action in progress (« Edits IslandModel.swift », « Runs swift test »), the last files and commands, and a short summary when a turn ends. Click a session to unfold it, or to open its terminal.
+Every session, in every terminal and editor, appears in the notch with **what it is working on**: your request, the current task of Claude's todo list and its progress (« 3/7 »), the action in progress (« Edits IslandModel.swift », « Runs swift test »), the last files and commands, and a short summary when a turn ends. Click a session to unfold it, or to open its terminal. The Agents page sorts them: the ones working, the ones waiting for you, the ones asleep.
 
 When Claude Code asks for a permission, the island opens and you answer **Allow**, **Always** or **Deny** without leaving what you are doing. If you do not answer, the question goes back to Claude Code as usual.
 
 All of this comes from Claude Code's hooks and, for Claude's last message, from the session transcript on your Mac. None of it is sent anywhere. Keys and tokens that appear in commands are masked.
 
 <p align="center">
-  <img src="docs/images/demo.gif" alt="A Claude Code session asks to run npm test; the user approves it from the notch" width="380">
+  <img src="docs/images/agents.png" alt="The Agents page of the island: one Claude Code session working on Accueil.swift, another waiting for an answer because it wants to run npm test" width="560">
 </p>
 
 ## Install

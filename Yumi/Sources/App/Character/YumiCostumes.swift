@@ -327,4 +327,282 @@ enum YumiCostumes {
             break
         }
     }
+
+    // MARK: - Neck (the iPhone companion)
+
+    /// A point on the quadratic curve a → b bent by `control`, at `t` in 0…1.
+    private static func onCurve(_ a: CGPoint, _ control: CGPoint, _ b: CGPoint, _ t: CGFloat) -> CGPoint {
+        let u = 1 - t
+        return CGPoint(x: u * u * a.x + 2 * u * t * control.x + t * t * b.x,
+                       y: u * u * a.y + 2 * u * t * control.y + t * t * b.y)
+    }
+
+    /// What he wears round the neck, in the space of the body (the pose), low on it where the
+    /// face ends. `body` is his outline: the band is cut to it, a little wider, so it wraps
+    /// him whatever his width, height and lean. `h` is his height, `yaw` turns the front
+    /// pieces (a knot, a pendant) with the head, `drop` lowers it with the face.
+    static func drawNeck(_ neck: YumiNeckwear, _ m: Moment, body: Path, h: CGFloat, yaw: CGFloat, drop: CGFloat,
+                         in c: GraphicsContext) {
+        let t = m.time
+        // Where the body is widest, and starts to round off towards its base (`bodyPath`)
+        let y0 = 76 - 14 * pow(h, 0.7) + 2 + drop
+        let cx = 50 + m.lean * 0.12
+        // The front pieces slide as the face turns, a little less than the eyes
+        let fx = sin(yaw) * 14
+        let lag = -m.lean * 0.25
+        var wrap = c
+        wrap.clip(to: body.union(body.strokedPath(StrokeStyle(lineWidth: 4.4))))
+
+        /// A band round him, `thick` units, sagging in the middle as it goes round the front.
+        func band(_ top: CGFloat, _ thick: CGFloat, sag: CGFloat = 6) -> Path {
+            var p = Path()
+            p.move(to: CGPoint(x: -24, y: top - 3))
+            p.addQuadCurve(to: CGPoint(x: 124, y: top - 3), control: CGPoint(x: cx + fx * 0.4, y: top + sag))
+            p.addLine(to: CGPoint(x: 124, y: top - 3 + thick))
+            p.addQuadCurve(to: CGPoint(x: -24, y: top - 3 + thick), control: CGPoint(x: cx + fx * 0.4, y: top + sag + thick))
+            p.closeSubpath()
+            return p
+        }
+
+        switch neck {
+        case .scarf:
+            let red = rgb(0xFF5D6C), cream = rgb(0xFFE6C7), rib = rgb(0xD9404F)
+            let knit = band(y0, 8.5)
+            wrap.fill(knit, with: .color(red))
+            var stripes = wrap
+            stripes.clip(to: knit)
+            // Two-tone: a cream stripe every few stitches, and the ribs of the knit
+            for x in stride(from: CGFloat(-20), through: 120, by: 11) {
+                stripes.fill(Path(CGRect(x: x, y: y0 - 6, width: 4, height: 20)), with: .color(cream))
+            }
+            for x in stride(from: CGFloat(-18), through: 120, by: 2.75) {
+                var r = stripes
+                r.opacity = 0.28
+                r.stroke(line(CGPoint(x: x, y: y0 - 6), CGPoint(x: x, y: y0 + 14)), with: .color(rib), lineWidth: 0.7)
+            }
+            // The end hangs in front and trails behind when he leans, then catches up
+            let pivot = CGPoint(x: cx + 13 + fx, y: y0 + 4.5)
+            let swingBy = max(-28, min(28, m.lean * 0.9 + sin(t * 1.7) * 3))
+            let end = swing(c, about: pivot, degrees: swingBy)
+            let tail = Path(roundedRect: CGRect(x: pivot.x - 3.6, y: pivot.y - 1, width: 7.2, height: 13), cornerRadius: 1.6)
+            end.fill(tail, with: .color(red))
+            var tailStripes = end
+            tailStripes.clip(to: tail)
+            for y in [pivot.y + 2.5, pivot.y + 7.5] {
+                tailStripes.fill(Path(CGRect(x: pivot.x - 4, y: y, width: 8, height: 2.4)), with: .color(cream))
+            }
+            for i in 0..<3 {
+                let x = pivot.x - 2.4 + CGFloat(i) * 2.4
+                end.stroke(line(CGPoint(x: x, y: pivot.y + 12), CGPoint(x: x + sin(t * 4 + CGFloat(i)) * 0.5, y: pivot.y + 14.4)),
+                           with: .color(cream), style: StrokeStyle(lineWidth: 1.1, lineCap: .round))
+            }
+            // The fold where it wraps round
+            c.fill(Path(ellipseIn: CGRect(x: pivot.x - 4.6, y: pivot.y - 3.6, width: 9.2, height: 5.6)), with: .color(rib))
+
+        case .bowtie:
+            let center = CGPoint(x: cx + fx, y: y0 + 3.2)
+            // Now and then it gives a little wiggle
+            let wiggle = flick(t, period: 3.7, length: 0.45) * 9 + lag * 0.4
+            let bow = swing(c, about: center, degrees: wiggle)
+            let pink = rgb(0xFF4D8D), deep = rgb(0xC92E68)
+            for sd: CGFloat in [-1, 1] {
+                var wing = Path()
+                wing.move(to: center)
+                wing.addQuadCurve(to: CGPoint(x: center.x + sd * 10, y: center.y - 5.2), control: CGPoint(x: center.x + sd * 5, y: center.y - 4.6))
+                wing.addQuadCurve(to: CGPoint(x: center.x + sd * 10, y: center.y + 5.2), control: CGPoint(x: center.x + sd * 12, y: center.y))
+                wing.addQuadCurve(to: center, control: CGPoint(x: center.x + sd * 5, y: center.y + 4.6))
+                wing.closeSubpath()
+                bow.fill(wing, with: .color(pink))
+                bow.stroke(line(CGPoint(x: center.x + sd * 3.4, y: center.y - 1), CGPoint(x: center.x + sd * 7.4, y: center.y - 2.6)),
+                           with: .color(.white.opacity(0.45)), style: StrokeStyle(lineWidth: 1, lineCap: .round))
+            }
+            bow.fill(Path(roundedRect: CGRect(x: center.x - 2.6, y: center.y - 3, width: 5.2, height: 6), cornerRadius: 1.8), with: .color(deep))
+
+        case .bandana:
+            let blue = rgb(0x3D7BFF), dark = rgb(0x2A5BD0)
+            wrap.fill(band(y0 - 0.5, 4.2, sag: 5), with: .color(dark))
+            // The triangle hangs in front; its tip trails behind the lean and sways
+            let left = CGPoint(x: cx + fx - 15, y: y0 + 1)
+            let right = CGPoint(x: cx + fx + 15, y: y0 + 1)
+            let tip = CGPoint(x: cx + fx + lag + sin(t * 1.5) * 0.8, y: y0 + 15)
+            var cloth = Path()
+            cloth.move(to: left)
+            cloth.addQuadCurve(to: right, control: CGPoint(x: cx + fx, y: y0 + 4))
+            cloth.addQuadCurve(to: tip, control: CGPoint(x: right.x - 3, y: y0 + 9))
+            cloth.addQuadCurve(to: left, control: CGPoint(x: left.x + 3, y: y0 + 9))
+            cloth.closeSubpath()
+            c.fill(cloth, with: .color(blue))
+            var dots = c
+            dots.clip(to: cloth)
+            for (i, d) in [(-8.0, 4.5), (0.0, 6.0), (8.0, 4.5), (-4.0, 10.0), (4.0, 10.0), (0.0, 13.5)].enumerated() {
+                let r: CGFloat = i % 2 == 0 ? 1.3 : 1
+                dots.fill(circle(cx + fx + CGFloat(d.0) + lag * CGFloat(d.1) / 15, y0 + CGFloat(d.1), r), with: .color(white))
+            }
+            c.stroke(cloth, with: .color(dark), style: StrokeStyle(lineWidth: 0.9, lineJoin: .round))
+
+        case .necklace:
+            let a = CGPoint(x: -10, y: y0 - 4), b = CGPoint(x: 110, y: y0 - 4)
+            let control = CGPoint(x: cx + fx * 0.4, y: y0 + 9)
+            var string = Path()
+            string.move(to: a)
+            string.addQuadCurve(to: b, control: control)
+            wrap.stroke(string, with: .color(rgb(0xE8D9A8)), lineWidth: 0.9)
+            // Small beads along the string, in soft colours
+            let beads: [UInt32] = [0xFF8FC8, 0xFFD24A, 0x64D2FF, 0xB79CFF]
+            for i in 0...26 {
+                let p = onCurve(a, control, b, CGFloat(i) / 26)
+                wrap.fill(circle(p.x, p.y, 1.7), with: .color(rgb(beads[i % beads.count])))
+                wrap.fill(circle(p.x - 0.5, p.y - 0.5, 0.55), with: .color(.white.opacity(0.7)))
+            }
+            // The pendant swings below the middle of the string
+            let hook = onCurve(a, control, b, 0.5)
+            let pendant = swing(c, about: hook, degrees: max(-25, min(25, m.lean * 0.8 + sin(t * 1.9) * 4)))
+            let gem = polygon([CGPoint(x: hook.x, y: hook.y + 1.6), CGPoint(x: hook.x + 3.6, y: hook.y + 5),
+                               CGPoint(x: hook.x, y: hook.y + 10), CGPoint(x: hook.x - 3.6, y: hook.y + 5)])
+            pendant.fill(gem, with: .linearGradient(Gradient(colors: [rgb(0xFFE27A), rgb(0xFFB020)]),
+                                                    startPoint: CGPoint(x: hook.x, y: hook.y + 1.6),
+                                                    endPoint: CGPoint(x: hook.x, y: hook.y + 10)))
+            glint(gem, in: pendant, t: t, period: 3.6, alpha: 0.8)
+        }
+    }
+
+    // MARK: - Growth (the iPhone companion)
+
+    /// Highest point of a costume worn on the head, in the space of `drawTops` (the top of the
+    /// body is at y 8): what floats above his head goes above it.
+    private static func headTop(_ costume: YumiCostume) -> CGFloat {
+        switch costume {
+        case .none, .glasses, .mustache: return 8
+        case .beanie:   return -15
+        case .crown:    return -12
+        case .cat:      return -4
+        case .witch:    return -30
+        case .halo:     return -14
+        case .flower:   return -4
+        case .party:    return -32
+        case .unicorn:  return -34
+        case .antennae: return -26
+        case .bow:      return 4
+        case .pirate:   return 7
+        }
+    }
+
+    /// Rotates `c` by `degrees` about `pivot`, keeping its coordinates (and its gradients) in place.
+    private static func swing(_ c: GraphicsContext, about pivot: CGPoint, degrees: CGFloat) -> GraphicsContext {
+        var s = c
+        s.translateBy(x: pivot.x, y: pivot.y)
+        s.rotate(by: .degrees(Double(degrees)))
+        s.translateBy(x: -pivot.x, y: -pivot.y)
+        return s
+    }
+
+    /// The sparkle of the renderer, centred on (x, y), `size` times its 10 units.
+    private static func sparkle(_ x: CGFloat, _ y: CGFloat, _ size: CGFloat) -> Path {
+        YumiRenderer.star.applying(CGAffineTransform(a: size, b: 0, c: 0, d: size, tx: x, ty: y))
+    }
+
+    /// What grows on his head, in the space of `drawTops`: the baby's sprout, the savant's
+    /// antenna, the adult's floating stars. `rim` is his rim gradient across the body.
+    /// The sprout and the antenna hide under a costume that covers the top of the head.
+    static func drawGrowthHead(_ growth: YumiGrowth, wearing costume: YumiCostume, _ m: Moment,
+                               rim: GraphicsContext.Shading, in c: GraphicsContext) {
+        let t = m.time
+        let lag = -m.lean * 0.22
+        let bare = !costume.onHead || costume == .bow || costume == .flower || costume == .cat
+
+        if growth == .baby, bare {
+            // A small curl of light, swaying
+            let s = swing(c, about: CGPoint(x: 50, y: 9), degrees: lag * 1.4 + sin(t * 1.7) * 5)
+            var sprout = Path()
+            sprout.move(to: CGPoint(x: 50, y: 9))
+            sprout.addCurve(to: CGPoint(x: 58.5, y: 0.4), control1: CGPoint(x: 48.5, y: 3), control2: CGPoint(x: 53, y: -1.5))
+            s.stroke(sprout, with: rim, style: StrokeStyle(lineWidth: 2.6, lineCap: .round))
+        }
+
+        if growth == .teenSavant, bare {
+            // A thin antenna with a star that twinkles now and then
+            let a = swing(c, about: CGPoint(x: 50, y: 8), degrees: lag * 1.2 + sin(t * 1.3) * 4)
+            a.stroke(line(CGPoint(x: 50, y: 8), CGPoint(x: 50, y: -2)), with: rim, style: StrokeStyle(lineWidth: 2, lineCap: .round))
+            let k = 1 + 0.25 * flick(t, period: 2.6, length: 0.5)
+            a.fill(sparkle(50, -5, 1.15 * k), with: rim)
+        }
+
+        if growth.isAdult {
+            // Three stars floating above his head, or above what he wears there
+            let low = min(1, headTop(costume) - 5)
+            let stars: [(x: CGFloat, dy: CGFloat, size: CGFloat)] = [(37, 0, 0.75), (50, -5, 1.1), (63, 0, 0.75)]
+            for (i, star) in stars.enumerated() {
+                let phase = CGFloat(i) * 1.1
+                let bob = sin(t * 2 + phase) * 1.2
+                let k = 1 + 0.2 * flick(t, period: 3, length: 0.45, offset: CGFloat(i) * 0.7)
+                c.fill(sparkle(star.x + lag * 0.5, low + star.dy + bob, star.size * k), with: rim)
+            }
+        }
+    }
+
+    /// What grows on his face, in the space of `drawProps`: the savant's thin round glasses
+    /// (on the eyes, like the glasses costume, which wins when worn) and the sportif's headband
+    /// across the forehead. `glassesWorn`: the glasses costume is on, and wins. `width` is the body's width, which the headband wraps.
+    static func drawGrowthFace(_ growth: YumiGrowth, glassesWorn: Bool, _ m: Moment, yaw: CGFloat, pitch: CGFloat,
+                               eyesScale: CGFloat, width: CGFloat, in context: GraphicsContext) {
+        let t = m.time
+        var c = context
+        c.concatenate(YumiFaceTurn.face(yaw: yaw, pitch: pitch))
+
+        if growth.hasHeadband {
+            var band = c
+            band.translateBy(x: 50, y: 0)
+            band.scaleBy(x: width, y: 1)
+            band.translateBy(x: -50, y: 0)
+            let red = rgb(0xFF5D6C)
+            var arc = Path()
+            arc.move(to: CGPoint(x: 12, y: 33))
+            arc.addCurve(to: CGPoint(x: 88, y: 33), control1: CGPoint(x: 26, y: 19), control2: CGPoint(x: 74, y: 19))
+            band.stroke(arc, with: .color(red), style: StrokeStyle(lineWidth: 5, lineCap: .round))
+            // The knot's two tails flutter and trail behind the lean
+            for (i, end) in [CGPoint(x: 96, y: 28), CGPoint(x: 96, y: 36)].enumerated() {
+                let tail = swing(band, about: CGPoint(x: 87, y: 32.5),
+                                 degrees: sin(t * 5 + CGFloat(i) * 1.4) * 8 - m.lean * 0.4)
+                tail.stroke(line(CGPoint(x: 87, y: 32.5), end), with: .color(red), style: StrokeStyle(lineWidth: 2.6, lineCap: .round))
+            }
+        }
+
+        if growth.hasGlasses, !glassesWorn {
+            let frame = rgb(0xE8ECF8)
+            for (i, sd) in [CGFloat(-1), 1].enumerated() {
+                var lens = context
+                lens.translateBy(x: 50, y: 45)
+                lens.scaleBy(x: eyesScale, y: eyesScale)
+                lens.translateBy(x: -50, y: -45)
+                lens.concatenate(YumiFaceTurn.eye(sd, yaw: yaw, pitch: pitch))
+                lens.opacity = 0.85
+                lens.stroke(circle(0, 0, 11.5), with: .color(frame), lineWidth: 1.6)
+                glint(circle(0, 0, 10.5), in: lens, t: t, period: 5.2, offset: CGFloat(i) * 0.12, alpha: 0.4)
+            }
+            var bridge = Path()
+            bridge.move(to: CGPoint(x: 48.5, y: 44))
+            bridge.addQuadCurve(to: CGPoint(x: 51.5, y: 44), control: CGPoint(x: 50, y: 42.4))
+            var b = c
+            b.opacity = 0.85
+            b.stroke(bridge, with: .color(frame), lineWidth: 1.6)
+        }
+    }
+
+    /// The gourmand's two soft pink cheeks, in the space of the face (clipped to the body by
+    /// the caller). They follow the face when the head turns, and the body's width.
+    static func drawCheeks(yaw: CGFloat, pitch: CGFloat, width: CGFloat, in context: GraphicsContext) {
+        var c = context
+        c.concatenate(YumiFaceTurn.face(yaw: yaw, pitch: pitch))
+        c.opacity = 0.5
+        for x: CGFloat in [24, 76] {
+            let cx = 50 + (x - 50) * width
+            c.fill(Path(ellipseIn: CGRect(x: cx - 6, y: 54.8, width: 12, height: 6.4)), with: .color(rgb(0xF58AD9)))
+        }
+    }
+}
+
+extension YumiOutfit {
+    /// Every piece lives a little (a pompom, a scarf's end, a pendant): he keeps drawing while
+    /// he wears one. The rim alone does not move.
+    var moves: Bool { head != nil || face != nil || neck != nil }
 }

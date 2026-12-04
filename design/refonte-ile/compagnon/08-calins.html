@@ -1,0 +1,435 @@
+<section class="shot" id="s-calins">
+  <h2>8 · Câlins</h2>
+  <div class="phone"><div class="scr" id="calins-scr"><div class="island"></div>
+    <div class="status"><span>8:42</span><span>●●● ▮</span></div>
+    <div class="body" id="calins-body">
+      <div class="hdr"><span class="name">Câlins</span><span class="ca-pills"><span class="pill" id="calins-coins">🪙 1 240</span><span class="pill" id="calins-count">🤗 11 / 32</span></span></div>
+
+      <div class="ca-stage">
+        <div class="ca-say" id="calins-say" aria-live="polite">Je suis de super humeur ! Vas-y, tente un truc.</div>
+        <div class="ca-zone" id="calins-zone" role="button" tabindex="0" aria-label="Yumi : touche, appuie longtemps ou glisse">
+          <div class="ca-ring" id="calins-ring"></div>
+          <div class="ca-yh" id="calins-yh"><div id="calins-yumi"></div></div>
+          <div class="ca-fx" id="calins-fx" aria-hidden="true"></div>
+        </div>
+        <div class="ca-hints">
+          <span>👆 Touche<b>chatouilles</b></span>
+          <span>✊ Appui long<b>câlin</b></span>
+          <span>👉 Glisse<b>tourbillon</b></span>
+        </div>
+      </div>
+
+      <div class="ca-seg" role="radiogroup" aria-label="Humeur de Yumi">
+        <button class="on" role="radio" aria-checked="true" data-m="joyeux" id="calins-m-joyeux">😄 Joyeux</button>
+        <button role="radio" aria-checked="false" data-m="grognon" id="calins-m-grognon">😤 Grognon</button>
+        <button role="radio" aria-checked="false" data-m="fatigue" id="calins-m-fatigue">😴 Fatigué</button>
+      </div>
+
+      <div class="ca-comp">
+        <div class="ca-comp-h"><b>Complicité · <span id="calins-tier">Copains</span></b><span id="calins-compn">86 / 100</span></div>
+        <div class="bar ca-cbar"><span id="calins-cbar"></span></div>
+        <div class="ca-comp-f" id="calins-compf">À 100 : vous devenez Inséparables et il t'apprend sa poignée de main secrète.</div>
+        <div class="ca-stats">
+          <span><b id="calins-seen">19 / 33</b><small>réactions vues</small></span>
+          <span><b id="calins-xpd">4 / 10</b><small>câlins qui rapportent de l'XP</small></span>
+          <span><b id="calins-combo">0</b><small>combos</small></span>
+        </div>
+      </div>
+
+      <div class="sec">Ses gestes <small id="calins-legend">Selon son humeur du moment</small></div>
+      <div class="ca-leg"><span><i class="d2"></i>adore</span><span><i class="d1"></i>bof</span><span><i class="d0"></i>pas maintenant</span><span>❤️ son préféré</span></div>
+      <div class="ca-chips" id="calins-chips">
+        <button class="on" data-f="all">Tous · 32</button>
+        <button data-f="ok" id="calins-chip-ok">Débloqués · 11</button>
+        <button data-f="lock" id="calins-chip-lock">À gagner · 21</button>
+      </div>
+      <div class="ca-grid" id="calins-grid"></div>
+      <p class="ca-foot">Enchaîne trois gestes différents qu'il aime en moins de huit secondes pour un combo.</p>
+    </div>
+    <nav class="tabbar" data-tab="Yumi"></nav>
+
+    <div class="ca-toast" id="calins-toast" aria-live="polite"></div>
+    <div class="ca-scrim" id="calins-scrim"></div>
+    <div class="ca-sheet" id="calins-sheet" role="dialog" aria-label="Geste à débloquer" aria-hidden="true">
+      <div class="ca-grab"></div>
+      <button class="ca-x" id="calins-x" aria-label="Fermer">✕</button>
+      <div class="ca-sh-em" id="calins-sh-em"></div>
+      <b class="ca-sh-n" id="calins-sh-n"></b>
+      <span class="ca-sh-req" id="calins-sh-req"></span>
+      <p class="ca-sh-t" id="calins-sh-t"></p>
+      <div class="ca-sh-y"><div id="calins-sh-yumi"></div><div class="ca-sh-b" id="calins-sh-b"></div></div>
+      <button class="ca-sh-ok" id="calins-sh-ok">Compris</button>
+    </div>
+  </div></div>
+  <p class="cap">32 gestes à collectionner (par niveau, série, anecdotes, boutique ou évolution), et chacun déclenche une réaction différente selon que Yumi est joyeux, grognon ou fatigué : on cherche ses préférés, on évite de le chatouiller quand il boude. La complicité grimpe à chaque câlin réussi et finit par débloquer sa poignée de main secrète.</p>
+
+  <style>
+    #s-calins .body > * { flex-shrink: 0 }
+    #s-calins .ca-stage { background: var(--card); border-radius: 22px; padding: 10px 10px 8px; margin-top: 4px; display: flex; flex-direction: column; align-items: center }
+    #s-calins .ca-say { align-self: stretch; background: var(--card-hi); border-radius: 16px 16px 16px 6px; padding: 8px 11px; font-size: 13px; line-height: 1.38; min-height: 52px; display: flex; align-items: center; transition: transform .2s }
+    #s-calins .ca-say.pop { animation: ca-pop .28s ease-out }
+    @keyframes ca-pop { 0% { transform: scale(.96) } 60% { transform: scale(1.02) } 100% { transform: scale(1) } }
+    #s-calins .ca-zone { position: relative; width: 100%; height: 150px; display: grid; place-items: center; touch-action: none; user-select: none; -webkit-user-select: none; cursor: pointer; border-radius: 18px; outline: none }
+    #s-calins .ca-zone:focus-visible { box-shadow: inset 0 0 0 2px var(--blue) }
+    #s-calins .ca-yh { transition: transform .25s ease }
+    #s-calins .ca-yh.press { transform: scale(.95) }
+    #s-calins .ca-yh.spin { animation: ca-spin .9s cubic-bezier(.4,.1,.3,1) }
+    #s-calins .ca-yh.spin2 { animation: ca-spin 1.4s cubic-bezier(.3,.1,.3,1) }
+    #s-calins .ca-yh.shove { animation: ca-shove .8s ease }
+    @keyframes ca-spin { to { transform: rotate(720deg) } }
+    @keyframes ca-shove { 0% { transform: none } 25% { transform: translateX(26px) rotate(8deg) } 55% { transform: translateX(-8px) rotate(-3deg) } 100% { transform: none } }
+    #s-calins .ca-ring { position: absolute; width: 168px; height: 168px; border-radius: 50%; border: 3px solid var(--pink); opacity: 0; transform: scale(.7); pointer-events: none }
+    #s-calins .ca-ring.go { opacity: .8; transform: scale(1); transition: transform .5s linear, opacity .2s }
+    #s-calins .ca-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
+    #s-calins .ca-fx span { position: absolute; font-size: 20px; animation: ca-float 1.3s ease-out forwards }
+    #s-calins .ca-fx em { position: absolute; font: 800 12px var(--round); font-style: normal; color: #0B0C12; background: var(--green); border-radius: 99px; padding: 3px 8px; animation: ca-float 1.5s ease-out forwards }
+    #s-calins .ca-fx em.neg { background: var(--amber) }
+    @keyframes ca-float { 0% { opacity: 0; transform: translateY(8px) scale(.6) } 15% { opacity: 1; transform: translateY(0) scale(1.05) } 100% { opacity: 0; transform: translateY(-70px) scale(.9) } }
+    #s-calins .ca-hints { display: flex; gap: 6px; width: 100% }
+    #s-calins .ca-hints span { flex: 1; text-align: center; font-size: 11px; color: var(--muted); line-height: 1.3 }
+    #s-calins .ca-hints b { display: block; color: var(--fg); font-weight: 600 }
+
+    #s-calins .ca-seg { display: flex; gap: 4px; background: var(--card); border-radius: 14px; padding: 4px; margin-top: 10px }
+    #s-calins .ca-seg button { flex: 1; height: 36px; border-radius: 10px; font-size: 12.5px; font-weight: 600; color: var(--muted); transition: background .2s }
+    #s-calins .ca-seg button.on { background: var(--card-hi); color: var(--fg) }
+
+    #s-calins .ca-comp { background: var(--card); border-radius: 18px; padding: 11px 12px; margin-top: 10px }
+    #s-calins .ca-comp-h { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 7px }
+    #s-calins .ca-comp-h span:last-child { color: var(--muted); font-weight: 600; font-size: 12px }
+    #s-calins .ca-cbar { height: 8px }
+    #s-calins .ca-cbar span { background: linear-gradient(90deg, var(--pink), var(--amber)); transition: width .5s ease }
+    #s-calins .ca-comp-f { font-size: 11.5px; color: var(--muted); margin-top: 7px; line-height: 1.4 }
+    #s-calins .ca-stats { display: flex; gap: 6px; margin-top: 9px }
+    #s-calins .ca-stats span { flex: 1; background: rgba(255,255,255,.05); border-radius: 11px; padding: 6px 7px }
+    #s-calins .ca-stats b { display: block; font: 800 14px var(--round) }
+    #s-calins .ca-stats small { display: block; font-size: 11px; color: var(--muted); line-height: 1.25 }
+    #s-calins .ca-stats b.bump { animation: ca-pop .35s ease-out }
+
+    #s-calins .ca-leg { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: var(--muted); margin: -2px 0 8px }
+    #s-calins .ca-leg span { display: inline-flex; align-items: center; gap: 4px }
+    #s-calins i.d2, #s-calins i.d1, #s-calins i.d0 { width: 8px; height: 8px; border-radius: 8px; display: inline-block }
+    #s-calins .d2 { background: var(--green) } #s-calins .d1 { background: var(--amber) } #s-calins .d0 { background: var(--red) }
+    #s-calins .ca-chips { display: flex; gap: 6px; margin-bottom: 9px }
+    #s-calins .ca-chips button { height: 36px; padding: 0 10px; white-space: nowrap; flex: none; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--muted); border: 1.5px solid rgba(255,255,255,.12) }
+    #s-calins .ca-chips button.on { color: var(--fg); border-color: var(--blue); background: rgba(91,140,255,.14) }
+
+    #s-calins .ca-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px }
+    #s-calins .ca-g { position: relative; background: var(--card); border-radius: 15px; min-height: 80px; padding: 8px 3px 6px; display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; transition: transform .15s, background .2s; box-shadow: inset 0 0 0 1.5px transparent }
+    #s-calins .ca-g:active { transform: scale(.94) }
+    #s-calins .ca-g.sel { box-shadow: inset 0 0 0 1.5px var(--blue); background: var(--card-hi) }
+    #s-calins .ca-g .e { font-size: 23px; line-height: 1.15 }
+    #s-calins .ca-g .n { font-size: 11px; font-weight: 600; line-height: 1.2 }
+    #s-calins .ca-g .l { font-size: 11px; color: var(--muted); line-height: 1.2 }
+    #s-calins .ca-g.lock .e { filter: grayscale(1); opacity: .4 }
+    #s-calins .ca-g.lock { background: rgba(255,255,255,.04) }
+    #s-calins .ca-g .dot { position: absolute; top: 7px; right: 7px; width: 8px; height: 8px; border-radius: 8px }
+    #s-calins .ca-g .fav { position: absolute; top: 3px; left: 5px; font-size: 11px }
+    #s-calins .ca-g.new { animation: ca-new .9s ease-out 2 }
+    @keyframes ca-new { 0%, 100% { transform: none } 40% { transform: scale(1.1) rotate(-4deg) } }
+    #s-calins .ca-foot { font-size: 11.5px; color: var(--muted); text-align: center; margin: 12px 0 16px; line-height: 1.4 }
+
+    #s-calins .ca-pills { display: flex; gap: 6px }
+    #s-calins .ca-toast { position: absolute; left: 50%; top: 54px; translate: -50% -10px; width: max-content; max-width: calc(100% - 32px); text-align: center; line-height: 1.35; background: #1E2130; border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 8px 14px; font-size: 12.5px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .25s, translate .25s; z-index: 6 }
+    #s-calins .ca-toast.show { opacity: 1; translate: -50% 0 }
+    #s-calins .ca-scrim { position: absolute; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 7 }
+    #s-calins .ca-scrim.show { opacity: 1; pointer-events: auto }
+    #s-calins .ca-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #14161F; border-radius: 26px 26px 0 0; padding: 8px 18px 30px; transform: translateY(105%); transition: transform .3s cubic-bezier(.2,.8,.2,1); z-index: 8; display: flex; flex-direction: column; align-items: center; text-align: center }
+    #s-calins .ca-sheet.show { transform: none }
+    #s-calins .ca-grab { width: 38px; height: 5px; border-radius: 5px; background: rgba(255,255,255,.2); margin-bottom: 10px }
+    #s-calins .ca-x { position: absolute; top: 12px; right: 14px; width: 36px; height: 36px; border-radius: 36px; background: var(--card); font-size: 14px; color: var(--muted) }
+    #s-calins .ca-sh-em { font-size: 44px; line-height: 1.1; filter: grayscale(.6) }
+    #s-calins .ca-sh-n { font: 800 19px var(--round); margin-top: 4px }
+    #s-calins .ca-sh-req { margin-top: 7px; background: rgba(255,181,71,.14); color: var(--amber); border-radius: 99px; padding: 5px 11px; font-size: 12px; font-weight: 700 }
+    #s-calins .ca-sh-t { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 10px 0 8px }
+    #s-calins .ca-sh-y { display: flex; gap: 8px; align-items: flex-end; align-self: stretch; text-align: left; margin-bottom: 14px }
+    #s-calins .ca-sh-b { background: var(--card-hi); border-radius: 16px 16px 16px 6px; padding: 8px 11px; font-size: 13px; line-height: 1.38 }
+    #s-calins .ca-sh-ok { width: 100%; height: 46px; border-radius: 15px; background: var(--card-hi); font-weight: 700; font-size: 14.5px }
+    #s-calins .ca-sh-ok.buy { background: #3A5FCC }
+  </style>
+
+  <script>(() => {
+    const scr = $('calins-scr');
+    const BASE = { joyeux: { m: 'heureux', r: 'joy' }, grognon: { m: 'agace', r: 'warn' }, fatigue: { m: 'sommeil', r: 'calm' } };
+    const MOOD_LINE = {
+      joyeux: 'Je suis de super humeur ! Vas-y, tente un truc.',
+      grognon: 'Quoi ? … Non, rien. Laisse-moi bouder tranquille.',
+      fatigue: "J'ai les yeux qui piquent… Doucement, hein.",
+    };
+    /* r: une réaction par humeur — p pose, m visage, s scène, fx émojis, v 2 adore / 1 bof / 0 non, t sa réplique, a animation du support */
+    const G = [
+      { id: 'calin', e: '🤗', n: 'Câlin', c: 41, r: {
+        joyeux: { p: 'ecraser', m: 'heureux', fx: '❤️💗❤️', v: 2, t: 'Encore ! Serre plus fort, je suis en gelée, je casse pas.' },
+        grognon: { p: 'ecraser', m: 'agace', v: 1, t: 'Bon… dix secondes. Pas une de plus. Huit. Sept…' },
+        fatigue: { s: 'dodo', v: 2, fx: '💤', t: 'Oh, un oreiller qui fait des câlins. Bonne nuit.' } } },
+      { id: 'chatouilles', e: '🪶', n: 'Chatouilles', c: 37, r: {
+        joyeux: { p: 'secouer', m: 'heureux', fx: '✨😆✨', v: 2, t: "Ha ha ha ! Arrête ! Non, continue ! Non, arrête !" },
+        grognon: { p: 'creux', m: 'agace', s: 'nuage', a: 'shove', v: 0, t: 'Pas touche. Je suis de mauvais poil. Enfin, je n’ai pas de poils.' },
+        fatigue: { p: 'etirer', m: 'sommeil', v: 1, fx: '🪶', t: 'Hmm… hi… hi… zzz.' } } },
+      { id: 'bisou', e: '😘', n: 'Bisou', c: 29, r: {
+        joyeux: { p: 'saut', m: 'heureux', fx: '💋❤️', v: 2, t: 'Smack ! Je le range, je le garde pour plus tard.' },
+        grognon: { p: 'creux', m: 'agace', v: 1, t: 'Beurk. … Bon, d’accord, un tout petit.' },
+        fatigue: { p: 'boing', m: 'clin', v: 2, fx: '💋', t: 'Un bisou de nuit, ça compte double.' } } },
+      { id: 'gratter', e: '💆', n: 'Gratter la tête', c: 22, fav: true, r: {
+        joyeux: { p: 'etirer', m: 'clin', v: 2, fx: '✨', t: 'Plus à gauche… Voilà… Là, c’est parfait. Ne bouge plus.' },
+        grognon: { p: 'etirer', m: 'clin', fx: '❤️', v: 2, t: 'Pfff. Celui-là, j’avoue, il me fait fondre. Même fâché.' },
+        fatigue: { s: 'dodo', v: 2, fx: '💤', t: 'Continue et je ronronne. Oui, je sais ronronner.' } } },
+      { id: 'highfive', e: '✋', n: 'High-five', c: 18, r: {
+        joyeux: { p: 'saut', m: 'surpris', fx: '💥✨', v: 2, t: 'Tope là ! Ouille, j’ai pas de doigts mais j’ai senti.' },
+        grognon: { p: 'creux', m: 'agace', v: 0, t: 'Non. Je garde mes mains imaginaires dans mes poches.' },
+        fatigue: { p: 'boing', m: 'sommeil', v: 1, t: 'Tape… ah, raté. J’ai visé à côté.' } } },
+      { id: 'poing', e: '👊', n: 'Poing contre poing', c: 14, r: {
+        joyeux: { p: 'pop', s: 'soleil', v: 2, fx: '💥', t: 'Respect. On est une équipe, toi et moi.' },
+        grognon: { p: 'secouer', m: 'agace', v: 0, t: 'Doucement ! Je suis mou, pas en béton.' },
+        fatigue: { p: 'creux', m: 'sommeil', v: 1, t: 'Poing… mou. C’est tout ce que j’ai en stock.' } } },
+      { id: 'check', e: '🤜', n: 'Check', c: 12, r: {
+        joyeux: { p: 'pop', m: 'heureux', fx: '💥✨', v: 2, t: 'Check ! Et après, on fait « pschhh » avec la main. Enfin, toi.' },
+        grognon: { p: 'creux', m: 'agace', v: 1, t: 'Check mou. C’est un check de principe.' },
+        fatigue: { p: 'boing', m: 'sommeil', v: 1, t: 'Je check… je check… je… zzz.' } } },
+      { id: 'pichenette', e: '👉', n: 'Pichenette', c: 9, r: {
+        joyeux: { p: 'boing', m: 'surpris', v: 1, fx: '💫', t: 'Hé ! Je rebondis, regarde : boing !' },
+        grognon: { p: 'secouer', s: 'nuage', a: 'shove', v: 0, t: 'Ça, c’était de trop. Je boude. Officiellement.' },
+        fatigue: { p: 'boing', m: 'inquiet', v: 0, t: 'Aïe… Même pas eu la force de rebondir.' } } },
+      { id: 'dos', e: '🤚', n: 'Tape dans le dos', c: 11, r: {
+        joyeux: { p: 'pop', m: 'surpris', fx: '🫧', v: 1, t: 'Hop ! Ça m’a fait faire un rot. Pardon.' },
+        grognon: { p: 'creux', m: 'agace', v: 1, t: 'Je ne m’étouffais pas, merci bien.' },
+        fatigue: { p: 'etirer', m: 'curieux', v: 1, t: 'Ah, ça réveille un peu. Un tout petit peu.' } } },
+      { id: 'applaudir', e: '👏', n: 'Applaudir', c: 16, r: {
+        joyeux: { p: 'celebrer', m: 'heureux', fx: '🎉✨🎉', v: 2, t: 'Merci, merci ! Les autographes, c’est par là.' },
+        grognon: { m: 'curieux', p: 'salut', v: 1, t: 'Tu applaudis quoi, exactement ? J’ai rien fait.' },
+        fatigue: { p: 'salut', m: 'sommeil', v: 0, t: 'Moins fort… Je dors debout, moi.' } } },
+      { id: 'tourner', e: '🔄', n: 'Faire tourner', c: 20, r: {
+        joyeux: { p: 'celebrer', m: 'heureux', a: 'spin', fx: '✨💫✨', v: 2, t: 'Wiiiii ! Encore un tour ! Non, trois !' },
+        grognon: { p: 'secouer', m: 'agace', a: 'spin', v: 0, t: 'Je vais rendre de la gelée. Tu l’auras cherché.' },
+        fatigue: { a: 'spin2', s: 'epuise', v: 0, fx: '💫', t: 'Tout tourne… Ah non, c’est moi qui tourne.' } } },
+      /* à gagner : par niveau (mêmes paliers que l'écran Niveaux), série, anecdotes, boutique, évolution, complicité */
+      { id: 'toupie', e: '🌀', n: 'Câlin toupie', lv: 18, tease: 'On tourne ensemble jusqu’à ce que le salon tourne aussi.' },
+      { id: 'esquimau', e: '👃', n: 'Bisou esquimau', lv: 21, tease: 'Nez contre nez. J’ai pas de nez, mais l’idée est là.' },
+      { id: 'geant', e: '🫂', n: 'Câlin géant', lv: 24, tease: 'Le câlin XXL. Il faut que je grandisse un peu avant.' },
+      { id: 'collant', e: '🍯', n: 'Câlin collant', lv: 31, tease: 'Attention, après celui-là, on reste collés un moment.' },
+      { id: 'helico', e: '🚁', n: 'Câlin hélicoptère', lv: 38, tease: 'Tu me fais tourner au-dessus de ta tête. J’ai déjà le vertige.' },
+      { id: 'porter', e: '🙌', n: 'Porter', streak: 15, tease: 'Tu vas me soulever ? J’ai mangé des fraises, préviens ton dos.' },
+      { id: 'berceuse', e: '🎶', n: 'Berceuse', streak: 30, tease: 'Tu chantes juste, au moins ? Je demande pour mes oreilles.' },
+      { id: 'souffler', e: '💨', n: 'Souffler sur le ventre', facts: 50, tease: 'Le bruit rigolo sur le ventre ? Mon préféré. Bientôt.' },
+      { id: 'massage', e: '🧴', n: 'Massage', shop: 300, tease: 'Un massage de gelée. Ça va trembler.', r: {
+        joyeux: { p: 'secouer', m: 'clin', fx: '✨', v: 2, t: 'Ça tremblote de partout. Meilleur jour de ma vie.' },
+        grognon: { m: 'clin', fx: '💆', v: 2, t: 'Bon. Je bouderai plus tard. Continue.' },
+        fatigue: { s: 'dodo', fx: '💤', v: 2, t: 'Je fonds… Je suis une flaque heureuse.' } } },
+      { id: 'coiffer', e: '💇', n: 'Coiffer', shop: 450, tease: 'Je n’ai pas de cheveux. Mais j’ai de l’ambition.', r: {
+        joyeux: { p: 'salut', s: 'soleil', fx: '✨', v: 2, t: 'Je n’ai pas de cheveux, mais je me sens magnifique.' },
+        grognon: { p: 'secouer', m: 'agace', v: 0, t: 'Touche pas à ma coiffure invisible.' },
+        fatigue: { p: 'etirer', m: 'sommeil', v: 1, t: 'Fais-moi beau pour mes rêves.' } } },
+      { id: 'danse', e: '💃', n: 'Danse ensemble', shop: 600, tease: 'Je m’entraîne déjà, regarde. Bon, ça ne se voit pas.', r: {
+        joyeux: { p: 'celebrer', s: 'casque', fx: '🎵🎶', v: 2, t: 'À gauche, à droite, et on rebondit ! Je suis né pour ça.' },
+        grognon: { p: 'creux', m: 'agace', v: 0, t: 'Je ne danse pas. … Bon, je tape du pied. Intérieurement.' },
+        fatigue: { a: 'spin2', m: 'sommeil', v: 0, t: 'Un slow, alors. Très, très lent.' } } },
+      { id: 'pompon', e: '🎊', n: 'Pompon', evo: 'sportif', tease: 'Des pompons rien que pour moi ? Je vais m’encourager tout seul.' },
+      { id: 'lancer', e: '🎈', n: 'Lancer en l’air', evo: 'sportif', tease: 'Lancé, rattrapé. Il me faut des abdos de gelée pour ça.' },
+      { id: 'poirier', e: '🤸', n: 'Faire le poirier', evo: 'sportif', tease: 'La tête en bas ? Je n’ai même pas de cou.' },
+      { id: 'gouter', e: '🧁', n: 'Goûter partagé', evo: 'gourmand', tease: 'Un goûter à deux. Enfin, à deux… surtout à moi.' },
+      { id: 'chocolat', e: '🍫', n: 'Bisou chocolat', evo: 'gourmand', tease: 'Un bisou qui a le goût de chocolat. J’y pense jour et nuit.' },
+      { id: 'histoire', e: '📖', n: 'Histoire du soir', evo: 'savant', tease: 'Une histoire avec de vraies notes de bas de page.' },
+      { id: 'etoiles', e: '🔭', n: 'Regarder les étoiles', evo: 'savant', tease: 'Je connaîtrai le nom de chaque étoile. Enfin, de trois.' },
+      { id: 'pluie', e: '☔', n: 'Danse de la pluie', evo: 'adulte', tease: 'Quand je serai grand, je ferai pleuvoir sur commande.' },
+      { id: 'cosmique', e: '🌌', n: 'Câlin cosmique', evo: 'cosmique', tease: 'Un câlin qui fait le tour de la galaxie. On en reparle.' },
+      { id: 'secret', e: '🤝', n: 'Poignée de main secrète', comp: true, c: 0, tease: 'Elle est secrète. Donc je ne peux rien te dire. Sauf que c’est génial.', r: {
+        joyeux: { p: 'celebrer', s: 'soleil', fx: '🤝✨', v: 2, t: 'Gauche, droite, boing, clin d’œil. Personne d’autre ne la connaît.' },
+        grognon: { p: 'salut', m: 'clin', fx: '🤝', v: 2, t: 'Même grognon, celle-là, je ne peux pas la refuser.' },
+        fatigue: { p: 'creux', m: 'clin', fx: '🤝', v: 2, t: 'Je la fais les yeux fermés. Littéralement.' } } },
+    ];
+    G.forEach(g => { g.open = !!g.r && !g.comp && !g.shop });
+    const byId = Object.fromEntries(G.map(g => [g.id, g]));
+    const isOpen = (g) => g.open;
+    const state = { mood: 'joyeux', comp: 86, combos: 0, xpd: 4, sel: null, filter: 'all', secret: false, chain: [], coins: 1240 };
+    /* réactions déjà vues : 19 sur 33 */
+    const seen = new Set(['calin.joyeux', 'calin.fatigue', 'chatouilles.joyeux', 'chatouilles.grognon', 'bisou.joyeux', 'bisou.grognon', 'gratter.joyeux', 'gratter.fatigue', 'highfive.joyeux', 'poing.joyeux', 'pichenette.joyeux', 'pichenette.grognon', 'dos.joyeux', 'applaudir.joyeux', 'applaudir.fatigue', 'gratter.grognon', 'check.joyeux', 'tourner.joyeux', 'calin.grognon']);
+    const totalReactions = () => G.filter(isOpen).length * 3;
+
+    const Y = liveEvo($('calins-yumi'), 'enfant', { size: 150, mood: 'heureux', rim: 'joy' });
+    setMood(Y, 'heureux', 'joy');
+    const yh = $('calins-yh'), fxL = $('calins-fx');
+
+    /* ---------- parole, effets ---------- */
+    const say = (t) => { const s = $('calins-say'); s.textContent = t; s.classList.remove('pop'); void s.offsetWidth; s.classList.add('pop') };
+    let toastT;
+    const toast = (t) => { const el = $('calins-toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200) };
+    const burst = (str) => {
+      [...str].filter(ch => ch.trim() && ch !== '️').forEach((ch, i) => {
+        const s = document.createElement('span'); s.textContent = ch;
+        s.style.left = (30 + Math.random() * 60) + '%'; s.style.top = (25 + Math.random() * 35) + '%'; s.style.animationDelay = (i * .12) + 's';
+        fxL.appendChild(s); setTimeout(() => s.remove(), 1700);
+      });
+    };
+    const chip = (t, neg) => { const e = document.createElement('em'); e.textContent = t; if (neg) e.className = 'neg'; e.style.left = '62%'; e.style.top = '12%'; fxL.appendChild(e); setTimeout(() => e.remove(), 1600) };
+    const bump = (id, v) => { const b = $(id); b.textContent = v; b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump') };
+
+    /* ---------- humeur de base ---------- */
+    let restoreT;
+    const rest = () => { const b = BASE[state.mood]; Y._blob.setScene(null); setMood(Y, b.m, b.r); yh.className = 'ca-yh' };
+    const setBaseMood = (m) => {
+      state.mood = m; clearTimeout(restoreT); rest();
+      document.querySelectorAll('#s-calins .ca-seg button').forEach(b => { const on = b.dataset.m === m; b.classList.toggle('on', on); b.setAttribute('aria-checked', on) });
+      playPose(Y, m === 'joyeux' ? 'saut' : m === 'grognon' ? 'creux' : 'etirer');
+      say(MOOD_LINE[m]); renderGrid();
+    };
+
+    /* ---------- compteurs ---------- */
+    const fmt = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ' ');
+    const refreshCounts = () => {
+      const n = G.filter(isOpen).length;
+      $('calins-count').textContent = `🤗 ${n} / 32`;
+      $('calins-coins').textContent = `🪙 ${fmt(state.coins)}`;
+      $('calins-chip-ok').textContent = `Débloqués · ${n}`; $('calins-chip-lock').textContent = `À gagner · ${32 - n}`;
+      $('calins-seen').textContent = `${seen.size} / ${totalReactions()}`;
+    };
+
+    /* ---------- complicité ---------- */
+    const TIERS = [[0, 'Timides'], [40, 'Copains'], [100, 'Inséparables']];
+    const renderComp = () => {
+      const c = Math.min(100, state.comp);
+      $('calins-cbar').style.width = c + '%';
+      $('calins-compn').textContent = state.secret ? 'Max' : c + ' / 100';
+      $('calins-tier').textContent = state.secret ? 'Inséparables' : TIERS.filter(t => c >= t[0]).pop()[1];
+      $('calins-compf').textContent = state.secret ? 'Vous êtes Inséparables. Continue les câlins pour viser le palier suivant : Âmes sœurs.' : `À 100 : vous devenez Inséparables et il t'apprend sa poignée de main secrète. Plus que ${100 - c} points.`;
+      $('calins-seen').textContent = `${seen.size} / ${totalReactions()}`;
+    };
+    const unlockSecret = () => {
+      state.secret = true;
+      byId.secret.open = true; refreshCounts();
+      setTimeout(() => {
+        Y._blob.setScene('soleil'); playPose(Y, 'celebrer'); burst('🎉🤝✨🎉');
+        say('On est Inséparables ! Viens, je t’apprends ma poignée de main secrète.');
+        toast('Nouveau geste : Poignée de main secrète 🤝');
+        renderGrid(); const t = document.querySelector('#s-calins .ca-g[data-id="secret"]'); if (t) t.classList.add('new');
+        clearTimeout(restoreT); restoreT = setTimeout(rest, 3200);
+      }, 1500);
+    };
+
+    /* ---------- un geste ---------- */
+    const doGesture = (id) => {
+      const g = byId[id], r = g.r[state.mood];
+      clearTimeout(restoreT); Y._blob.setScene(null); yh.className = 'ca-yh';
+      if (r.s) Y._blob.setScene(r.s);
+      if (r.m) setMood(Y, r.m, r.s ? Y._rim : BASE[state.mood].r);
+      if (r.p) setTimeout(() => playPose(Y, r.p), r.a ? 120 : 0);
+      if (r.a) { void yh.offsetWidth; yh.classList.add(r.a) }
+      if (r.fx) burst(r.fx);
+      say(r.t);
+      g.c = (g.c || 0) + 1;
+
+      const key = id + '.' + state.mood;
+      if (!seen.has(key)) { seen.add(key); toast(`Nouvelle réaction découverte · ${seen.size} / ${totalReactions()}`) }
+
+      const d = r.v === 2 ? 3 : r.v === 1 ? 1 : -2;
+      if (!state.secret) { state.comp = Math.max(0, Math.min(100, state.comp + d)); chip((d > 0 ? '+' : '') + d + ' complicité', d < 0) }
+      if (r.v > 0) {
+        if (state.xpd < 10) { state.xpd++; bump('calins-xpd', state.xpd + ' / 10'); setTimeout(() => chip('+5 XP'), 350) }
+        else if (state.xpd === 10) { state.xpd++; toast('Plafond d’XP du jour atteint, mais il adore quand même') }
+      }
+
+      /* combo : trois gestes différents qu'il aime, en moins de 8 secondes */
+      const now = performance.now();
+      if (r.v > 0) state.chain = state.chain.filter(c => now - c.t < 8000 && c.id !== id).concat({ id, t: now }); else state.chain = [];
+      if (state.chain.length >= 3) {
+        state.chain = []; state.combos++; bump('calins-combo', state.combos);
+        if (!state.secret) state.comp = Math.min(100, state.comp + 5);
+        setTimeout(() => { playPose(Y, 'celebrer'); burst('⭐🌟⭐'); toast(state.secret ? 'Combo câlin !' : 'Combo câlin ! +5 complicité'); say('Combo ! Toi, tu sais t’y prendre.') }, 1300);
+      }
+
+      renderComp();
+      if (state.comp >= 100 && !state.secret) unlockSecret();
+      restoreT = setTimeout(rest, r.s ? 3400 : 2600);
+      select(id);
+    };
+
+    /* ---------- grille ---------- */
+    const reqLabel = (g) => g.lv ? 'Niv. ' + g.lv : g.comp ? 'Inséparables' : g.streak ? `Série ${g.streak} j` : g.facts ? `${g.facts} anecdotes` : g.shop ? `${g.shop} 🪙`
+      : g.evo === 'adulte' ? 'Adulte' : g.evo === 'cosmique' ? 'Cosmique' : 'Ado ' + STAGES[g.evo].nom.toLowerCase();
+    const renderGrid = () => {
+      const f = state.filter;
+      $('calins-grid').innerHTML = G.filter(g => f === 'all' || (f === 'ok') === isOpen(g)).map(g => {
+        const open = isOpen(g), v = open ? g.r[state.mood].v : null;
+        return `<button class="ca-g${open ? '' : ' lock'}${state.sel === g.id ? ' sel' : ''}" data-id="${g.id}" aria-label="${g.n}${open ? '' : ', verrouillé : ' + reqLabel(g)}">
+          ${g.fav ? '<span class="fav">❤️</span>' : ''}${open ? `<span class="dot d${v}"></span>` : ''}
+          <span class="e">${g.e}</span><span class="n">${g.n}</span>
+          <span class="l">${open ? (g.c ? g.c + ' fois' : 'jamais fait') : '🔒 ' + reqLabel(g)}</span></button>`;
+      }).join('');
+    };
+    const select = (id) => { state.sel = id; renderGrid() };
+
+    /* ---------- fiche d'un geste à gagner ---------- */
+    let SY = null, sheetG = null;
+    const openSheet = (g) => {
+      $('calins-sh-em').textContent = g.e; $('calins-sh-n').textContent = g.n; $('calins-sh-req').textContent = '🔒 ' + reqLabel(g);
+      let t;
+      if (g.lv) { const k = g.lv - 14; t = `Se débloque au niveau ${g.lv}, dans ${k} niveau${k > 1 ? 'x' : ''}. Il est au niveau 14 (340 / 500 XP).` }
+      else if (g.streak) t = `Se débloque à ${g.streak} jours de série. Tu en es à 12 : encore ${g.streak - 12} jours sans rater sa visite.`;
+      else if (g.facts) t = `Se débloque à ${g.facts} anecdotes apprises. Tu en as 47 : plus que 3, soit trois jours si tu n’en rates aucune.`;
+      else if (g.shop) t = state.coins >= g.shop ? `En vente à la boutique pour ${g.shop} 🪙. Tu as ${fmt(state.coins)} 🪙 : tu peux te l’offrir tout de suite.` : `En vente à la boutique pour ${g.shop} 🪙. Tu as ${fmt(state.coins)} 🪙 : il t’en manque ${g.shop - state.coins}.`;
+      else if (g.comp) t = `Se débloque quand votre complicité atteint Inséparables. Plus que ${100 - state.comp} points.`;
+      else if (g.evo === 'adulte') t = 'Arrive avec l’évolution Adulte, au niveau 50.';
+      else if (g.evo === 'cosmique') t = 'Réservé au Yumi cosmique, une évolution rare. Personne ne sait vraiment comment l’obtenir.';
+      else t = g.evo === 'gourmand'
+        ? 'Arrive s’il devient Ado gourmand, au niveau 25. Bonne nouvelle : il penche de ce côté (62 %).'
+        : `Arrive s'il devient Ado ${STAGES[g.evo].nom.toLowerCase()}, au niveau 25. Pour l'instant, il penche plutôt gourmand (62 %).`;
+      $('calins-sh-t').textContent = t; $('calins-sh-b').textContent = g.tease;
+      sheetG = g; const ok = $('calins-sh-ok');
+      ok.textContent = !g.shop ? 'Compris' : state.coins >= g.shop ? `Débloquer · ${g.shop} 🪙` : 'Compris';
+      ok.classList.toggle('buy', !!g.shop && state.coins >= g.shop);
+      if (!SY) SY = liveEvo($('calins-sh-yumi'), 'enfant', { size: 46, mood: 'clin' });
+      setTimeout(() => playPose(SY, 'salut'), 250);
+      $('calins-scrim').classList.add('show'); $('calins-sheet').classList.add('show'); $('calins-sheet').setAttribute('aria-hidden', 'false');
+      setMood(Y, 'curieux', BASE[state.mood].r, true); say(g.shop ? 'Celui-là, il est à la boutique. Je dis ça, je dis rien.' : 'Celui-là ? Patience. On le fera quand je serai prêt.');
+    };
+    const closeSheet = () => { $('calins-scrim').classList.remove('show'); $('calins-sheet').classList.remove('show'); $('calins-sheet').setAttribute('aria-hidden', 'true'); rest() };
+    ['calins-x', 'calins-scrim'].forEach(id => $(id).addEventListener('click', closeSheet));
+    $('calins-sh-ok').addEventListener('click', () => {
+      const g = sheetG;
+      if (!g || !g.shop || state.coins < g.shop) { closeSheet(); return }
+      state.coins -= g.shop; g.open = true; sheetG = null;
+      closeSheet(); refreshCounts(); renderComp();
+      clearTimeout(restoreT); playPose(Y, 'celebrer'); burst('🎉' + g.e + '✨');
+      say(`${g.n}, rien que pour moi ? Vas-y, essaie-le tout de suite !`);
+      toast(`Nouveau geste : ${g.n} ${g.e} · −${g.shop} 🪙`);
+      renderGrid(); const t = document.querySelector(`#s-calins .ca-g[data-id="${g.id}"]`); if (t) t.classList.add('new');
+      restoreT = setTimeout(rest, 2600);
+    });
+
+    $('calins-grid').addEventListener('click', (e) => {
+      const b = e.target.closest('.ca-g'); if (!b) return;
+      const g = byId[b.dataset.id];
+      if (isOpen(g)) doGesture(g.id); else { select(g.id); openSheet(g) }
+    });
+    $('calins-chips').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      state.filter = b.dataset.f;
+      document.querySelectorAll('#s-calins .ca-chips button').forEach(x => x.classList.toggle('on', x === b));
+      renderGrid();
+    });
+    document.querySelectorAll('#s-calins .ca-seg button').forEach(b => b.addEventListener('click', () => setBaseMood(b.dataset.m)));
+
+    /* ---------- gestes directs sur Yumi ---------- */
+    const zone = $('calins-zone'), ring = $('calins-ring');
+    let down = null, longT;
+    zone.addEventListener('pointerdown', (e) => {
+      down = { x: e.clientX, y: e.clientY, long: false };
+      try { zone.setPointerCapture(e.pointerId) } catch (_) {}
+      yh.classList.add('press'); ring.classList.add('go');
+      longT = setTimeout(() => { if (!down) return; down.long = true; ring.classList.remove('go'); yh.classList.remove('press'); doGesture('calin') }, 520);
+    });
+    zone.addEventListener('pointermove', (e) => {
+      if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 14) { clearTimeout(longT); ring.classList.remove('go'); yh.classList.remove('press') }
+    });
+    const end = (e) => {
+      if (!down) return; clearTimeout(longT); ring.classList.remove('go'); yh.classList.remove('press');
+      const dx = e.clientX - down.x, dy = e.clientY - down.y, d = down; down = null;
+      if (d.long) return;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) doGesture('tourner');
+      else if (Math.hypot(dx, dy) < 14) doGesture('chatouilles');
+    };
+    zone.addEventListener('pointerup', end);
+    zone.addEventListener('pointercancel', () => { down = null; clearTimeout(longT); ring.classList.remove('go'); yh.classList.remove('press') });
+    zone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doGesture('chatouilles') } });
+
+    renderComp(); refreshCounts(); renderGrid();
+  })();</script>
+</section>

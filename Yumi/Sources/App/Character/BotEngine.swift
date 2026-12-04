@@ -551,6 +551,10 @@ final class BotEngine: ObservableObject {
     /// The island's colour (his rim at rest) and what he wears, from the settings.
     private var accent = IslandAccent.current()
     private var costume = YumiCostume.current()
+    /// How grown-up he looks (the iPhone companion). The Mac keeps `.child`.
+    private var growth = YumiGrowth.child
+    /// A whole outfit (the iPhone companion). `.none` on the Mac: `costume` is worn instead.
+    private var outfit = YumiOutfit.none
     private var rimWidth = YumiTransition(2.6)
     private var rimWidthSet = false
     private var drawn = YumiTransition(1)
@@ -610,9 +614,29 @@ final class BotEngine: ObservableObject {
         wake()
     }
 
-    /// The stops of his rim for a tone: at rest, the island's colour; the tones of a state stay.
-    static func stops(_ tone: YumiRimTone, accent: IslandAccent) -> [YumiRGB] {
-        tone == .calm ? accent.restStops.map { YumiRGB(hex: $0) } : tone.stops
+    /// How grown-up he looks (Contracts/CharacterCommands.swift). `.child` is his usual look.
+    func setGrowth(_ growth: YumiGrowth) {
+        guard growth != self.growth else { return }
+        self.growth = growth
+        // The light was drawn for the other shape
+        light_ = nil
+        wake()
+    }
+
+    /// A whole outfit (Contracts/CharacterCommands.swift). When it is not `.none` it replaces
+    /// the costume of `setLook`; `.none` brings that costume back. The Mac never sets one.
+    func setOutfit(_ outfit: YumiOutfit) {
+        guard outfit != self.outfit else { return }
+        self.outfit = outfit
+        wake()
+    }
+
+    /// The stops of his rim for a tone: at rest, the island's colour, or the outfit's rim when it
+    /// has one; the tones of a state stay.
+    static func stops(_ tone: YumiRimTone, accent: IslandAccent, rest: [UInt32]? = nil) -> [YumiRGB] {
+        guard tone == .calm else { return tone.stops }
+        if let rest, rest.count == 3 { return rest.map { YumiRGB(hex: $0) } }
+        return accent.restStops.map { YumiRGB(hex: $0) }
     }
 
     func setRim(_ tone: YumiRimTone?) {
@@ -824,7 +848,7 @@ final class BotEngine: ObservableObject {
         lx.set(look.x, at: now, over: fixed != nil ? 0.3 : 0.14, fixed != nil ? .spring : .easeOut)
         ly.set(look.y, at: now, over: fixed != nil ? 0.3 : 0.14, fixed != nil ? .spring : .easeOut)
         eyes.set(tgEs, at: now, over: 0.25, .spring)
-        for (i, stop) in BotEngine.stops(tone, accent: accent).enumerated() {
+        for (i, stop) in BotEngine.stops(tone, accent: accent, rest: outfit.rim).enumerated() {
             rimStops[i][0].set(stop.r, at: now, over: 0.5, .ease)
             rimStops[i][1].set(stop.g, at: now, over: 0.5, .ease)
             rimStops[i][2].set(stop.b, at: now, over: 0.5, .ease)
@@ -855,9 +879,12 @@ final class BotEngine: ObservableObject {
         let swaying = !fading && pose == nil && blob.habit?.lasts == true
         if steady || swaying, !lightQueued, clock - lightBuiltAt > 0.25 {
             lightQueued = true
-            let h = steady ? blob.h : 1, lean = steady ? blob.lean : 0
+            let rest = steady ? blob.h : 1, lean = steady ? blob.lean : 0
             let rim = f.rim, width = f.rimWidth, scale = displayScale
-            let w = max(0.68, min(1.55, 1 / pow(h, 0.62)))
+            // The shape of his growth, as `YumiFrame.grow()` gives it
+            let shape = growth.shape
+            let h = rest * shape.tall
+            let w = max(0.68, min(1.55, 1 / pow(rest, 0.62))) * shape.wide
             // Not while the canvas draws: right after
             DispatchQueue.main.async { [weak self] in
                 guard let self else { return }
@@ -908,7 +935,8 @@ final class BotEngine: ObservableObject {
         if blob.habit == .sleep, !isDeepAsleep { return .habit }
         if !blob.isSettled { return .full }
         // A costume lives on its own (a pompom, a glint): thirty a second, like a lasting habit
-        if costume.moves, !isMini, !isDeepAsleep { return .habit }
+        let dressed = outfit == .none ? costume.moves : outfit.moves
+        if dressed || growth.moves, !isMini, !isDeepAsleep { return .habit }
 
         var easing = [esl, esr, ps, tl, tr, al, ar, bl, br, cl, cr, tilt, lx, ly, eyes,
                       rimWidth, drawn, light, ember, sip, sleepFx]
@@ -1081,6 +1109,9 @@ final class BotEngine: ObservableObject {
         f.time = CGFloat(now)
         if let s = scene { f.scene = YumiSceneMoment(scene: s.kind, t: CGFloat(now - s.start), amount: s.amount) }
         f.costume = costume
+        f.outfit = outfit
+        f.growth = growth
+        f.grow()
         f.storedLight = storedLight(for: f, unit: unit)
         YumiRenderer.draw(f, in: ctx)
     }
