@@ -64,6 +64,7 @@ final class KeychainStore: @unchecked Sendable {
         "anthropic-api-key",
         "openai-api-key",
         "gemini-api-key",
+        "groq-api-key",
         "github-token",
         // The GitHub App's user access token and refresh token, as JSON (Modules/GitHub/GitHubApp.swift).
         "github-app-token",
